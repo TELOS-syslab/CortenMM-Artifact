@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Measured breakdown summary v1",
+  "type": "object",
+  "required": ["schema_version", "collector", "window", "scope", "phases", "accounting", "validity", "invalid_reasons"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "collector": {"type": "object", "required": ["kind"], "properties": {"kind": {"enum": ["exact_events", "exact_online", "perf_cpu_clock_samples"]}}},
+    "window": {"type": "object", "required": ["begin_ns", "end_ns"], "properties": {"begin_ns": {"type": "integer", "minimum": 0}, "end_ns": {"type": "integer", "minimum": 0}}},
+    "scope": {"type": "object"},
+    "phases": {"type": "array", "minItems": 10, "maxItems": 10, "items": {
+      "type": "object", "required": ["id", "exclusive_cpu_ns", "inclusive_cpu_ns", "sample_count", "sample_weight", "fraction_active_cpu"],
+      "properties": {
+        "id": {"enum": ["user", "mmap", "page_fault", "munmap", "madvise", "mprotect", "scheduler", "interrupt", "other_kernel", "unknown"]},
+        "exclusive_cpu_ns": {"type": ["integer", "null"], "minimum": 0},
+        "inclusive_cpu_ns": {"type": ["integer", "null"], "minimum": 0},
+        "sample_count": {"type": ["integer", "null"], "minimum": 0},
+        "sample_weight": {"type": ["integer", "null"], "minimum": 0},
+        "fraction_active_cpu": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    }},
+    "accounting": {"type": "object"},
+    "validity": {"enum": ["valid", "invalid"]},
+    "invalid_reasons": {"type": "array", "items": {"type": "string"}},
+    "raw_artifacts": {"type": "array", "items": {"type": "object", "required": ["path", "sha256", "format"]}}
+  },
+  "allOf": [{"if": {"properties": {"collector": {"properties": {"kind": {"const": "perf_cpu_clock_samples"}}}}},
+             "then": {"properties": {"phases": {"items": {"properties": {"exclusive_cpu_ns": {"type": "null"}, "inclusive_cpu_ns": {"type": "null"}, "fraction_active_cpu": {"type": "null"}}}}}}}]
+}
