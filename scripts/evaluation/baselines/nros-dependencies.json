@@ -1,0 +1,33 @@
+{
+  "status": "upstream reconstruction; original artifact node-replication revision unproven",
+  "upstream_kernel_candidate": "d6d74cc7d86a2fa201ebc624b10bd0e428fa53ef",
+  "node_replication": {
+    "url": "https://codeload.github.com/gz/node-replication/tar.gz/c90bf138faebd09aa51e629650fdf7d026dd1331",
+    "revision": "c90bf138faebd09aa51e629650fdf7d026dd1331",
+    "archive_sha256": "e1aa468b4e026cf435b2f4db1c32b361d54b0052fa361099a3d59a762184f155",
+    "evidence": "gitlink of immutable upstream kernel candidate; 310 matching artifact files including Cargo.lock and rust-toolchain"
+  },
+  "rumpkernel": {
+    "url": "https://static.crates.io/crates/rumpkernel/rumpkernel-0.0.5.crate",
+    "version": "0.0.5",
+    "archive_sha256": "b488fc774637ca468cdc52d5d50d07b5c6a910748eb2e36622c8d9615819e320",
+    "evidence": "artifact Cargo.lock checksum"
+  },
+  "rumprun": {
+    "url": "https://github.com/gz/rumprun",
+    "revision": "e06a2b0f2e18f1c1dd0776ad306145efa82bfae4",
+    "evidence": "checksum-verified rumpkernel 0.0.5 build.rs"
+  },
+  "rumprun_submodules": [
+    {
+      "path": "buildrump.sh",
+      "url": "https://github.com/gz/buildrump.sh",
+      "revision": "f58e2aba15e00a3ce4d949756efa5a19eff788bf"
+    },
+    {
+      "path": "src-netbsd",
+      "url": "https://github.com/gz/src-netbsd",
+      "revision": "32985d510977015776f262c3fd44c22425f7f9b2"
+    }
+  ]
+}
