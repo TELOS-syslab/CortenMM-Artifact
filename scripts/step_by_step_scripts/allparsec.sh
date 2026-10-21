@@ -14,11 +14,7 @@ if [ "$SYS_NAME" != "linux" ] && [ "$SYS_NAME" != "corten-rw" ] && [ "$SYS_NAME"
     exit 1
 fi
 
-if [ "$SYS_NAME" == "corten-adv" ]; then
-    make -C $SCRIPT_DIR/../../cortenmm-adv clean # to avoid annoying Cargo lock errors
-elif [ "$SYS_NAME" == "corten-rw" ]; then
-    make -C $SCRIPT_DIR/../../cortenmm-rw clean # to avoid annoying Cargo lock errors
-fi
+
 
 DO_ASTER_BREAKDOWN=$2
 if [ "$SYS_NAME" == "linux" ]; then
@@ -26,7 +22,7 @@ if [ "$SYS_NAME" == "linux" ]; then
 fi
 
 if [ "$SYS_NAME" == "linux" ]; then
-    EXTRA_MNT_CMDS="mount -t devtmpfs devtmpfs /dev; mount -t ext2 /dev/vda /benchmark/bin/vm_scale_bench_data"
+    EXTRA_MNT_CMDS="(mountpoint -q /dev || mount -t devtmpfs devtmpfs /dev) && (mountpoint -q /benchmark/bin/vm_scale_bench_data || mount -t ext2 /dev/vda /benchmark/bin/vm_scale_bench_data)"
 else
     EXTRA_MNT_CMDS="echo 0"
 fi
@@ -35,10 +31,10 @@ PARSEC_BENCHES=(canneal dedup streamcluster blackscholes bodytrack facesim ferre
 
 BENCH_OUTPUT_FILE="macroparsec_${SYS_NAME}_$(date +%Y%m%d%H%M%S).log"
 
-THREAD_COUNTS=(1 8)
+read -r -a THREAD_COUNTS <<< "${CORTEN_THREAD_COUNTS:-1 8}"
 for THREAD_COUNT in "${THREAD_COUNTS[@]}"; do
     export NR_CPUS=$THREAD_COUNT
     for BENCH in "${PARSEC_BENCHES[@]}"; do
-        $BENCH_SCRIPT $SYS_NAME $BENCH_OUTPUT_FILE "$EXTRA_MNT_CMDS; /usr/bin/bash /test/corten_benchparsec.sh $BENCH $THREAD_COUNT $DO_ASTER_BREAKDOWN"
+        $BENCH_SCRIPT $SYS_NAME $BENCH_OUTPUT_FILE "$EXTRA_MNT_CMDS && /usr/bin/bash /test/corten_benchparsec.sh $BENCH $THREAD_COUNT $DO_ASTER_BREAKDOWN"
     done
 done
