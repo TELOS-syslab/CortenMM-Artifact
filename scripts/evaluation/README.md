@@ -91,6 +91,49 @@ records their assignment. The probe requests MADV_NOHUGEPAGE for its data mappin
 and records support. This synthetic 64 MiB scenario remains distinct from the
 paper prose's 1.6 GB Metis workload.
 
+The shared archive may contain an earlier probe. `run_memory_rss.py` compiles and
+overlays the current probe/collectors through an isolated results disk without
+changing the archive. Invoke it inside QEMU's PID namespace with exclusive use
+of the benchmark VM slot:
+
+```sh
+python3 scripts/evaluation/run_memory_rss.py --system linux --workload memory \
+  --cpus 8 --threads 1 3 8 --repeats 3 --output experiment_outputs/memory-controls
+python3 scripts/evaluation/run_memory_rss.py --system linux --workload dedup \
+  --cpus 8 --threads 8 --repeats 5 --smaps --output experiment_outputs/dedup-rss
+python3 scripts/evaluation/run_memory_rss.py --system linux --workload psearchy \
+  --cpus 8 --threads 8 --repeats 5 --smaps --output experiment_outputs/psearchy-rss
+python3 scripts/evaluation/summarize_memory_rss.py \
+  experiment_outputs/dedup-rss/guest/recovered --output experiment_outputs/dedup-rss-summary.json
+```
+
+Use `--prepare-only` to prepare payloads without booting. The memory summary
+retains raw status/maps and optional smaps_rollup at each barrier. Linux VmPTE
+excludes VMA and auxiliary heap storage. Unsupported metrics remain null.
+The default-off Corten `memory_accounting` feature measures existing rooted PT
+pages, actual boxed NodeState slots and BTree allocation slots; it requires its
+own diagnostic build. The reported components cover only those allocations.
+
+Allocator RSS runs use both pt/tc binaries, exact copied input outside timing,
+explicit thread counts, input/binary hashes, fresh Psearchy databases and retained
+raw samples. Independent unsampled, 20 ms status and optional smaps trials
+rotate order across repeats. Collection covers the root command and observed
+descendants until the root exits, protecting identities against PID reuse.
+Summed RSS counts shared pages per process; optional PSS apportions them.
+Sampling overhead is evaluated from native throughput and elapsed ratios against
+unsampled controls. Peak samples may miss short-lived peaks and status RSS may
+lag. Historical RSS CSV producer/thread count/units/sampler are undocumented,
+so the new summaries make no direct point-equivalence claim.
+
+Corten allocator RSS additionally requires a supplied feature-off ISO and
+`--accounting-feature off`; status reads in a diagnostic image would otherwise
+walk metadata. Its proc support profile marks rusage maxrss unsupported (raw
+placeholder retained), and smaps sampling is unavailable. Trial accounting
+distinguishes completed failures, missing summaries and unstarted planned work.
+`prepare_memory_matrix.py` prepares the approved matched-CPU union through 384
+without booting or compiling; its immutable accounting images predate later
+production optimizations. Read the source binding and scope in each plan.
+
 Breakdowns have a separate collector and validation schema under
 `../breakdown/`. Profiling must be disabled for primary performance runs.
 `results_disk.py` optionally creates an ext2 result disk and extracts it after
