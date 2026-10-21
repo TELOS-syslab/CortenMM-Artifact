@@ -1,0 +1,941 @@
+family,workload,system,threads,metric,unit,value,raw_sample_count
+micro_x86,MMAP UNFIXED,corten-adv,1,throughput,ops/us,1.9186952872047007,32
+micro_x86,MMAP UNFIXED,corten-adv,2,throughput,ops/us,3.783400331047529,32
+micro_x86,MMAP UNFIXED,corten-adv,4,throughput,ops/us,7.551622418879056,32
+micro_x86,MMAP UNFIXED,corten-adv,8,throughput,ops/us,14.1280353200883,32
+micro_x86,MMAP UNFIXED,corten-adv,16,throughput,ops/us,27.497314715359828,32
+micro_x86,MMAP UNFIXED,corten-adv,32,throughput,ops/us,53.88906430902011,32
+micro_x86,MMAP UNFIXED,corten-adv,64,throughput,ops/us,93.6356986100951,32
+micro_x86,MMAP UNFIXED,corten-adv,128,throughput,ops/us,188.0106490406683,32
+micro_x86,MMAP UNFIXED,corten-adv,192,throughput,ops/us,277.10626014793434,32
+micro_x86,MMAP UNFIXED,corten-adv,256,throughput,ops/us,322.6975498306153,32
+micro_x86,MMAP UNFIXED,corten-adv,320,throughput,ops/us,502.55202198665097,32
+micro_x86,MMAP UNFIXED,corten-adv,384,throughput,ops/us,516.5629729275265,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,1,throughput,ops/us,1.2265235722499042,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,2,throughput,ops/us,2.1993127147766325,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,4,throughput,ops/us,3.45628341524005,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,8,throughput,ops/us,5.660961478926186,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,16,throughput,ops/us,10.685366057266883,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,32,throughput,ops/us,21.215762648655367,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,64,throughput,ops/us,27.612242146420385,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,128,throughput,ops/us,19.171362776852078,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,192,throughput,ops/us,12.8078982038924,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,256,throughput,ops/us,7.24808224874583,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,320,throughput,ops/us,10.969422734128617,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-adv,384,throughput,ops/us,11.264610166384012,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,1,throughput,ops/us,0.8817856158721411,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,2,throughput,ops/us,1.5646391550948562,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,4,throughput,ops/us,3.080180960631437,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,8,throughput,ops/us,5.4595862657283005,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,16,throughput,ops/us,9.101574999111174,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,32,throughput,ops/us,19.17674819281621,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,64,throughput,ops/us,36.628988410359135,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,128,throughput,ops/us,65.17726433708866,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,192,throughput,ops/us,90.65423318676778,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,256,throughput,ops/us,126.10837438423646,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,320,throughput,ops/us,139.87160224013112,32
+micro_x86,MMAP_PF UNFIXED,corten-adv,384,throughput,ops/us,172.64246375182645,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,1,throughput,ops/us,0.6963788300835655,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,2,throughput,ops/us,1.1371712864250179,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,4,throughput,ops/us,1.8712903131487384,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,8,throughput,ops/us,3.2351826108934665,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,16,throughput,ops/us,5.265431210020774,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,32,throughput,ops/us,10.658450777525657,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,64,throughput,ops/us,17.01194491053777,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,128,throughput,ops/us,12.463182493123341,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,192,throughput,ops/us,11.920514382612811,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,256,throughput,ops/us,10.654264436970506,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,320,throughput,ops/us,11.704034234300135,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,384,throughput,ops/us,10.90090361819869,32
+micro_x86,PF LOW_CONTENTION,corten-adv,1,throughput,ops/us,1.400437636761488,32
+micro_x86,PF LOW_CONTENTION,corten-adv,2,throughput,ops/us,2.1373230029388193,32
+micro_x86,PF LOW_CONTENTION,corten-adv,4,throughput,ops/us,4.2806501237375425,32
+micro_x86,PF LOW_CONTENTION,corten-adv,8,throughput,ops/us,7.718748115540011,32
+micro_x86,PF LOW_CONTENTION,corten-adv,16,throughput,ops/us,13.419300728626094,32
+micro_x86,PF LOW_CONTENTION,corten-adv,32,throughput,ops/us,26.483215227848756,32
+micro_x86,PF LOW_CONTENTION,corten-adv,64,throughput,ops/us,49.3517759892043,32
+micro_x86,PF LOW_CONTENTION,corten-adv,128,throughput,ops/us,91.37146426340679,32
+micro_x86,PF LOW_CONTENTION,corten-adv,192,throughput,ops/us,127.17863796315463,32
+micro_x86,PF LOW_CONTENTION,corten-adv,256,throughput,ops/us,180.34519196900317,32
+micro_x86,PF LOW_CONTENTION,corten-adv,320,throughput,ops/us,236.16236162361625,32
+micro_x86,PF LOW_CONTENTION,corten-adv,384,throughput,ops/us,239.31757098897674,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,1,throughput,ops/us,1.3503249219343405,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,2,throughput,ops/us,2.2290331568682085,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,4,throughput,ops/us,3.7064921526611454,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,8,throughput,ops/us,6.158287226365167,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,16,throughput,ops/us,10.152686892722587,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,32,throughput,ops/us,20.15748031496063,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,64,throughput,ops/us,34.5782400216114,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,128,throughput,ops/us,39.101878723079274,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,192,throughput,ops/us,30.029912608262137,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,256,throughput,ops/us,34.57240284952226,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,320,throughput,ops/us,26.302811112937697,32
+micro_x86,PF HIGH_CONTENTION,corten-adv,384,throughput,ops/us,34.98024390521629,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,1,throughput,ops/us,1.6782043213761275,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,2,throughput,ops/us,3.3181252592285357,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,4,throughput,ops/us,6.605428836825266,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,8,throughput,ops/us,12.493899463152758,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,16,throughput,ops/us,24.144110157502595,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,32,throughput,ops/us,47.623476885871085,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,64,throughput,ops/us,92.31878831590335,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,128,throughput,ops/us,165.88368702413737,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,192,throughput,ops/us,237.44009893337454,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,256,throughput,ops/us,254.7739006033464,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,320,throughput,ops/us,422.616591002889,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-adv,384,throughput,ops/us,465.3840327223148,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,1,throughput,ops/us,1.6897243637131694,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,2,throughput,ops/us,3.2444489506235423,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,4,throughput,ops/us,4.22414362088311,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,8,throughput,ops/us,6.893951634620564,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,16,throughput,ops/us,14.505893019038984,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,32,throughput,ops/us,30.301236905959637,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,64,throughput,ops/us,48.810715477382146,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,128,throughput,ops/us,33.44984157057459,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,192,throughput,ops/us,27.08134983603089,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,256,throughput,ops/us,30.425255338904364,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,320,throughput,ops/us,25.392920731435147,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,384,throughput,ops/us,35.09453361512538,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,1,throughput,ops/us,0.662745422914423,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,2,throughput,ops/us,1.2556898446083817,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,4,throughput,ops/us,2.562254784210105,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,8,throughput,ops/us,4.70899860201604,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,16,throughput,ops/us,8.833373589593181,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,32,throughput,ops/us,17.009401681007276,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,64,throughput,ops/us,32.06312427591821,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,128,throughput,ops/us,58.43414745491897,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,192,throughput,ops/us,79.95627391270399,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,256,throughput,ops/us,94.28229444802504,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,320,throughput,ops/us,122.1927877616286,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-adv,384,throughput,ops/us,133.80665113138926,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,1,throughput,ops/us,0.6818375522031875,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,2,throughput,ops/us,1.2123508240197007,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,4,throughput,ops/us,1.9802592902008107,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,8,throughput,ops/us,3.3668262402020095,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,16,throughput,ops/us,5.2216125808228115,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,32,throughput,ops/us,9.272170810771655,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,64,throughput,ops/us,18.510149852678005,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,128,throughput,ops/us,32.46773835568661,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,192,throughput,ops/us,58.05208057749726,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,256,throughput,ops/us,52.01467992431458,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,320,throughput,ops/us,76.50697827321359,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-adv,384,throughput,ops/us,65.89587936249168,32
+micro_x86,MMAP UNFIXED,corten-rw,1,throughput,ops/us,1.6001600160016,32
+micro_x86,MMAP UNFIXED,corten-rw,2,throughput,ops/us,3.181863378741175,32
+micro_x86,MMAP UNFIXED,corten-rw,4,throughput,ops/us,6.2745098039215685,32
+micro_x86,MMAP UNFIXED,corten-rw,8,throughput,ops/us,10.292698616918623,32
+micro_x86,MMAP UNFIXED,corten-rw,16,throughput,ops/us,8.567317024195978,32
+micro_x86,MMAP UNFIXED,corten-rw,32,throughput,ops/us,11.008385293485272,32
+micro_x86,MMAP UNFIXED,corten-rw,64,throughput,ops/us,13.087767283137996,32
+micro_x86,MMAP UNFIXED,corten-rw,128,throughput,ops/us,9.863319816218612,32
+micro_x86,MMAP UNFIXED,corten-rw,192,throughput,ops/us,11.098145612583679,32
+micro_x86,MMAP UNFIXED,corten-rw,256,throughput,ops/us,10.750374005931603,32
+micro_x86,MMAP UNFIXED,corten-rw,320,throughput,ops/us,11.723007317720974,32
+micro_x86,MMAP UNFIXED,corten-rw,384,throughput,ops/us,13.206654915953742,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,1,throughput,ops/us,1.025772534940377,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,2,throughput,ops/us,1.7888087651629494,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,4,throughput,ops/us,2.7358611550463814,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,8,throughput,ops/us,4.146689127899442,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,16,throughput,ops/us,5.387999073937659,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,32,throughput,ops/us,3.824605961006947,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,64,throughput,ops/us,4.0818929778684865,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,128,throughput,ops/us,3.3578064080325025,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,192,throughput,ops/us,2.7587197816013505,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,256,throughput,ops/us,2.381208451662224,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,320,throughput,ops/us,1.9743603091879094,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,corten-rw,384,throughput,ops/us,2.612060543346005,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,1,throughput,ops/us,0.7352941176470589,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,2,throughput,ops/us,1.303303058689366,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,4,throughput,ops/us,2.557544757033248,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,8,throughput,ops/us,4.732152759806278,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,16,throughput,ops/us,6.444466821065351,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,32,throughput,ops/us,5.921882048138424,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,64,throughput,ops/us,6.358905572736193,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,128,throughput,ops/us,3.6849311864290892,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,192,throughput,ops/us,5.575084887563677,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,256,throughput,ops/us,5.711536718515782,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,320,throughput,ops/us,7.4259615677481206,32
+micro_x86,MMAP_PF UNFIXED,corten-rw,384,throughput,ops/us,7.539612416799199,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,1,throughput,ops/us,0.5893403071936352,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,2,throughput,ops/us,0.936932716519295,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,4,throughput,ops/us,1.5365039733032435,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,8,throughput,ops/us,2.47319099603903,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,16,throughput,ops/us,3.3118580040880747,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,32,throughput,ops/us,2.8397745928916893,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,64,throughput,ops/us,2.5284699793574132,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,128,throughput,ops/us,2.2663666976890364,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,192,throughput,ops/us,2.0071255570720794,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,256,throughput,ops/us,1.4977975501356282,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,320,throughput,ops/us,1.3811595805806804,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,384,throughput,ops/us,1.5092029693764932,32
+micro_x86,PF LOW_CONTENTION,corten-rw,1,throughput,ops/us,1.1703606173652257,32
+micro_x86,PF LOW_CONTENTION,corten-rw,2,throughput,ops/us,1.8556103218324151,32
+micro_x86,PF LOW_CONTENTION,corten-rw,4,throughput,ops/us,3.301010934598721,32
+micro_x86,PF LOW_CONTENTION,corten-rw,8,throughput,ops/us,4.975704567541302,32
+micro_x86,PF LOW_CONTENTION,corten-rw,16,throughput,ops/us,6.321612011062821,32
+micro_x86,PF LOW_CONTENTION,corten-rw,32,throughput,ops/us,5.2722629541148365,32
+micro_x86,PF LOW_CONTENTION,corten-rw,64,throughput,ops/us,5.927744041864693,32
+micro_x86,PF LOW_CONTENTION,corten-rw,128,throughput,ops/us,7.672883400645901,32
+micro_x86,PF LOW_CONTENTION,corten-rw,192,throughput,ops/us,10.01346210888988,32
+micro_x86,PF LOW_CONTENTION,corten-rw,256,throughput,ops/us,7.869522698846661,32
+micro_x86,PF LOW_CONTENTION,corten-rw,320,throughput,ops/us,10.55217556182091,32
+micro_x86,PF LOW_CONTENTION,corten-rw,384,throughput,ops/us,12.624674828321682,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,1,throughput,ops/us,1.170103846716396,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,2,throughput,ops/us,1.9329507701600726,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,4,throughput,ops/us,2.781762072412744,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,8,throughput,ops/us,3.5689390770946607,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,16,throughput,ops/us,4.42669156680673,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,32,throughput,ops/us,3.6021077958899386,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,64,throughput,ops/us,3.288977108847798,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,128,throughput,ops/us,3.004919675621269,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,192,throughput,ops/us,1.8453254458485284,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,256,throughput,ops/us,1.920026400363005,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,320,throughput,ops/us,1.7754721299423666,32
+micro_x86,PF HIGH_CONTENTION,corten-rw,384,throughput,ops/us,1.5818043073272758,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,1,throughput,ops/us,1.479153184801701,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,2,throughput,ops/us,2.895403546869345,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,4,throughput,ops/us,4.657255130257605,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,8,throughput,ops/us,7.306770179244206,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,16,throughput,ops/us,5.551579814802767,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,32,throughput,ops/us,5.693000500361372,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,64,throughput,ops/us,5.5533260301311325,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,128,throughput,ops/us,7.511378932195868,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,192,throughput,ops/us,9.907568066153658,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,256,throughput,ops/us,9.496627723382895,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,320,throughput,ops/us,11.373405335282214,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,corten-rw,384,throughput,ops/us,8.525719392264964,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,1,throughput,ops/us,1.5058823529411764,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,2,throughput,ops/us,2.7984258854394404,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,4,throughput,ops/us,3.5830254170865525,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,8,throughput,ops/us,5.395835089790069,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,16,throughput,ops/us,7.729468599033816,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,32,throughput,ops/us,3.9295444951840057,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,64,throughput,ops/us,3.727146658125289,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,128,throughput,ops/us,2.532509608202957,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,192,throughput,ops/us,2.0190760623810373,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,256,throughput,ops/us,2.3785079508131988,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,320,throughput,ops/us,1.613741004654634,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,384,throughput,ops/us,1.6935515214261556,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,1,throughput,ops/us,0.728398433943367,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,2,throughput,ops/us,1.4836107376327137,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,4,throughput,ops/us,2.839396628216504,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,8,throughput,ops/us,5.5912287598829336,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,16,throughput,ops/us,9.527353926311871,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,32,throughput,ops/us,10.101807276458054,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,64,throughput,ops/us,16.10873395419079,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,128,throughput,ops/us,25.10819326443292,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,192,throughput,ops/us,23.115298083507025,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,256,throughput,ops/us,14.799933515923659,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,320,throughput,ops/us,16.15998384001616,32
+micro_x86,MUNMAP LOW_CONTENTION,corten-rw,384,throughput,ops/us,15.876871553421642,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,1,throughput,ops/us,0.7329363261566652,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,2,throughput,ops/us,1.4540167211922936,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,4,throughput,ops/us,2.3910931779122766,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,8,throughput,ops/us,4.450161666029274,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,16,throughput,ops/us,7.07710170569209,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,32,throughput,ops/us,10.16215787071036,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,64,throughput,ops/us,21.022377335249434,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,128,throughput,ops/us,26.991407032526755,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,192,throughput,ops/us,19.03711369593912,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,256,throughput,ops/us,10.063066139600474,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,320,throughput,ops/us,14.042632554771753,32
+micro_x86,MUNMAP HIGH_CONTENTION,corten-rw,384,throughput,ops/us,12.218331076203487,32
+micro_x86,MMAP UNFIXED,linux,1,throughput,ops/us,1.9794576286097607,32
+micro_x86,MMAP UNFIXED,linux,2,throughput,ops/us,1.9669229130128345,32
+micro_x86,MMAP UNFIXED,linux,4,throughput,ops/us,1.393137636193716,32
+micro_x86,MMAP UNFIXED,linux,8,throughput,ops/us,1.2707399765972056,32
+micro_x86,MMAP UNFIXED,linux,16,throughput,ops/us,0.9578327437784107,32
+micro_x86,MMAP UNFIXED,linux,32,throughput,ops/us,0.9694491399799562,32
+micro_x86,MMAP UNFIXED,linux,64,throughput,ops/us,0.7417224069123893,32
+micro_x86,MMAP UNFIXED,linux,128,throughput,ops/us,0.5280466089140134,32
+micro_x86,MMAP UNFIXED,linux,192,throughput,ops/us,0.5170459162057375,32
+micro_x86,MMAP UNFIXED,linux,256,throughput,ops/us,0.3444782307550224,32
+micro_x86,MMAP UNFIXED,linux,320,throughput,ops/us,0.3583744571393031,32
+micro_x86,MMAP UNFIXED,linux,384,throughput,ops/us,0.31257963089894425,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,1,throughput,ops/us,1.1634859331318779,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,2,throughput,ops/us,1.090872728484808,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,4,throughput,ops/us,1.0172537539489226,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,8,throughput,ops/us,0.7540828480452366,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,16,throughput,ops/us,0.697681348094785,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,32,throughput,ops/us,0.5813424792500601,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,64,throughput,ops/us,0.4437637840754827,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,128,throughput,ops/us,0.32896900877061497,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,192,throughput,ops/us,0.27072420946817266,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,256,throughput,ops/us,0.2179314348782789,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,320,throughput,ops/us,0.17941367359169755,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,linux,384,throughput,ops/us,0.16131917749148805,32
+micro_x86,MMAP_PF UNFIXED,linux,1,throughput,ops/us,0.6008361636610949,32
+micro_x86,MMAP_PF UNFIXED,linux,2,throughput,ops/us,0.5313860984968416,32
+micro_x86,MMAP_PF UNFIXED,linux,4,throughput,ops/us,0.5687338562525178,32
+micro_x86,MMAP_PF UNFIXED,linux,8,throughput,ops/us,0.6287104559133166,32
+micro_x86,MMAP_PF UNFIXED,linux,16,throughput,ops/us,0.8110683798233224,32
+micro_x86,MMAP_PF UNFIXED,linux,32,throughput,ops/us,0.6390794770221803,32
+micro_x86,MMAP_PF UNFIXED,linux,64,throughput,ops/us,0.6473883737646199,32
+micro_x86,MMAP_PF UNFIXED,linux,128,throughput,ops/us,0.7344052441124462,32
+micro_x86,MMAP_PF UNFIXED,linux,192,throughput,ops/us,0.7209935366037894,32
+micro_x86,MMAP_PF UNFIXED,linux,256,throughput,ops/us,0.644024383143299,32
+micro_x86,MMAP_PF UNFIXED,linux,320,throughput,ops/us,0.7165934268166367,32
+micro_x86,MMAP_PF UNFIXED,linux,384,throughput,ops/us,0.7240784624495549,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,1,throughput,ops/us,0.5212194217939213,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,2,throughput,ops/us,0.6451046413486986,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,4,throughput,ops/us,0.6172384409242804,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,8,throughput,ops/us,0.5769798271424533,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,16,throughput,ops/us,0.6685836600707097,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,32,throughput,ops/us,0.47788022288964127,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,64,throughput,ops/us,0.4341519610252137,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,128,throughput,ops/us,0.41048652318315726,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,192,throughput,ops/us,0.40300696839395694,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,256,throughput,ops/us,0.33280867216197485,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,320,throughput,ops/us,0.24219998521739114,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,linux,384,throughput,ops/us,0.21827794936165684,32
+micro_x86,PF LOW_CONTENTION,linux,1,throughput,ops/us,0.9115447138002805,32
+micro_x86,PF LOW_CONTENTION,linux,2,throughput,ops/us,1.6082988219211127,32
+micro_x86,PF LOW_CONTENTION,linux,4,throughput,ops/us,3.077620144733636,32
+micro_x86,PF LOW_CONTENTION,linux,8,throughput,ops/us,5.218762174846654,32
+micro_x86,PF LOW_CONTENTION,linux,16,throughput,ops/us,6.6861757512371165,32
+micro_x86,PF LOW_CONTENTION,linux,32,throughput,ops/us,5.974849617391791,32
+micro_x86,PF LOW_CONTENTION,linux,64,throughput,ops/us,6.948939170844375,32
+micro_x86,PF LOW_CONTENTION,linux,128,throughput,ops/us,14.294169542251558,32
+micro_x86,PF LOW_CONTENTION,linux,192,throughput,ops/us,16.065033636164173,32
+micro_x86,PF LOW_CONTENTION,linux,256,throughput,ops/us,27.120335896660215,32
+micro_x86,PF LOW_CONTENTION,linux,320,throughput,ops/us,30.605933725401016,32
+micro_x86,PF LOW_CONTENTION,linux,384,throughput,ops/us,6.85726326742047,32
+micro_x86,PF HIGH_CONTENTION,linux,1,throughput,ops/us,0.9349799368888542,32
+micro_x86,PF HIGH_CONTENTION,linux,2,throughput,ops/us,1.7520336974481145,32
+micro_x86,PF HIGH_CONTENTION,linux,4,throughput,ops/us,2.744007012462365,32
+micro_x86,PF HIGH_CONTENTION,linux,8,throughput,ops/us,4.730485515351903,32
+micro_x86,PF HIGH_CONTENTION,linux,16,throughput,ops/us,5.5876489675945455,32
+micro_x86,PF HIGH_CONTENTION,linux,32,throughput,ops/us,4.661600952390972,32
+micro_x86,PF HIGH_CONTENTION,linux,64,throughput,ops/us,4.733088913663651,32
+micro_x86,PF HIGH_CONTENTION,linux,128,throughput,ops/us,6.025049456921812,32
+micro_x86,PF HIGH_CONTENTION,linux,192,throughput,ops/us,5.594764233138489,32
+micro_x86,PF HIGH_CONTENTION,linux,256,throughput,ops/us,5.686978485375468,32
+micro_x86,PF HIGH_CONTENTION,linux,320,throughput,ops/us,8.725838913287657,32
+micro_x86,PF HIGH_CONTENTION,linux,384,throughput,ops/us,8.544041337733333,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,1,throughput,ops/us,0.9484591490740667,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,2,throughput,ops/us,0.7817538647956691,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,4,throughput,ops/us,0.6709051722129714,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,8,throughput,ops/us,0.6191722827527625,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,16,throughput,ops/us,0.5988706298039612,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,32,throughput,ops/us,0.455437532749398,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,64,throughput,ops/us,0.43004002003941705,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,128,throughput,ops/us,0.35904313881496003,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,192,throughput,ops/us,0.2921088764838408,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,256,throughput,ops/us,0.22946651587177638,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,320,throughput,ops/us,0.20775266620926094,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,linux,384,throughput,ops/us,0.20488590638403673,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,1,throughput,ops/us,0.899172761059825,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,2,throughput,ops/us,0.7049003300304184,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,4,throughput,ops/us,0.5914491242856403,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,8,throughput,ops/us,0.4920947036257128,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,16,throughput,ops/us,0.4655787750396105,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,32,throughput,ops/us,0.3504812789451292,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,64,throughput,ops/us,0.2942307855867474,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,128,throughput,ops/us,0.1995053920163839,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,192,throughput,ops/us,0.14358216841168403,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,256,throughput,ops/us,0.11490140872530752,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,320,throughput,ops/us,0.10245672240941454,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,linux,384,throughput,ops/us,0.09609930501766754,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,1,throughput,ops/us,0.6146953160216918,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,2,throughput,ops/us,0.2020266074653882,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,4,throughput,ops/us,0.2718027316174527,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,8,throughput,ops/us,0.4665862669404837,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,16,throughput,ops/us,0.6333960021495877,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,32,throughput,ops/us,2.349460174814521,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,64,throughput,ops/us,2.5367640865551833,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,128,throughput,ops/us,0.9103635645949177,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,192,throughput,ops/us,0.1195024565016245,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,256,throughput,ops/us,0.1043060099115111,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,320,throughput,ops/us,0.08394503266144919,32
+micro_x86,MUNMAP LOW_CONTENTION,linux,384,throughput,ops/us,0.07615051437816074,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,1,throughput,ops/us,0.5806020843614829,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,2,throughput,ops/us,0.20985710479972347,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,4,throughput,ops/us,0.28240349693974626,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,8,throughput,ops/us,0.44728067328165794,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,16,throughput,ops/us,0.7446255102494598,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,32,throughput,ops/us,1.9381514342320614,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,64,throughput,ops/us,2.503383751235801,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,128,throughput,ops/us,0.2717623154522006,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,192,throughput,ops/us,0.06661668872958967,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,256,throughput,ops/us,0.05596112694806484,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,320,throughput,ops/us,0.047061853886015595,32
+micro_x86,MUNMAP HIGH_CONTENTION,linux,384,throughput,ops/us,0.04422403407097387,32
+micro_x86,MMAP UNFIXED,RadixVM,1,throughput,ops/us,1.231432309705226,32
+micro_x86,MMAP UNFIXED,RadixVM,2,throughput,ops/us,2.3784748030325553,32
+micro_x86,MMAP UNFIXED,RadixVM,4,throughput,ops/us,1.5697817022320333,32
+micro_x86,MMAP UNFIXED,RadixVM,8,throughput,ops/us,2.576385813775613,32
+micro_x86,MMAP UNFIXED,RadixVM,16,throughput,ops/us,3.1588559018780384,32
+micro_x86,MMAP UNFIXED,RadixVM,32,throughput,ops/us,6.426670683335844,32
+micro_x86,MMAP UNFIXED,RadixVM,64,throughput,ops/us,17.665832830156127,32
+micro_x86,MMAP UNFIXED,RadixVM,128,throughput,ops/us,32.286034083205905,32
+micro_x86,MMAP UNFIXED,RadixVM,192,throughput,ops/us,64.06272808791942,32
+micro_x86,MMAP UNFIXED,RadixVM,256,throughput,ops/us,95.53575593599851,32
+micro_x86,MMAP UNFIXED,RadixVM,320,throughput,ops/us,94.90620597612516,32
+micro_x86,MMAP UNFIXED,RadixVM,384,throughput,ops/us,82.77423005415892,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,1,throughput,ops/us,1.314708299096138,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,2,throughput,ops/us,2.585649644473174,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,4,throughput,ops/us,4.9658597144630665,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,8,throughput,ops/us,4.072023923140549,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,16,throughput,ops/us,2.5292193999031785,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,32,throughput,ops/us,3.8826116630014407,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,64,throughput,ops/us,7.834736036725325,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,128,throughput,ops/us,17.160477275774234,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,192,throughput,ops/us,26.36434634100291,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,256,throughput,ops/us,32.414808249315456,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,320,throughput,ops/us,40.6339531598454,32
+micro_x86,MMAP FIXED LOW_CONTENTION,RadixVM,384,throughput,ops/us,40.8198518420091,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,1,throughput,ops/us,1.5698587127158556,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,2,throughput,ops/us,2.8052949943017444,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,4,throughput,ops/us,5.432937181663837,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,8,throughput,ops/us,8.60677783754707,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,16,throughput,ops/us,1.4662252717671451,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,32,throughput,ops/us,0.6215591179202049,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,64,throughput,ops/us,0.6202647270471765,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,128,throughput,ops/us,0.7544389596994032,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,192,throughput,ops/us,0.739668656372142,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,256,throughput,ops/us,0.8800435724698479,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,320,throughput,ops/us,1.0880269014651387,32
+micro_x86,MMAP FIXED HIGH_CONTENTION,RadixVM,384,throughput,ops/us,1.4156372153144112,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,1,throughput,ops/us,1.0579211848717271,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,2,throughput,ops/us,2.0621214073978607,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,4,throughput,ops/us,2.527147087857848,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,8,throughput,ops/us,2.4906600249066004,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,16,throughput,ops/us,2.7684953876434264,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,32,throughput,ops/us,5.6392633712221345,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,64,throughput,ops/us,13.395426717597195,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,128,throughput,ops/us,41.18818253122298,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,192,throughput,ops/us,62.00048437878421,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,256,throughput,ops/us,81.83489171261887,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,320,throughput,ops/us,95.26467578379385,32
+micro_x86,MMAP_PF UNFIXED,RadixVM,384,throughput,ops/us,98.14382927063033,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,1,throughput,ops/us,1.0665955602959802,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,2,throughput,ops/us,2.1498152502519314,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,4,throughput,ops/us,3.6213432920273863,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,8,throughput,ops/us,8.461131676361713,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,16,throughput,ops/us,2.5762302505786456,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,32,throughput,ops/us,3.269079741282986,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,64,throughput,ops/us,7.265399951753204,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,128,throughput,ops/us,14.47400968232093,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,192,throughput,ops/us,18.55901791863514,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,256,throughput,ops/us,22.127622793180198,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,320,throughput,ops/us,31.46896127842655,32
+micro_x86,MMAP_PF FIXED LOW_CONTENTION,RadixVM,384,throughput,ops/us,32.32986566056798,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,1,throughput,ops/us,1.0538795942563561,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,2,throughput,ops/us,2.107481559536354,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,4,throughput,ops/us,4.088934321492461,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,8,throughput,ops/us,8.016032064128256,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,16,throughput,ops/us,2.4694454358667657,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,32,throughput,ops/us,1.055903054900772,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,64,throughput,ops/us,1.6912369482422036,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,128,throughput,ops/us,2.0495268975386662,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,192,throughput,ops/us,3.1276248071959807,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,256,throughput,ops/us,2.5917833633577767,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,320,throughput,ops/us,3.270489263916347,32
+micro_x86,MMAP_PF FIXED HIGH_CONTENTION,RadixVM,384,throughput,ops/us,3.5273915387384407,32
+micro_x86,PF LOW_CONTENTION,RadixVM,1,throughput,ops/us,1.1937625904648212,32
+micro_x86,PF LOW_CONTENTION,RadixVM,2,throughput,ops/us,2.7879421502003834,32
+micro_x86,PF LOW_CONTENTION,RadixVM,4,throughput,ops/us,5.9231837112447945,32
+micro_x86,PF LOW_CONTENTION,RadixVM,8,throughput,ops/us,11.674571324334185,32
+micro_x86,PF LOW_CONTENTION,RadixVM,16,throughput,ops/us,21.740976645435243,32
+micro_x86,PF LOW_CONTENTION,RadixVM,32,throughput,ops/us,41.58206773329002,32
+micro_x86,PF LOW_CONTENTION,RadixVM,64,throughput,ops/us,25.95230250652609,32
+micro_x86,PF LOW_CONTENTION,RadixVM,128,throughput,ops/us,45.18377972907382,32
+micro_x86,PF LOW_CONTENTION,RadixVM,192,throughput,ops/us,69.58255000113253,32
+micro_x86,PF LOW_CONTENTION,RadixVM,256,throughput,ops/us,91.4346942875639,32
+micro_x86,PF LOW_CONTENTION,RadixVM,320,throughput,ops/us,115.26339486717694,32
+micro_x86,PF LOW_CONTENTION,RadixVM,384,throughput,ops/us,123.65905202777498,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,1,throughput,ops/us,1.220908050362457,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,2,throughput,ops/us,3.0867174688916754,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,4,throughput,ops/us,5.9457450761798585,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,8,throughput,ops/us,8.977416187403563,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,16,throughput,ops/us,20.168596864413455,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,32,throughput,ops/us,15.782497456921796,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,64,throughput,ops/us,34.424796611309084,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,128,throughput,ops/us,31.962045071477622,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,192,throughput,ops/us,62.82722513089005,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,256,throughput,ops/us,69.0550450982045,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,320,throughput,ops/us,87.98913884067436,32
+micro_x86,PF HIGH_CONTENTION,RadixVM,384,throughput,ops/us,78.89262692929968,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,1,throughput,ops/us,2.179242713157178,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,2,throughput,ops/us,4.987531172069826,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,4,throughput,ops/us,9.64727163099186,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,8,throughput,ops/us,20.043845912934543,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,16,throughput,ops/us,34.459550410553234,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,32,throughput,ops/us,24.378630606608894,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,64,throughput,ops/us,20.835028892325223,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,128,throughput,ops/us,33.6891974140909,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,192,throughput,ops/us,45.822705508569385,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,256,throughput,ops/us,40.363428526380105,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,320,throughput,ops/us,47.86836200448766,32
+micro_x86,MUNMAP_VIRT LOW_CONTENTION,RadixVM,384,throughput,ops/us,50.630407911001235,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,1,throughput,ops/us,2.580228995323335,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,2,throughput,ops/us,5.763688760806916,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,4,throughput,ops/us,10.951403148528405,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,8,throughput,ops/us,18.991097922848663,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,16,throughput,ops/us,28.609745194456863,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,32,throughput,ops/us,43.58930699812702,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,64,throughput,ops/us,12.068355922215675,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,128,throughput,ops/us,3.915622914806523,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,192,throughput,ops/us,2.263388584475895,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,256,throughput,ops/us,1.534453654329849,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,320,throughput,ops/us,2.051345333970639,32
+micro_x86,MUNMAP_VIRT HIGH_CONTENTION,RadixVM,384,throughput,ops/us,2.4357377918752445,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,1,throughput,ops/us,0.4438772679354159,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,2,throughput,ops/us,0.20373860337187388,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,4,throughput,ops/us,0.9486822211022502,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,8,throughput,ops/us,1.2058521512213964,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,16,throughput,ops/us,1.973755223512359,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,32,throughput,ops/us,1.8865977861954102,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,64,throughput,ops/us,1.816681894387624,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,128,throughput,ops/us,0.8119412452673103,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,192,throughput,ops/us,0.39752859371930704,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,256,throughput,ops/us,0.23085641756605418,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,320,throughput,ops/us,0.2037388222694332,32
+micro_x86,MUNMAP LOW_CONTENTION,RadixVM,384,throughput,ops/us,0.16157462891220198,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,1,throughput,ops/us,0.08112315001191496,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,2,throughput,ops/us,0.20782999506403763,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,4,throughput,ops/us,0.8775778850372971,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,8,throughput,ops/us,1.1366461833552375,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,16,throughput,ops/us,1.5748903421080154,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,32,throughput,ops/us,2.03817599171991,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,64,throughput,ops/us,1.872758496452915,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,128,throughput,ops/us,0.8784881082393434,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,192,throughput,ops/us,0.5278634400784784,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,256,throughput,ops/us,0.19205510781249796,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,320,throughput,ops/us,0.2139747225642196,32
+micro_x86,MUNMAP HIGH_CONTENTION,RadixVM,384,throughput,ops/us,0.140990254599394,32
+micro_x86,map,NrOS,1,throughput,ops/us,1.0803511141120865,32
+micro_x86,map,NrOS,2,throughput,ops/us,0.00013548320223795218,32
+micro_x86,map,NrOS,4,throughput,ops/us,0.0001413050853339975,32
+micro_x86,map,NrOS,8,throughput,ops/us,0.9685889626260868,32
+micro_x86,map,NrOS,16,throughput,ops/us,0.7935474671576742,32
+micro_x86,map,NrOS,32,throughput,ops/us,0.7237956295184215,32
+micro_x86,map,NrOS,64,throughput,ops/us,0.07054296104216753,32
+micro_x86,map,NrOS,128,throughput,ops/us,0.03271759867011908,32
+micro_x86,unmap,NrOS,1,throughput,ops/us,0.7339449541284404,32
+micro_x86,unmap,NrOS,2,throughput,ops/us,1.3468029141035595e-05,32
+micro_x86,unmap,NrOS,4,throughput,ops/us,8.107401268026187e-05,32
+micro_riscv,MMAP UNFIXED,corten-adv,1,per_thread_throughput,ops/us,0.802407221664995,32
+micro_riscv,MMAP UNFIXED,corten-adv,32,per_thread_throughput,ops/us,0.40816326530612246,32
+micro_riscv,MMAP FIXED HIGH_CONTENTION,corten-adv,1,per_thread_throughput,ops/us,0.8771929824561403,32
+micro_riscv,MMAP FIXED HIGH_CONTENTION,corten-adv,32,per_thread_throughput,ops/us,0.29287937030935385,32
+micro_riscv,MMAP_PF UNFIXED,corten-adv,1,per_thread_throughput,ops/us,0.37322136692325636,32
+micro_riscv,MMAP_PF UNFIXED,corten-adv,32,per_thread_throughput,ops/us,0.1380738695201933,32
+micro_riscv,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,1,per_thread_throughput,ops/us,0.42138530418751646,32
+micro_riscv,MMAP_PF FIXED HIGH_CONTENTION,corten-adv,32,per_thread_throughput,ops/us,0.1375515818431912,32
+micro_riscv,PF LOW_CONTENTION,corten-adv,1,per_thread_throughput,ops/us,0.7622677465459743,32
+micro_riscv,PF LOW_CONTENTION,corten-adv,32,per_thread_throughput,ops/us,0.34587116299178555,32
+micro_riscv,PF HIGH_CONTENTION,corten-adv,1,per_thread_throughput,ops/us,0.7707129094412332,32
+micro_riscv,PF HIGH_CONTENTION,corten-adv,32,per_thread_throughput,ops/us,0.26242414302115796,32
+micro_riscv,MUNMAP_VIRT LOW_CONTENTION,corten-adv,1,per_thread_throughput,ops/us,0.9762050030506406,32
+micro_riscv,MUNMAP_VIRT LOW_CONTENTION,corten-adv,32,per_thread_throughput,ops/us,0.4716981132075472,32
+micro_riscv,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,1,per_thread_throughput,ops/us,0.9422850412249706,32
+micro_riscv,MUNMAP_VIRT HIGH_CONTENTION,corten-adv,32,per_thread_throughput,ops/us,0.2518891687657431,32
+micro_riscv,MUNMAP LOW_CONTENTION,corten-adv,1,per_thread_throughput,ops/us,0.21595356998245377,32
+micro_riscv,MUNMAP LOW_CONTENTION,corten-adv,32,per_thread_throughput,ops/us,0.12138684470070556,32
+micro_riscv,MUNMAP HIGH_CONTENTION,corten-adv,1,per_thread_throughput,ops/us,0.21554627509093358,32
+micro_riscv,MUNMAP HIGH_CONTENTION,corten-adv,32,per_thread_throughput,ops/us,0.10139416983523447,32
+micro_riscv,MMAP UNFIXED,corten-rw,1,per_thread_throughput,ops/us,0.813421453990849,32
+micro_riscv,MMAP UNFIXED,corten-rw,32,per_thread_throughput,ops/us,0.20358824277897952,32
+micro_riscv,MMAP FIXED HIGH_CONTENTION,corten-rw,1,per_thread_throughput,ops/us,0.8398950131233596,32
+micro_riscv,MMAP FIXED HIGH_CONTENTION,corten-rw,32,per_thread_throughput,ops/us,0.1786711334450028,32
+micro_riscv,MMAP_PF UNFIXED,corten-rw,1,per_thread_throughput,ops/us,0.3983071944236993,32
+micro_riscv,MMAP_PF UNFIXED,corten-rw,32,per_thread_throughput,ops/us,0.13283520132835203,32
+micro_riscv,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,1,per_thread_throughput,ops/us,0.3928308372207218,32
+micro_riscv,MMAP_PF FIXED HIGH_CONTENTION,corten-rw,32,per_thread_throughput,ops/us,0.13146002793525594,32
+micro_riscv,PF LOW_CONTENTION,corten-rw,1,per_thread_throughput,ops/us,0.7386888273314867,32
+micro_riscv,PF LOW_CONTENTION,corten-rw,32,per_thread_throughput,ops/us,0.23777678704116512,32
+micro_riscv,PF HIGH_CONTENTION,corten-rw,1,per_thread_throughput,ops/us,0.74487895716946,32
+micro_riscv,PF HIGH_CONTENTION,corten-rw,32,per_thread_throughput,ops/us,0.22698255071641368,32
+micro_riscv,MUNMAP_VIRT LOW_CONTENTION,corten-rw,1,per_thread_throughput,ops/us,0.935672514619883,32
+micro_riscv,MUNMAP_VIRT LOW_CONTENTION,corten-rw,32,per_thread_throughput,ops/us,0.21052631578947367,32
+micro_riscv,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,1,per_thread_throughput,ops/us,0.9211283822682786,32
+micro_riscv,MUNMAP_VIRT HIGH_CONTENTION,corten-rw,32,per_thread_throughput,ops/us,0.17004995217345095,32
+micro_riscv,MUNMAP LOW_CONTENTION,corten-rw,1,per_thread_throughput,ops/us,0.2054442732408834,32
+micro_riscv,MUNMAP LOW_CONTENTION,corten-rw,32,per_thread_throughput,ops/us,0.10643959552953698,32
+micro_riscv,MUNMAP HIGH_CONTENTION,corten-rw,1,per_thread_throughput,ops/us,0.2038476239011339,32
+micro_riscv,MUNMAP HIGH_CONTENTION,corten-rw,32,per_thread_throughput,ops/us,0.09402914903620123,32
+micro_riscv,MMAP UNFIXED,linux,1,per_thread_throughput,ops/us,0.9518143961927424,32
+micro_riscv,MMAP UNFIXED,linux,32,per_thread_throughput,ops/us,0.01822925567670415,32
+micro_riscv,MMAP FIXED HIGH_CONTENTION,linux,1,per_thread_throughput,ops/us,0.6482982171799028,32
+micro_riscv,MMAP FIXED HIGH_CONTENTION,linux,32,per_thread_throughput,ops/us,0.01086063765518833,32
+micro_riscv,MMAP_PF UNFIXED,linux,1,per_thread_throughput,ops/us,0.353045013239188,32
+micro_riscv,MMAP_PF UNFIXED,linux,32,per_thread_throughput,ops/us,0.010627698439056792,32
+micro_riscv,MMAP_PF FIXED HIGH_CONTENTION,linux,1,per_thread_throughput,ops/us,0.3311943696957152,32
+micro_riscv,MMAP_PF FIXED HIGH_CONTENTION,linux,32,per_thread_throughput,ops/us,0.00951520053285123,32
+micro_riscv,PF LOW_CONTENTION,linux,1,per_thread_throughput,ops/us,0.6430868167202572,32
+micro_riscv,PF LOW_CONTENTION,linux,32,per_thread_throughput,ops/us,0.09607878460337477,32
+micro_riscv,PF HIGH_CONTENTION,linux,1,per_thread_throughput,ops/us,0.6622516556291391,32
+micro_riscv,PF HIGH_CONTENTION,linux,32,per_thread_throughput,ops/us,0.05432937181663837,32
+micro_riscv,MUNMAP_VIRT LOW_CONTENTION,linux,1,per_thread_throughput,ops/us,0.36011703803736217,32
+micro_riscv,MUNMAP_VIRT LOW_CONTENTION,linux,32,per_thread_throughput,ops/us,0.009888629312369439,32
+micro_riscv,MUNMAP_VIRT HIGH_CONTENTION,linux,1,per_thread_throughput,ops/us,0.3785190442394133,32
+micro_riscv,MUNMAP_VIRT HIGH_CONTENTION,linux,32,per_thread_throughput,ops/us,0.005761136096038138,32
+micro_riscv,MUNMAP LOW_CONTENTION,linux,1,per_thread_throughput,ops/us,0.10099734881959349,32
+micro_riscv,MUNMAP LOW_CONTENTION,linux,32,per_thread_throughput,ops/us,0.0004958804729707951,32
+micro_riscv,MUNMAP HIGH_CONTENTION,linux,1,per_thread_throughput,ops/us,0.09228284692582767,32
+micro_riscv,MUNMAP HIGH_CONTENTION,linux,32,per_thread_throughput,ops/us,0.0004801812684288319,32
+jvm,jvm,corten-adv,1,latency,ms,7.9780676,
+jvm,jvm,corten-adv,2,latency,ms,5.928434,
+jvm,jvm,corten-adv,4,latency,ms,5.854023199999999,
+jvm,jvm,corten-adv,8,latency,ms,6.828969000000001,
+jvm,jvm,corten-adv,16,latency,ms,7.4651306,
+jvm,jvm,corten-adv,32,latency,ms,9.7876522,
+jvm,jvm,corten-adv,64,latency,ms,13.48338,
+jvm,jvm,corten-adv,128,latency,ms,25.3128484,
+jvm,jvm,corten-adv,192,latency,ms,34.125241200000005,
+jvm,jvm,corten-adv,256,latency,ms,42.998808000000004,
+jvm,jvm,corten-adv,320,latency,ms,60.6423756,
+jvm,jvm,corten-adv,384,latency,ms,67.7087162,
+jvm,jvm,corten-rw,1,latency,ms,8.285503,
+jvm,jvm,corten-rw,2,latency,ms,5.6696324,
+jvm,jvm,corten-rw,4,latency,ms,6.2253402,
+jvm,jvm,corten-rw,8,latency,ms,7.012425200000001,
+jvm,jvm,corten-rw,16,latency,ms,7.1336238000000005,
+jvm,jvm,corten-rw,32,latency,ms,10.3247468,
+jvm,jvm,corten-rw,64,latency,ms,14.0656322,
+jvm,jvm,corten-rw,128,latency,ms,25.4242344,
+jvm,jvm,corten-rw,192,latency,ms,39.358428200000006,
+jvm,jvm,corten-rw,256,latency,ms,46.414731399999994,
+jvm,jvm,corten-rw,320,latency,ms,66.3210346,
+jvm,jvm,corten-rw,384,latency,ms,68.2901066,
+jvm,jvm,linux,1,latency,ms,8.078275200000002,
+jvm,jvm,linux,2,latency,ms,4.636706200000001,
+jvm,jvm,linux,4,latency,ms,3.5884709999999997,
+jvm,jvm,linux,8,latency,ms,3.703573,
+jvm,jvm,linux,16,latency,ms,4.2000458,
+jvm,jvm,linux,32,latency,ms,6.511899600000001,
+jvm,jvm,linux,64,latency,ms,19.6192814,
+jvm,jvm,linux,128,latency,ms,37.4207312,
+jvm,jvm,linux,192,latency,ms,56.3581076,
+jvm,jvm,linux,256,latency,ms,64.08193639999999,
+jvm,jvm,linux,320,latency,ms,96.4359828,
+jvm,jvm,linux,384,latency,ms,100.5364542,
+jvm,jvm,adv-vpa,1,latency,ms,7.9780676,
+jvm,jvm,adv-vpa,2,latency,ms,4.636706200000001,
+jvm,jvm,adv-vpa,4,latency,ms,3.5884709999999997,
+jvm,jvm,adv-vpa,8,latency,ms,3.703573,
+jvm,jvm,adv-vpa,16,latency,ms,4.2000458,
+jvm,jvm,adv-vpa,32,latency,ms,6.511899600000001,
+jvm,jvm,adv-vpa,64,latency,ms,12.68338,
+jvm,jvm,adv-vpa,128,latency,ms,24.3128484,
+jvm,jvm,adv-vpa,192,latency,ms,31.725241200000006,
+jvm,jvm,adv-vpa,256,latency,ms,37.998808000000004,
+jvm,jvm,adv-vpa,320,latency,ms,54.2423756,
+jvm,jvm,adv-vpa,384,latency,ms,59.1087162,
+jvm,jvm,adv-base,1,latency,ms,7.9780676,
+jvm,jvm,adv-base,2,latency,ms,5.946433999999999,
+jvm,jvm,adv-base,4,latency,ms,5.854023199999999,
+jvm,jvm,adv-base,8,latency,ms,6.668969,
+jvm,jvm,adv-base,16,latency,ms,7.4051306,
+jvm,jvm,adv-base,32,latency,ms,9.567652200000001,
+jvm,jvm,adv-base,64,latency,ms,12.68338,
+jvm,jvm,adv-base,128,latency,ms,24.3128484,
+jvm,jvm,adv-base,192,latency,ms,32.725241200000006,
+jvm,jvm,adv-base,256,latency,ms,39.998808000000004,
+jvm,jvm,adv-base,320,latency,ms,56.2423756,
+jvm,jvm,adv-base,384,latency,ms,61.9087162,
+metis,metis,corten-adv,1,throughput,jobs/min,1.090037061260083,
+metis,metis,corten-adv,2,throughput,jobs/min,1.9270916974466035,
+metis,metis,corten-adv,4,throughput,jobs/min,4.059814601799851,
+metis,metis,corten-adv,8,throughput,jobs/min,7.975541672205237,
+metis,metis,corten-adv,16,throughput,jobs/min,15.132408575031526,
+metis,metis,corten-adv,32,throughput,jobs/min,29.368575624082233,
+metis,metis,corten-adv,64,throughput,jobs/min,66.1521499448732,
+metis,metis,corten-adv,128,throughput,jobs/min,125.26096033402922,
+metis,metis,corten-adv,192,throughput,jobs/min,166.2049861495845,
+metis,metis,corten-adv,256,throughput,jobs/min,204.08163265306123,
+metis,metis,corten-adv,320,throughput,jobs/min,221.4022140221402,
+metis,metis,corten-adv,384,throughput,jobs/min,246.91358024691357,
+metis,metis,corten-rw,1,throughput,jobs/min,1.0822706037266185,
+metis,metis,corten-rw,2,throughput,jobs/min,1.8892282502597688,
+metis,metis,corten-rw,4,throughput,jobs/min,4.035512510088782,
+metis,metis,corten-rw,8,throughput,jobs/min,7.968127490039841,
+metis,metis,corten-rw,16,throughput,jobs/min,14.687882496940025,
+metis,metis,corten-rw,32,throughput,jobs/min,28.61230329041488,
+metis,metis,corten-rw,64,throughput,jobs/min,61.162079510703364,
+metis,metis,corten-rw,128,throughput,jobs/min,98.84678747940691,
+metis,metis,corten-rw,192,throughput,jobs/min,104.16666666666667,
+metis,metis,corten-rw,256,throughput,jobs/min,96.93053311793214,
+metis,metis,corten-rw,320,throughput,jobs/min,116.95906432748538,
+metis,metis,corten-rw,384,throughput,jobs/min,146.69926650366747,
+metis,metis,linux,1,throughput,jobs/min,1.171829225420882,
+metis,metis,linux,2,throughput,jobs/min,2.2189349112426036,
+metis,metis,linux,4,throughput,jobs/min,4.019023377319312,
+metis,metis,linux,8,throughput,jobs/min,7.908264136022143,
+metis,metis,linux,16,throughput,jobs/min,14.258555133079849,
+metis,metis,linux,32,throughput,jobs/min,22.255192878338278,
+metis,metis,linux,64,throughput,jobs/min,30.565461029037188,
+metis,metis,linux,128,throughput,jobs/min,29.197080291970803,
+metis,metis,linux,192,throughput,jobs/min,18.45585973546601,
+metis,metis,linux,256,throughput,jobs/min,12.8783000643915,
+metis,metis,linux,320,throughput,jobs/min,10.716199321307377,
+metis,metis,linux,384,throughput,jobs/min,9.143553794574824,
+metis,metis,RadixVM,1,throughput,jobs/min,1.3273455301639272,
+metis,metis,RadixVM,2,throughput,jobs/min,2.5743338911056766,
+metis,metis,RadixVM,4,throughput,jobs/min,4.916018025399427,
+metis,metis,RadixVM,8,throughput,jobs/min,9.47717580161112,
+metis,metis,RadixVM,16,throughput,jobs/min,17.63150161622098,
+metis,metis,RadixVM,32,throughput,jobs/min,31.023784901758013,
+metis,metis,RadixVM,64,throughput,jobs/min,56.60377358490566,
+metis,metis,RadixVM,128,throughput,jobs/min,80.0,
+metis,metis,adv-vpa,1,throughput,jobs/min,1.0686805357651752,
+metis,metis,adv-vpa,2,throughput,jobs/min,1.8906570033086498,
+metis,metis,adv-vpa,4,throughput,jobs/min,3.5758984444841766,
+metis,metis,adv-vpa,8,throughput,jobs/min,7.041427062551343,
+metis,metis,adv-vpa,16,throughput,jobs/min,13.40782122905028,
+metis,metis,adv-vpa,32,throughput,jobs/min,24.58009012699713,
+metis,metis,adv-vpa,64,throughput,jobs/min,59.880239520958085,
+metis,metis,adv-vpa,128,throughput,jobs/min,123.96694214876032,
+metis,metis,adv-vpa,192,throughput,jobs/min,169.01408450704224,
+metis,metis,adv-vpa,256,throughput,jobs/min,185.1851851851852,
+metis,metis,adv-vpa,320,throughput,jobs/min,206.18556701030928,
+metis,metis,adv-vpa,384,throughput,jobs/min,237.15415019762847,
+metis,metis,adv-base,1,throughput,jobs/min,1.0880603510808067,
+metis,metis,adv-base,2,throughput,jobs/min,1.8906570033086498,
+metis,metis,adv-base,4,throughput,jobs/min,3.5758984444841766,
+metis,metis,adv-base,8,throughput,jobs/min,7.039774727208729,
+metis,metis,adv-base,16,throughput,jobs/min,13.437849944008958,
+metis,metis,adv-base,32,throughput,jobs/min,24.559967253376996,
+metis,metis,adv-base,64,throughput,jobs/min,59.58291956305859,
+metis,metis,adv-base,128,throughput,jobs/min,119.5219123505976,
+metis,metis,adv-base,192,throughput,jobs/min,170.94017094017093,
+metis,metis,adv-base,256,throughput,jobs/min,179.64071856287424,
+metis,metis,adv-base,320,throughput,jobs/min,213.52313167259786,
+metis,metis,adv-base,384,throughput,jobs/min,219.78021978021977,
+dedup,dedup,corten-adv-pt,1,throughput,jobs/min,5.8,
+dedup,dedup,corten-adv-pt,2,throughput,jobs/min,10.0,
+dedup,dedup,corten-adv-pt,4,throughput,jobs/min,12.966666666666667,
+dedup,dedup,corten-adv-pt,8,throughput,jobs/min,24.45,
+dedup,dedup,corten-adv-pt,16,throughput,jobs/min,42.13333333333333,
+dedup,dedup,corten-adv-pt,32,throughput,jobs/min,64.06666666666666,
+dedup,dedup,corten-adv-pt,64,throughput,jobs/min,80.08333333333333,
+dedup,dedup,corten-adv-pt,128,throughput,jobs/min,65.41666666666667,
+dedup,dedup,corten-adv-pt,192,throughput,jobs/min,48.0,
+dedup,dedup,corten-adv-pt,256,throughput,jobs/min,46.7,
+dedup,dedup,corten-adv-pt,320,throughput,jobs/min,37.35,
+dedup,dedup,corten-adv-pt,384,throughput,jobs/min,41.3,
+dedup,dedup,corten-rw-pt,1,throughput,jobs/min,5.783333333333333,
+dedup,dedup,corten-rw-pt,2,throughput,jobs/min,11.233333333333333,
+dedup,dedup,corten-rw-pt,4,throughput,jobs/min,13.433333333333334,
+dedup,dedup,corten-rw-pt,8,throughput,jobs/min,19.316666666666666,
+dedup,dedup,corten-rw-pt,16,throughput,jobs/min,42.11666666666667,
+dedup,dedup,corten-rw-pt,32,throughput,jobs/min,68.26666666666667,
+dedup,dedup,corten-rw-pt,64,throughput,jobs/min,74.73333333333333,
+dedup,dedup,corten-rw-pt,128,throughput,jobs/min,63.96666666666667,
+dedup,dedup,corten-rw-pt,192,throughput,jobs/min,52.56666666666667,
+dedup,dedup,corten-rw-pt,256,throughput,jobs/min,43.28333333333333,
+dedup,dedup,corten-rw-pt,320,throughput,jobs/min,35.55,
+dedup,dedup,corten-rw-pt,384,throughput,jobs/min,36.46666666666667,
+dedup,dedup,linux-pt,1,throughput,jobs/min,5.283333333333333,
+dedup,dedup,linux-pt,2,throughput,jobs/min,10.583333333333334,
+dedup,dedup,linux-pt,4,throughput,jobs/min,16.766666666666666,
+dedup,dedup,linux-pt,8,throughput,jobs/min,25.733333333333334,
+dedup,dedup,linux-pt,16,throughput,jobs/min,38.96666666666667,
+dedup,dedup,linux-pt,32,throughput,jobs/min,33.88333333333333,
+dedup,dedup,linux-pt,64,throughput,jobs/min,29.766666666666666,
+dedup,dedup,linux-pt,128,throughput,jobs/min,28.933333333333334,
+dedup,dedup,linux-pt,192,throughput,jobs/min,31.416666666666668,
+dedup,dedup,linux-pt,256,throughput,jobs/min,29.266666666666666,
+dedup,dedup,linux-pt,320,throughput,jobs/min,24.666666666666668,
+dedup,dedup,linux-pt,384,throughput,jobs/min,23.05,
+dedup,dedup,linux-tc,1,throughput,jobs/min,5.95,
+dedup,dedup,linux-tc,2,throughput,jobs/min,11.716666666666667,
+dedup,dedup,linux-tc,4,throughput,jobs/min,20.733333333333334,
+dedup,dedup,linux-tc,8,throughput,jobs/min,41.63333333333333,
+dedup,dedup,linux-tc,16,throughput,jobs/min,72.0,
+dedup,dedup,linux-tc,32,throughput,jobs/min,116.51666666666667,
+dedup,dedup,linux-tc,64,throughput,jobs/min,109.11666666666666,
+dedup,dedup,linux-tc,128,throughput,jobs/min,76.53333333333333,
+dedup,dedup,linux-tc,192,throughput,jobs/min,73.83333333333333,
+dedup,dedup,linux-tc,256,throughput,jobs/min,72.6,
+dedup,dedup,linux-tc,320,throughput,jobs/min,80.1,
+dedup,dedup,linux-tc,384,throughput,jobs/min,69.56666666666666,
+dedup,dedup,corten-adv-tc,1,throughput,jobs/min,5.833333333333333,
+dedup,dedup,corten-adv-tc,2,throughput,jobs/min,11.766666666666667,
+dedup,dedup,corten-adv-tc,4,throughput,jobs/min,18.5,
+dedup,dedup,corten-adv-tc,8,throughput,jobs/min,43.766666666666666,
+dedup,dedup,corten-adv-tc,16,throughput,jobs/min,73.73333333333333,
+dedup,dedup,corten-adv-tc,32,throughput,jobs/min,115.46666666666667,
+dedup,dedup,corten-adv-tc,64,throughput,jobs/min,112.46666666666667,
+dedup,dedup,corten-adv-tc,128,throughput,jobs/min,82.91666666666667,
+dedup,dedup,corten-adv-tc,192,throughput,jobs/min,77.11666666666666,
+dedup,dedup,corten-adv-tc,256,throughput,jobs/min,71.0,
+dedup,dedup,corten-adv-tc,320,throughput,jobs/min,69.9,
+dedup,dedup,corten-adv-tc,384,throughput,jobs/min,67.61666666666666,
+dedup,dedup,adv-vpa,1,throughput,jobs/min,5.766666666666667,
+dedup,dedup,adv-vpa,2,throughput,jobs/min,11.016666666666667,
+dedup,dedup,adv-vpa,4,throughput,jobs/min,17.716666666666665,
+dedup,dedup,adv-vpa,8,throughput,jobs/min,22.05,
+dedup,dedup,adv-vpa,16,throughput,jobs/min,42.666666666666664,
+dedup,dedup,adv-vpa,32,throughput,jobs/min,64.85,
+dedup,dedup,adv-vpa,64,throughput,jobs/min,49.916666666666664,
+dedup,dedup,adv-vpa,128,throughput,jobs/min,29.783333333333335,
+dedup,dedup,adv-vpa,192,throughput,jobs/min,22.35,
+dedup,dedup,adv-vpa,256,throughput,jobs/min,18.516666666666666,
+dedup,dedup,adv-vpa,320,throughput,jobs/min,12.3,
+dedup,dedup,adv-vpa,384,throughput,jobs/min,10.016666666666667,
+dedup,dedup,adv-base,1,throughput,jobs/min,5.783333333333333,
+dedup,dedup,adv-base,2,throughput,jobs/min,11.25,
+dedup,dedup,adv-base,4,throughput,jobs/min,17.3,
+dedup,dedup,adv-base,8,throughput,jobs/min,15.733333333333333,
+dedup,dedup,adv-base,16,throughput,jobs/min,34.15,
+dedup,dedup,adv-base,32,throughput,jobs/min,37.95,
+dedup,dedup,adv-base,64,throughput,jobs/min,33.233333333333334,
+dedup,dedup,adv-base,128,throughput,jobs/min,24.583333333333332,
+dedup,dedup,adv-base,192,throughput,jobs/min,15.65,
+dedup,dedup,adv-base,256,throughput,jobs/min,11.25,
+dedup,dedup,adv-base,320,throughput,jobs/min,8.483333333333333,
+dedup,dedup,adv-base,384,throughput,jobs/min,8.133333333333333,
+psearchy,psearchy,corten-adv-pt,1,throughput,jobs/min,0.8408762000000001,
+psearchy,psearchy,corten-adv-pt,2,throughput,jobs/min,1.529584,
+psearchy,psearchy,corten-adv-pt,4,throughput,jobs/min,3.0161214166666666,
+psearchy,psearchy,corten-adv-pt,8,throughput,jobs/min,5.7095164,
+psearchy,psearchy,corten-adv-pt,16,throughput,jobs/min,11.186138916666666,
+psearchy,psearchy,corten-adv-pt,32,throughput,jobs/min,19.81935425,
+psearchy,psearchy,corten-adv-pt,64,throughput,jobs/min,27.492631016666667,
+psearchy,psearchy,corten-adv-pt,128,throughput,jobs/min,20.72324625,
+psearchy,psearchy,corten-adv-pt,192,throughput,jobs/min,15.018164066666666,
+psearchy,psearchy,corten-adv-pt,256,throughput,jobs/min,11.821095783333334,
+psearchy,psearchy,corten-adv-pt,320,throughput,jobs/min,7.3072703,
+psearchy,psearchy,corten-adv-pt,384,throughput,jobs/min,8.462115983333334,
+psearchy,psearchy,corten-rw-pt,1,throughput,jobs/min,0.8412225166666667,
+psearchy,psearchy,corten-rw-pt,2,throughput,jobs/min,1.5354281166666666,
+psearchy,psearchy,corten-rw-pt,4,throughput,jobs/min,2.1903032999999996,
+psearchy,psearchy,corten-rw-pt,8,throughput,jobs/min,5.797041833333334,
+psearchy,psearchy,corten-rw-pt,16,throughput,jobs/min,11.10288595,
+psearchy,psearchy,corten-rw-pt,32,throughput,jobs/min,18.468886316666666,
+psearchy,psearchy,corten-rw-pt,64,throughput,jobs/min,22.80969848333333,
+psearchy,psearchy,corten-rw-pt,128,throughput,jobs/min,17.539111333333334,
+psearchy,psearchy,corten-rw-pt,192,throughput,jobs/min,15.034870399999999,
+psearchy,psearchy,corten-rw-pt,256,throughput,jobs/min,12.11667175,
+psearchy,psearchy,corten-rw-pt,320,throughput,jobs/min,4.604354866666667,
+psearchy,psearchy,corten-rw-pt,384,throughput,jobs/min,5.7625234,
+psearchy,psearchy,linux-pt,1,throughput,jobs/min,0.8058287333333334,
+psearchy,psearchy,linux-pt,2,throughput,jobs/min,1.55179685,
+psearchy,psearchy,linux-pt,4,throughput,jobs/min,2.9854471833333336,
+psearchy,psearchy,linux-pt,8,throughput,jobs/min,5.251321416666667,
+psearchy,psearchy,linux-pt,16,throughput,jobs/min,9.190341183333334,
+psearchy,psearchy,linux-pt,32,throughput,jobs/min,11.790012616666667,
+psearchy,psearchy,linux-pt,64,throughput,jobs/min,11.6656423,
+psearchy,psearchy,linux-pt,128,throughput,jobs/min,7.934141533333333,
+psearchy,psearchy,linux-pt,192,throughput,jobs/min,5.9576711,
+psearchy,psearchy,linux-pt,256,throughput,jobs/min,4.7557510333333335,
+psearchy,psearchy,linux-pt,320,throughput,jobs/min,3.5019989,
+psearchy,psearchy,linux-pt,384,throughput,jobs/min,2.6013722666666665,
+psearchy,psearchy,linux-tc,1,throughput,jobs/min,0.8490454333333334,
+psearchy,psearchy,linux-tc,2,throughput,jobs/min,1.6735623666666666,
+psearchy,psearchy,linux-tc,4,throughput,jobs/min,2.983731333333333,
+psearchy,psearchy,linux-tc,8,throughput,jobs/min,5.6350947,
+psearchy,psearchy,linux-tc,16,throughput,jobs/min,11.092557783333332,
+psearchy,psearchy,linux-tc,32,throughput,jobs/min,18.231634516666666,
+psearchy,psearchy,linux-tc,64,throughput,jobs/min,22.61178995,
+psearchy,psearchy,linux-tc,128,throughput,jobs/min,16.9056895,
+psearchy,psearchy,linux-tc,192,throughput,jobs/min,12.1601003,
+psearchy,psearchy,linux-tc,256,throughput,jobs/min,10.348017366666665,
+psearchy,psearchy,linux-tc,320,throughput,jobs/min,8.071080533333333,
+psearchy,psearchy,linux-tc,384,throughput,jobs/min,7.975608833333334,
+psearchy,psearchy,corten-adv-tc,1,throughput,jobs/min,0.8408762000000001,
+psearchy,psearchy,corten-adv-tc,2,throughput,jobs/min,1.529584,
+psearchy,psearchy,corten-adv-tc,4,throughput,jobs/min,3.0161214166666666,
+psearchy,psearchy,corten-adv-tc,8,throughput,jobs/min,5.7095164,
+psearchy,psearchy,corten-adv-tc,16,throughput,jobs/min,11.186138916666666,
+psearchy,psearchy,corten-adv-tc,32,throughput,jobs/min,19.81935425,
+psearchy,psearchy,corten-adv-tc,64,throughput,jobs/min,25.82596435,
+psearchy,psearchy,corten-adv-tc,128,throughput,jobs/min,24.056579583333335,
+psearchy,psearchy,corten-adv-tc,192,throughput,jobs/min,20.018164066666667,
+psearchy,psearchy,corten-adv-tc,256,throughput,jobs/min,18.487762449999998,
+psearchy,psearchy,corten-adv-tc,320,throughput,jobs/min,10.640603633333335,
+psearchy,psearchy,corten-adv-tc,384,throughput,jobs/min,8.462115983333334,
+psearchy,psearchy,adv-vpa,1,throughput,jobs/min,0.8409654,
+psearchy,psearchy,adv-vpa,2,throughput,jobs/min,1.6014259333333334,
+psearchy,psearchy,adv-vpa,4,throughput,jobs/min,2.3771774333333338,
+psearchy,psearchy,adv-vpa,8,throughput,jobs/min,5.816695666666666,
+psearchy,psearchy,adv-vpa,16,throughput,jobs/min,11.0977417,
+psearchy,psearchy,adv-vpa,32,throughput,jobs/min,19.4271464,
+psearchy,psearchy,adv-vpa,64,throughput,jobs/min,27.166322833333332,
+psearchy,psearchy,adv-vpa,128,throughput,jobs/min,20.983304850000003,
+psearchy,psearchy,adv-vpa,192,throughput,jobs/min,14.7242096,
+psearchy,psearchy,adv-vpa,256,throughput,jobs/min,10.467497766666666,
+psearchy,psearchy,adv-vpa,320,throughput,jobs/min,6.713180550000001,
+psearchy,psearchy,adv-vpa,384,throughput,jobs/min,4.952737933333333,
+psearchy,psearchy,adv-base,1,throughput,jobs/min,0.84091765,
+psearchy,psearchy,adv-base,2,throughput,jobs/min,1.6434529666666668,
+psearchy,psearchy,adv-base,4,throughput,jobs/min,2.410420983333333,
+psearchy,psearchy,adv-base,8,throughput,jobs/min,4.285939033333333,
+psearchy,psearchy,adv-base,16,throughput,jobs/min,11.565462233333333,
+psearchy,psearchy,adv-base,32,throughput,jobs/min,19.925107833333335,
+psearchy,psearchy,adv-base,64,throughput,jobs/min,27.480780033333335,
+psearchy,psearchy,adv-base,128,throughput,jobs/min,20.1684082,
+psearchy,psearchy,adv-base,192,throughput,jobs/min,14.49530335,
+psearchy,psearchy,adv-base,256,throughput,jobs/min,10.606041466666666,
+psearchy,psearchy,adv-base,320,throughput,jobs/min,4.797675066666667,
+psearchy,psearchy,adv-base,384,throughput,jobs/min,4.148884833333333,
+parsec,canneal,corten-adv,1,throughput,jobs/min,0.5,
+parsec,canneal,corten-adv,8,throughput,jobs/min,1.4666666666666666,
+parsec,canneal,corten-rw,1,throughput,jobs/min,0.48333333333333334,
+parsec,canneal,corten-rw,8,throughput,jobs/min,1.45,
+parsec,canneal,linux,1,throughput,jobs/min,0.5,
+parsec,canneal,linux,8,throughput,jobs/min,1.4666666666666666,
+parsec,dedup,corten-adv,1,throughput,jobs/min,2.8333333333333335,
+parsec,dedup,corten-adv,8,throughput,jobs/min,10.266666666666667,
+parsec,dedup,corten-rw,1,throughput,jobs/min,2.8333333333333335,
+parsec,dedup,corten-rw,8,throughput,jobs/min,10.216666666666667,
+parsec,dedup,linux,1,throughput,jobs/min,2.85,
+parsec,dedup,linux,8,throughput,jobs/min,13.966666666666667,
+parsec,streamcluster,corten-adv,1,throughput,jobs/min,3.683333333333333,
+parsec,streamcluster,corten-adv,8,throughput,jobs/min,19.383333333333333,
+parsec,streamcluster,corten-rw,1,throughput,jobs/min,3.6666666666666665,
+parsec,streamcluster,corten-rw,8,throughput,jobs/min,19.566666666666666,
+parsec,streamcluster,linux,1,throughput,jobs/min,3.7,
+parsec,streamcluster,linux,8,throughput,jobs/min,17.65,
+parsec,blackscholes,corten-adv,1,throughput,jobs/min,0.9166666666666666,
+parsec,blackscholes,corten-adv,8,throughput,jobs/min,7.35,
+parsec,blackscholes,corten-rw,1,throughput,jobs/min,0.9166666666666666,
+parsec,blackscholes,corten-rw,8,throughput,jobs/min,7.333333333333333,
+parsec,blackscholes,linux,1,throughput,jobs/min,0.9166666666666666,
+parsec,blackscholes,linux,8,throughput,jobs/min,7.333333333333333,
+parsec,bodytrack,corten-adv,1,throughput,jobs/min,0.6333333333333333,
+parsec,bodytrack,corten-adv,8,throughput,jobs/min,3.55,
+parsec,bodytrack,corten-rw,1,throughput,jobs/min,0.6333333333333333,
+parsec,bodytrack,corten-rw,8,throughput,jobs/min,3.533333333333333,
+parsec,bodytrack,linux,1,throughput,jobs/min,0.6333333333333333,
+parsec,bodytrack,linux,8,throughput,jobs/min,3.7666666666666666,
+parsec,facesim,corten-adv,1,throughput,jobs/min,0.23333333333333334,
+parsec,facesim,corten-adv,8,throughput,jobs/min,1.4666666666666666,
+parsec,facesim,corten-rw,1,throughput,jobs/min,0.23333333333333334,
+parsec,facesim,corten-rw,8,throughput,jobs/min,1.4833333333333334,
+parsec,facesim,linux,1,throughput,jobs/min,0.23333333333333334,
+parsec,facesim,linux,8,throughput,jobs/min,1.4333333333333333,
+parsec,fluidanimate,corten-adv,1,throughput,jobs/min,0.2,
+parsec,fluidanimate,corten-adv,8,throughput,jobs/min,1.35,
+parsec,fluidanimate,corten-rw,1,throughput,jobs/min,0.2,
+parsec,fluidanimate,corten-rw,8,throughput,jobs/min,1.35,
+parsec,fluidanimate,linux,1,throughput,jobs/min,0.2,
+parsec,fluidanimate,linux,8,throughput,jobs/min,1.3333333333333333,
+parsec,freqmine,corten-adv,1,throughput,jobs/min,0.13333333333333333,
+parsec,freqmine,corten-adv,8,throughput,jobs/min,1.0666666666666667,
+parsec,freqmine,corten-rw,1,throughput,jobs/min,0.13333333333333333,
+parsec,freqmine,corten-rw,8,throughput,jobs/min,1.0833333333333333,
+parsec,freqmine,linux,1,throughput,jobs/min,0.13333333333333333,
+parsec,freqmine,linux,8,throughput,jobs/min,1.0833333333333333,
+parsec,vips,corten-adv,1,throughput,jobs/min,0.9166666666666666,
+parsec,vips,corten-adv,8,throughput,jobs/min,6.966666666666667,
+parsec,vips,corten-rw,1,throughput,jobs/min,0.9166666666666666,
+parsec,vips,corten-rw,8,throughput,jobs/min,6.833333333333333,
+parsec,vips,linux,1,throughput,jobs/min,0.9,
+parsec,vips,linux,8,throughput,jobs/min,7.166666666666667,
+parsec,swaptions,corten-adv,1,throughput,jobs/min,0.43333333333333335,
+parsec,swaptions,corten-adv,8,throughput,jobs/min,3.4833333333333334,
+parsec,swaptions,corten-rw,1,throughput,jobs/min,0.43333333333333335,
+parsec,swaptions,corten-rw,8,throughput,jobs/min,3.5,
+parsec,swaptions,linux,1,throughput,jobs/min,0.43333333333333335,
+parsec,swaptions,linux,8,throughput,jobs/min,3.4833333333333334,
+lmbench,fork,corten-adv,1,latency,plot_literal_ms_unverified,215.9231,
+lmbench,fork,corten-rw,1,latency,plot_literal_ms_unverified,223.88,
+lmbench,fork,linux,1,latency,plot_literal_ms_unverified,183.4483,
+lmbench,fork+exec,corten-adv,1,latency,plot_literal_ms_unverified,472.9167,
+lmbench,fork+exec,corten-rw,1,latency,plot_literal_ms_unverified,496.5455,
+lmbench,fork+exec,linux,1,latency,plot_literal_ms_unverified,613.875,
+lmbench,shell,corten-adv,1,latency,plot_literal_ms_unverified,714.75,
+lmbench,shell,corten-rw,1,latency,plot_literal_ms_unverified,751.4286,
+lmbench,shell,linux,1,latency,plot_literal_ms_unverified,733.375,

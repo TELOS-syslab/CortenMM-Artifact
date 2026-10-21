@@ -1,0 +1,2 @@
+# csv.writer emits CRLF; preserve the pinned reference bytes.
+/migration/paper-targets.csv whitespace=cr-at-eol
