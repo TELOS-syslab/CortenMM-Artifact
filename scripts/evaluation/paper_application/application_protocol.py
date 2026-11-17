@@ -97,21 +97,41 @@ def native_metrics(text, job):
         conversion='Unit/fixed-work reciprocal only; median of5original JVM launches within boot; no clock/worker scaling')
 
 
-CLOCK_CODE = 'import ctypes,json,mmap,os,time\nexpected=__APP_EXPECTED_FILES__\nactual={path:os.stat(path).st_size for path in sorted(expected)}\nassert actual==expected\nassert os.cpu_count()==WORKERS and sorted(os.sched_getaffinity(0))==list(range(WORKERS))\nprint("\\nAPP_INPUTS_NONCE_PHASE "+json.dumps(actual,sort_keys=True),flush=True)\ncode=mmap.mmap(-1,4096,flags=mmap.MAP_PRIVATE|mmap.MAP_ANONYMOUS,prot=mmap.PROT_READ|mmap.PROT_WRITE|mmap.PROT_EXEC)\ncode.write(bytes.fromhex("0faee80f3148c1e2204809d0c3"))\nread=ctypes.CFUNCTYPE(ctypes.c_uint64)(ctypes.addressof(ctypes.c_char.from_buffer(code)))\nprint("APP_CLOCK_START_NONCE_PHASE",flush=True)\nmono=time.monotonic_ns();a=read()\ntime.sleep(1)\nb=read();elapsed=time.monotonic_ns()-mono\nprint("APP_CLOCK_END_NONCE_PHASE cycles="+str(b-a)+" monotonic_ns="+str(elapsed),flush=True)\ncode.close()\n'
+CLOCK_CODE = r'''import ctypes,json,mmap,os,time
+expected=__APP_EXPECTED_FILES__
+actual={path:os.stat(path).st_size for path in sorted(expected)}
+print("\nAPP_INPUTS_NONCE_PHASE "+json.dumps(actual,sort_keys=True),flush=True)
+cpus=dict(cpu_count=os.cpu_count(),affinity=sorted(os.sched_getaffinity(0)))
+print("APP_CPUS_NONCE_PHASE "+json.dumps(cpus,sort_keys=True),flush=True)
+assert actual==expected
+assert cpus==dict(cpu_count=WORKERS,affinity=list(range(WORKERS)))
+code=mmap.mmap(-1,4096,flags=mmap.MAP_PRIVATE|mmap.MAP_ANONYMOUS,prot=mmap.PROT_READ|mmap.PROT_WRITE|mmap.PROT_EXEC)
+code.write(bytes.fromhex("0faee80f3148c1e2204809d0c3"))
+read=ctypes.CFUNCTYPE(ctypes.c_uint64)(ctypes.addressof(ctypes.c_char.from_buffer(code)))
+print("APP_CLOCK_START_NONCE_PHASE",flush=True)
+mono=time.monotonic_ns();a=read()
+time.sleep(1)
+b=read();elapsed=time.monotonic_ns()-mono
+print("APP_CLOCK_END_NONCE_PHASE cycles="+str(b-a)+" monotonic_ns="+str(elapsed),flush=True)
+code.close()
+'''
 
 def clock_code(protocol, job, nonce, phase):
     return CLOCK_CODE.replace('__APP_EXPECTED_FILES__', repr(protocol['guest_inputs']['files'])).replace('WORKERS', str(job['actual_workers'])).replace('NONCE', nonce).replace('PHASE', phase)
 
-def clock_review(raw, journal, nonce, phase, protocol):
+def clock_review(raw, journal, nonce, phase, protocol, workers):
     validate_journal(raw, journal)
     def one(pattern):
         found = list(re.finditer(pattern, raw)); require(len(found) == 1, 'Missing/duplicate clock/input marker'); return found[0]
     suffix = nonce.encode()+b'_'+phase.encode()
     inputs = one(rb'(?m)^APP_INPUTS_'+suffix+rb' ([^\r\n]+)\r*\n')
     require(json.loads(inputs[1]) == protocol['guest_inputs']['files'], 'Actual guest input file sizes differ')
+    cpus = one(rb'(?m)^APP_CPUS_'+suffix+rb' ([^\r\n]+)\r*\n')
+    observed = json.loads(cpus[1])
+    require(type(observed.get('cpu_count')) is int and observed == dict(cpu_count=workers, affinity=list(range(workers))), 'Actual guest CPU count/affinity differs')
     first = one(rb'(?m)^APP_CLOCK_START_'+suffix+rb'\r*\n')
     last = one(rb'(?m)^APP_CLOCK_END_'+suffix+rb' cycles=(\d+) monotonic_ns=(\d+)\r*\n')
-    require(inputs.end() <= first.start() < first.end() <= last.start(), 'Input/clock order differs')
+    require(inputs.end() <= cpus.start() < cpus.end() <= first.start() < first.end() <= last.start(), 'Input/CPU/clock order differs')
     def arrival(offset):
         return next(row['monotonic_ns'] for row in journal if row['offset'] < offset <= row['offset']+row['bytes'])
     host_ns = arrival(last.end())-arrival(first.end())

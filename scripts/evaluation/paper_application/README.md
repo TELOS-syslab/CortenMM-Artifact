@@ -20,6 +20,9 @@ independent boots per cell. Five native JVM launches within one boot produce
 one boot median. Metis uses the original 1,600 MiB input. Throughput conversions
 preserve native fixed-work definitions. Raw serial data, timestamps, actual
 launch commands and pre/post clock checks are required for every observation.
+Guest input sizes, CPU count and the full affinity mask are written to serial
+before their assertions. Raw review independently requires the expected count
+and every configured CPU; a failed check retains its actual observation.
 
 Input qualification compares retained source, executable modes, symlinks,
 payloads, SDKs and native build products directly. The current retained-build

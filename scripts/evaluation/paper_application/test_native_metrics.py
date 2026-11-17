@@ -1,6 +1,10 @@
 """Native format regression checks; these fixtures are not performance data."""
 from collections import Counter
+from contextlib import redirect_stdout
+import io
+import json
 import unittest
+from unittest.mock import patch
 import application_protocol as p
 import application_summary as summary
 
@@ -17,6 +21,32 @@ def native(job):
 
 
 class DesignTests(unittest.TestCase):
+    def test_guest_cpu_observation_survives_failed_affinity_check(self):
+        code=p.clock_code(dict(guest_inputs=dict(files={})),dict(actual_workers=384),'test','pre')
+        prefix=code.split('code=mmap.mmap',1)[0]
+        for count,affinity in [(384,set(range(64))),(64,set(range(384)))]:
+            output=io.StringIO()
+            with patch('os.cpu_count',return_value=count),patch('os.sched_getaffinity',return_value=affinity),redirect_stdout(output):
+                with self.assertRaises(AssertionError):exec(prefix,{})
+            lines=output.getvalue().splitlines()
+            observed=json.loads(next(x.split(' ',1)[1]for x in lines if x.startswith('APP_CPUS_test_pre ')))
+            self.assertEqual(observed,dict(cpu_count=count,affinity=sorted(affinity)))
+        with patch('os.cpu_count',return_value=384),patch('os.sched_getaffinity',return_value=set(range(384))),redirect_stdout(io.StringIO()):
+            exec(prefix,{})
+
+    def test_clock_replay_requires_the_complete_observed_cpu_mask(self):
+        protocol=dict(guest_inputs=dict(files={}))
+        def replay(cpus):
+            first=('APP_INPUTS_test_pre {}\nAPP_CPUS_test_pre '+json.dumps(cpus)+
+                   '\nAPP_CLOCK_START_test_pre\n').encode()
+            last=b'APP_CLOCK_END_test_pre cycles=2250000000 monotonic_ns=1000000000\n'
+            journal=[dict(offset=0,bytes=len(first),monotonic_ns=10),
+                     dict(offset=len(first),bytes=len(last),monotonic_ns=1000000010)]
+            return p.clock_review(first+last,journal,'test','pre',protocol,2)
+        self.assertEqual(replay(dict(cpu_count=2,affinity=[0,1]))['expected_tsc_hz'],2250000000)
+        for cpus in [dict(cpu_count=2,affinity=[0]),dict(cpu_count=1,affinity=[0,1]),dict(cpu_count=2,affinity=[1,0])]:
+            with self.assertRaises(ValueError):replay(cpus)
+
     def test_dedup_result_without_final_newline_keeps_native_value(self):
         for allocator in ('pt', 'tc'):
             job = next(row for row in p.jobs(True) if row['family'] == 'dedup'

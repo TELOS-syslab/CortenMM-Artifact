@@ -183,7 +183,7 @@ def validate_result(result, protocol, job, purpose, protocol_bound):
         require(Path(bound['path']).parent == Path(result['output']), 'Raw receipt escaped trial directory'); check(bound)
     raw = Path(result['bindings']['serial']['path']).read_bytes()
     journal = read(result['bindings']['journal']['path'])
-    require(result['clock'] == {phase:rules.clock_review(raw,journal,result['nonce'],phase,protocol) for phase in ['pre','post']}, 'Raw clock receipt differs')
+    require(result['clock'] == {phase:rules.clock_review(raw,journal,result['nonce'],phase,protocol,job['actual_workers']) for phase in ['pre','post']}, 'Raw clock receipt differs')
     require(all(rc_marker(raw,'APP_CLOCK_RC_'+result['nonce']+'_'+phase)==result['clock_exit_codes'][phase]==0 for phase in ['pre','post']), 'Clock command failed')
     start,end=result['workload_byte_range']
     require(type(start)is int and type(end)is int and 0<=start<end<=len(raw),'Invalid ROI range')
@@ -282,7 +282,7 @@ def run(args):
                         elif phase=='clock-pre' and re.search(rb'(?m)^APP_CLOCK_RC_'+nonce.encode()+rb'_pre:\d+\r*\n',data):
                             result['clock_exit_codes']={'pre':rc_marker(data,'APP_CLOCK_RC_'+nonce+'_pre')}
                             require(result['clock_exit_codes']['pre']==0,'Preclock failed')
-                            result['clock']={'pre':rules.clock_review(data,journal,nonce,'pre',protocol)}
+                            result['clock']={'pre':rules.clock_review(data,journal,nonce,'pre',protocol,job['actual_workers'])}
                             result['workload_start']=re.search(rb'(?m)^APP_CLOCK_RC_'+nonce.encode()+rb'_pre:0\r*\n',data).end()
                             command=job['guest_command']+"; printf '\\nAPP_NATIVE_RC_"+nonce+":%s\\n' \"$?\"\n"
                             os.write(master,command.encode());phase='workload';deadline=time.monotonic()+protocol['timeouts']['workload']
@@ -295,7 +295,7 @@ def run(args):
                         elif phase=='clock-post' and re.search(rb'(?m)^APP_CLOCK_RC_'+nonce.encode()+rb'_post:\d+\r*\n',data):
                             result['clock_exit_codes']['post']=rc_marker(data,'APP_CLOCK_RC_'+nonce+'_post')
                             require(result['clock_exit_codes']['post']==0,'Postclock failed')
-                            result['clock']['post']=rules.clock_review(data,journal,nonce,'post',protocol)
+                            result['clock']['post']=rules.clock_review(data,journal,nonce,'post',protocol,job['actual_workers'])
                             os.write(master,b'poweroff -f\n');phase='shutdown';deadline=time.monotonic()+protocol['timeouts']['shutdown']
                     elif proc.poll() is None:
                         handle_serial_eof(selector, master, phase)
