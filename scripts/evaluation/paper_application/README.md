@@ -37,3 +37,7 @@ there is no automatic guest retry, partial export or context pooling.
 `export_application_tables.py` consumes only a complete independently replayed
 matrix. Its output is saved numeric data for separately maintained artifact
 and paper plotters; this package does not render paper figures.
+
+Both kernel submodules include the [task-exit fix and regression](../../../cortenmm-adv/ostd/src/task/processor.rs). The regression fails on the original task-exit sequence
+and passes with the fix on local one-vCPU ADV and two-vCPU RW guests. Profiling
+scope closure remains mandatory.
