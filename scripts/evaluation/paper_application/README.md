@@ -57,3 +57,10 @@ and paper plotters; this package does not render paper figures.
 Both kernel submodules include the [task-exit fix and regression](../../../cortenmm-adv/ostd/src/task/processor.rs). The regression fails on the original task-exit sequence
 and passes with the fix on local one-vCPU ADV and two-vCPU RW guests. Profiling
 scope closure remains mandatory.
+
+The [affinity-size check](../../../cortenmm-adv/kernel/core/src/syscall/sched_affinity.rs)
+fixes a Linux syscall compatibility bug: a successful short affinity copy hid
+CPUs from callers that grow their buffers after `EINVAL`. Short or misaligned
+buffers are now rejected before any write. The native regression checks the
+error, untouched buffers, complete masks and successful-copy boundaries. A
+small local KVM guest exercises both that regression and Python's affinity API.
