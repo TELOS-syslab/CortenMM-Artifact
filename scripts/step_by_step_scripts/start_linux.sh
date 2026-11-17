@@ -21,6 +21,14 @@ fi
 
 LINUX_KERNEL=${LINUX_KERNEL:-/root/linux-6.13.8/bzImage}
 QEMU=${QEMU:-/usr/local/qemu/bin/qemu-system-x86_64}
+benchmark_cpu=host,migratable=off,-pcid,+x2apic
+if [[ -n ${CORTEN_GUEST_TSC_HZ:-} ]]; then
+    [[ $CORTEN_GUEST_TSC_HZ =~ ^[1-9][0-9]*$ ]] || {
+        echo "CORTEN_GUEST_TSC_HZ must be a positive integer in Hz" >&2
+        exit 2
+    }
+    benchmark_cpu+=",tsc-frequency=$CORTEN_GUEST_TSC_HZ"
+fi
 LINUX_CMDLINE=${LINUX_CMDLINE:-'console=ttyS0 rdinit=/usr/bin/busybox quiet mitigations=off hugepages=0 transparent_hugepage=never SHELL=/bin/sh LOGNAME=root HOME=/ USER=root PATH=/bin:/benchmark -- sh -l'}
 test -f "$LINUX_KERNEL"
 test -x "$QEMU"
@@ -42,7 +50,7 @@ exec "$QEMU" \
     -smp $CORE_COUNT \
     -m ${MEM_SIZE}G \
     -machine q35,kernel-irqchip=split \
-    -cpu host,migratable=off,-pcid,+x2apic \
+    -cpu "$benchmark_cpu" \
     --enable-kvm \
     -kernel "$LINUX_KERNEL" \
     -initrd "$INITRAMFS_PATH" \
