@@ -5,6 +5,12 @@ Run from the repository root after `environment/build.sh` and the shared
 CPU topology/settings, and the selected container image before starting a
 headless container. It does not change host settings.
 
+The [application drivers](paper_application/README.md) and the
+[allocator RSS protocol](README-rss-paper.md) document their workload and clock
+requirements. For controllers launched through `podman exec`, see the
+[persistent parent instructions](README-container-parent.md). The research
+workspace keeps earlier round-specific protocols under `.campaigns/`.
+
 ```sh
 # Inspect the planned repetitions without launching guests.
 bash scripts/host_run_all_experiments.sh --dry-run

@@ -1,0 +1,78 @@
+"""Native format regression checks; these fixtures are not performance data."""
+from collections import Counter
+import unittest
+import application_protocol as p
+import application_summary as summary
+
+def native(job):
+    n=job['actual_workers'];family=job['family']
+    if family=='jvm':
+        return ''.join(f'***TEST_START***: \nUsing {n} threads\nTime consumed: {v} ns\n***TEST_END***: \n' for v in [100,200,300,400,1000])
+    if family=='metis':body=f'{n}, 1000\n'
+    elif family=='dedup':body=f'[Result Summary] {n}, 3600.0\n'
+    else:body=f'{n}: 0.1u 0.1s 1.0r throughput: 10\ntotal throughput: 3600.0 jobs/hour\n'
+    prefix=('Using '+('ptmalloc' if job['allocator']=='pt' else 'tcmalloc')+'\n') if job['allocator'] else ''
+    if family=='psearchy':prefix+=f'Created {n} directories in /benchmark/test_db\n'
+    return prefix+'***TEST_START***\n'+body+'***TEST_END***\n'
+
+
+class DesignTests(unittest.TestCase):
+    def test_dedup_result_without_final_newline_keeps_native_value(self):
+        for allocator in ('pt', 'tc'):
+            job = next(row for row in p.jobs(True) if row['family'] == 'dedup'
+                       and row['system'] == 'linux' and row['allocator'] == allocator
+                       and row['actual_workers'] == 1)
+            text = native(job).replace('3600.0\n***TEST_END***', '318.061***TEST_END***')
+            result = p.native_metrics(text, job)
+            self.assertEqual(result['launches'][0]['native_value'], 318.061)
+            self.assertEqual(result['boot_value'], 318.061 / 60)
+            self.assertEqual(result, p.native_metrics(text.replace('318.061***', '318.061\n***'), job))
+
+    def test_inline_end_marker_does_not_hide_invalid_dedup_output(self):
+        job = next(row for row in p.jobs(True) if row['family'] == 'dedup'
+                   and row['system'] == 'linux' and row['allocator'] == 'pt'
+                   and row['actual_workers'] == 1)
+        text = native(job).replace('3600.0\n***TEST_END***', '318.061***TEST_END***')
+        invalid = [text.replace('***TEST_START***', ''), text.replace('***TEST_END***', ''),
+                   text + text, text.replace('318.061', '0'),
+                   text.replace('[Result Summary] 1,', '[Result Summary] 2,'),
+                   text.replace('318.061***', '318.061garbage***'), text + '\nkernel panic\n']
+        for output in invalid:
+            with self.assertRaises(ValueError):
+                p.native_metrics(output, job)
+
+    def test_exact1440_48_and_real_cells(self):
+        rows=p.jobs();self.assertEqual((len(rows),len(p.jobs(True)),len(p.configurations())),(1440,48,24))
+        self.assertEqual(len({x['id'] for x in rows}),1440)
+        groups=Counter((x['family'],x['system'],x['allocator'],x['actual_workers']) for x in rows)
+        self.assertEqual(len(groups),288);self.assertEqual(set(groups.values()),{5})
+        self.assertEqual({x['actual_workers'] for x in p.jobs(True)},{1,384})
+        self.assertTrue(all(x['allocator']=='pt' for x in rows if x['family']in ('dedup','psearchy') and x['system'] in ('corten-rw','corten-adv-vpa','corten-base')))
+        self.assertEqual({x['memory_gib'] for x in rows if x['actual_workers']==384},{768})
+
+    def test_original_commands_and_aliases(self):
+        for job in p.jobs(True):
+            self.assertIn('/test/corten_bench'+job['family']+'.sh',job['guest_command'])
+            self.assertNotIn('breakdown',job['guest_command'])
+            self.assertEqual(job['guest_command'],p.command(job))
+        self.assertEqual(summary.CURRENT_PAPER_ALIAS['corten-adv-vpa'],'adv-vpa')
+        self.assertEqual(summary.LEGACY_PAPER_ALIAS['corten-adv-vpa'],'corten-adv-dva')
+
+    def test_native_all_families_and_allocator_counts(self):
+        for job in p.jobs(True):
+            result=p.native_metrics(native(job),job)
+            self.assertEqual(len(result['launches']),5 if job['family']=='jvm' else 1)
+            self.assertEqual(result['actual_workers'],job['actual_workers'])
+            self.assertEqual(result['boot_value'],.0003 if job['family']=='jvm' else 60)
+
+    def test_native_reject_missing_duplicate_wrong_count_failure(self):
+        for job in p.jobs(True)[:24]:
+            raw=native(job)
+            for bad in [raw+raw,raw.replace('***TEST_END***','INCOMPLETE',1),raw+'Kernel panic\n',raw.replace(' 1 threads',' 2 threads').replace('1, 1000','2, 1000').replace('1, 3600','2, 3600').replace('1: 0.1u','2: 0.1u')]:
+                if bad==raw:continue
+                with self.subTest(family=job['family']),self.assertRaises(ValueError):p.native_metrics(bad,job)
+            self.assertEqual(p.native_metrics(raw.replace('\n','\r\r\n'),job),p.native_metrics(raw,job))
+
+
+if __name__ == '__main__':
+    unittest.main()
