@@ -9,6 +9,9 @@ unavailable, discovery falls back to native parent IDs from `/proc/PID/stat`.
 A single fallback scan is shared across each tree traversal. Processes are
 still checked again for parentage and start time before observation or cleanup.
 An available but empty native children file retains its normal meaning.
+Once that scan exists, subsequent processes use it directly, avoiding another
+walk of every thread's unavailable children file. The regression checks both
+process coverage and the absence of those redundant probes.
 
 Run the small native process tests from the artifact root:
 

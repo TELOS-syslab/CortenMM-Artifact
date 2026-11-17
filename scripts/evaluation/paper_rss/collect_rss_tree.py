@@ -29,6 +29,8 @@ def children(pid, fallback=None):
     live owned workload into an empty RSS observation. Share a single fallback
     scan across one complete tree traversal; recheck identities before use.
     """
+    if fallback is not None and 'by_parent' in fallback:
+        return fallback['by_parent'].get(pid, set())
     result = set()
     try:
         tasks = list((Path('/proc') / str(pid) / 'task').iterdir())

@@ -37,6 +37,29 @@ class DiscoveryTests(unittest.TestCase):
                 patch.object(collector, 'identity', side_effect=AssertionError('unexpected scan')):
             self.assertEqual(collector.children(os.getpid()), set())
 
+    def test_shared_snapshot_avoids_reprobing_each_process(self):
+        child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(10)'])
+        original = Path.read_text
+        probes = []
+
+        def read(path, *args, **kwargs):
+            if path.name == 'children':
+                probes.append(str(path))
+                raise FileNotFoundError(str(path))
+            return original(path, *args, **kwargs)
+
+        try:
+            with patch.object(Path, 'read_text', read):
+                snapshot = {}
+                self.assertIn(child.pid, collector.children(os.getpid(), snapshot))
+                first_probes = list(probes)
+                self.assertTrue(first_probes)
+                self.assertEqual(collector.children(child.pid, snapshot), set())
+                self.assertEqual(probes, first_probes)
+        finally:
+            child.terminate()
+            child.wait()
+
     def test_fallback_samples_and_reaps_adopted_descendant(self):
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / 'observations'
