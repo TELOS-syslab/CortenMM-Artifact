@@ -15,12 +15,14 @@ import application_inputs
 import application_protocol as rules
 
 
-def active():
-    with urllib.request.urlopen('http://172.22.224.55:8765/v1/machines', timeout=20) as response:
+def active(plan):
+    admission = plan['admission']
+    with urllib.request.urlopen(admission['lock_url'], timeout=20) as response:
         leases = json.load(response)['machines']['avalon']['leases']
-    assert any(x['id'] == 'a2e05435a82da69465c48018f8e55ba8' and x['state'] == 'active' and x['mode'] == 'exclusive' and x['priority'] == 50 for x in leases)
+    assert any(x['id'] == admission['lease'] and x['state'] == 'active'
+               and x['mode'] == 'exclusive' and x['priority'] == 50 for x in leases)
     assert not any(x['state'] == 'waiting' and x['priority'] > 50 for x in leases)
-    assert Path('/host-boot-id').read_text().strip() == '4fcf6539-a1fa-4154-92c5-ec83322208cc'
+    assert Path(admission['boot_id_path']).read_text().strip() == admission['physical_boot']
 
 
 def save(path, value):
@@ -80,14 +82,14 @@ def main():
     parser.add_argument('--plan', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    active()
     plan = rules.read(args.plan)
+    active(plan)
     args.output.mkdir(exist_ok=False)
     common = Path(plan['common_payload'])
     sdk = Path(plan['common_sdk'])
     selected = {}
     for system, row in plan['systems'].items():
-        active()
+        active(plan)
         work = Path(row['work_alias'])
         original = rules.read(work / 'build-receipts/build.json')
         assert original['status'] == 'built' and original['source_path'] == '/work/source'

@@ -27,6 +27,22 @@ selector explicitly names the original accepted ordinary products; it must
 not be relabelled as a build of a later source revision. A new source/product
 selection needs its own actual build configuration and qualification.
 
+`build_fixed_product.py` builds a new Git-free generation at canonical
+`/work/source`, using its own initially empty Cargo home, the pinned compiler
+and a cache-only supplement. It records actual commands, environment, compiler
+and resolved features, compares source bytes/modes/links before and after,
+and checks the resulting ISO's ELF and payload directly. It launches no VM.
+Each declared ordinary, ablation or counter product uses a separate generation.
+
+`qualify_fresh_application_inputs.py` consumes those actual native build and
+host configurations. It requires successful completion, the expected fixed
+features, matching canonical SDKs, direct source/product/payload comparisons
+and the original performance Linux from the immutable image. Its explicit plan
+supplies the current lease and physical boot. Fresh products have a distinct
+configuration kind and template policy; they cannot inherit retained-build
+claims or an old hardcoded resource admission. Neither build success nor cold
+qualification establishes remote readiness or performance.
+
 Invoke controllers as files in this directory, or stage these modules together
 in a private read-only runtime. Runtime admission still requires an own active
 Avalon lease, current host/PID1 context, KVM access, complete inherited cgroup

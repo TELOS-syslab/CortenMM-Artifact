@@ -126,7 +126,7 @@ FIRMWARE_POLICY = dict(linux='qemu-datadir/bios-256k.bin', corten='/root/ovmf/re
 
 IMAGE = '4b80967f7868b1fefbe7fb375db95b1360f8df54039a9e2c26976a2d49a71cd8'
 QUALIFICATIONS = [
-    'Cold accepted ordinary ADV/RW and two fixed ADV ablations reuse their actual successful canonical/work/source builds; no Make or feature compilation occurs between guests.',
+    'Cold qualified ordinary ADV/RW and two fixed ADV ablations identify their actual successful canonical/work/source builds; no Make or feature compilation occurs between guests.',
     'Original common payload, accepted scripts, native ELF/ISO members and canonical SDK bytes must pass direct comparisons before admission.',
     'Linux uses the unchanged recovered6.13.8 performance bzImage; original config/symbols remain unavailable; it is separate from memory diagnostics.',
     'Five original internal JVM launches produce one boot median; five independent boots per cell remain required.',
@@ -142,4 +142,5 @@ def helpers():
     return {name:item(Path(__file__).with_name(name)) for name in
             ('application_protocol.py','application_runtime.py','application_matrix.py','application_cgroup.py',
              'application_inputs.py','application_selection.py','owned_process.py','port_compare_protocol.py',
-             'rss_execution_context.py','rss_owned_process.py','application_summary.py','summarize.py')}
+             'rss_execution_context.py','rss_owned_process.py','application_summary.py','summarize.py',
+             'qualify_fresh_application_inputs.py','qualify_application_inputs.py')}

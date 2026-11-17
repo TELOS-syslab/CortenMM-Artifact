@@ -65,7 +65,8 @@ def content_check(bound):
 
 def verify_protocol(protocol, full=True, current=True):
     require(protocol['kind'] in ('application_template', 'application_protocol'), 'Wrong application protocol')
-    require(protocol['input_policy'] == 'retained-qualified-canonical-products-no-new-build', 'Selected input scope differs')
+    require(protocol['input_policy'] in ('retained-qualified-canonical-products-no-new-build',
+            'fresh-qualified-fixed-source-products-no-build-during-guest'), 'Selected input scope differs')
     require(protocol['firmware_policy']==rules.FIRMWARE_POLICY,'Per-system native firmware policy differs')
     require(protocol['runtime']['bios_linux']['path']==str(Path(protocol['qemu_data_dir'])/'bios-256k.bin')and
             protocol['runtime']['bios_corten']['path']=='/root/ovmf/release/OVMF.fd','Require native Linux SeaBIOS and accepted Corten OVMF')
@@ -91,6 +92,9 @@ def verify_protocol(protocol, full=True, current=True):
         require(cgroup.capture(host) == protocol['runtime_cgroup_limits'], 'Actual inherited limits changed')
     require(set(protocol['builds']) == set(rules.SYSTEMS), 'Missing native system input')
     configs = [selection.verify(protocol['builds'][system], system, full=full) for system in rules.SYSTEMS if system != 'linux']
+    fresh = protocol['input_policy'] == 'fresh-qualified-fixed-source-products-no-build-during-guest'
+    require(all((row['kind'] == 'application_fresh_fixed_build') == fresh for row in configs),
+            'Actual native build kind differs from declared product policy')
     require(len({row['compiler_version'] for row in configs}) == 1, 'Actual original compilers differ')
     require(all(row['payload'] == protocol['runtime']['initramfs'] for row in configs), 'Retained common payload selection differs')
     linux = protocol['builds']['linux']
@@ -277,7 +281,11 @@ def template(args):
     runtime=dict(runtime,firmware_inventory=proof['firmware']['data_inventory'])
     host=read(args.host_receipt)
     result=dict(kind='application_template',prepared_unix_ns=time.time_ns(),
-                input_policy='retained-qualified-canonical-products-no-new-build',firmware_policy=dict(rules.FIRMWARE_POLICY),
+                input_policy=('fresh-qualified-fixed-source-products-no-build-during-guest'
+                    if all(read(row['receipt']['path'])['kind']=='application_fresh_fixed_build'
+                           for system,row in selected.items() if system!='linux')
+                    else 'retained-qualified-canonical-products-no-new-build'),
+                firmware_policy=dict(rules.FIRMWARE_POLICY),
                 trials=rules.jobs(),gate_jobs=rules.jobs(True),qualifications=rules.QUALIFICATIONS,
                 interpreter=item(sys.executable),builds=selected,runtime=runtime,qemu_data_dir=proof['firmware']['data_dir'],
                 host_receipt=item(args.host_receipt),execution_context=item(args.execution_context),
