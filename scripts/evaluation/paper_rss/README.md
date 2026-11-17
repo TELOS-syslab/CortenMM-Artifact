@@ -1,0 +1,30 @@
+# Linux process-tree RSS collector
+
+`collect_rss_tree.py` retains the full-descendant collector's native status RSS,
+20 ms default sampling interval, subreaper lifetime, process identity checks,
+raw samples and cleanup through `ECHILD`. It does not generate checksums.
+
+Some Linux configurations omit `/proc/PID/task/TID/children`. When that API is
+unavailable, discovery falls back to native parent IDs from `/proc/PID/stat`.
+A single fallback scan is shared across each tree traversal. Processes are
+still checked again for parentage and start time before observation or cleanup.
+An available but empty native children file retains its normal meaning.
+
+Run the small native process tests from the artifact root:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
+  -s scripts/evaluation/paper_rss -p test_discovery.py -v
+```
+
+The tests cover a live direct child, an available empty children API, and a
+child that outlives its parent. The last case requires at least ten nonempty
+samples, live memory above 16 MiB, successful native exits and complete reaping.
+The original collector fails the missing-API cases with zero observed samples.
+
+Stage this module beside the hash-free `collect_rss.py` guest entry point in a
+new RSS protocol preparation. Preserve the original workload, sampler controls,
+quantity definitions and quality thresholds. Local tests establish discovery
+behavior; they do not establish the cause of a historical guest failure or
+qualify a full paper cohort. New functional gates and all primary observations
+remain required before updating the RSS figure.
