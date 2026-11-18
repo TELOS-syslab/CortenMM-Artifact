@@ -146,3 +146,17 @@ Breakdowns have a separate collector and validation schema under
 QEMU has stopped without requiring a host mount. Serial archive transport is
 also available in the breakdown collector. Do not mount or extract a result
 disk while a guest is writing to it.
+
+
+## Results and plotting
+
+Keep raw measurements, logs, failures and useful configuration under ignored
+results directories. Do not produce provenance hashes, checksum manifests or
+audit receipts. Validate measured values, completeness, units and actual run
+configuration directly.
+
+Artifact plots use `plot_summary.py`, `plot_memory_rss.py` or the independent
+`scripts/plot_scripts/` tools. Paper SVGs are generated only by
+`paper-asterinas-fv/bench-figs/scripts/`; export plain CSV measurements rather
+than invoking paper plotting from this repository. The paper's `BENCHMARKS.md`
+defines its import and plotting workflow.
