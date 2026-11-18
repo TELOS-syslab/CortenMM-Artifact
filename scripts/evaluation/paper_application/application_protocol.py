@@ -138,12 +138,20 @@ def clock_review(raw, journal, nonce, phase, protocol, workers):
     require(inputs.end() <= cpus.start() < cpus.end() <= ready.start() < ready.end() <= first.start() < first.end() <= last.start(), 'Input/CPU/ready/clock order differs')
     def arrival(offset):
         return next(row['monotonic_ns'] for row in journal if row['offset'] < offset <= row['offset']+row['bytes'])
-    host_ns = arrival(last.end())-arrival(first.end())
+    # The numeric END report can take milliseconds to traverse the console.
+    # Timestamp the first byte of each fixed marker prefix, not its payload.
+    start_received = arrival(first.start()+1)
+    end_received = arrival(last.start()+1)
+    host_ns = end_received-start_received
     cycles, mono = int(last[1]), int(last[2])
     require(.98e9 <= host_ns <= 1.05e9 and cycles > 0 and mono > 0, 'Independent host interval failed')
     require(.99 <= cycles/(host_ns/1e9*FREQUENCY) <= 1.01, 'Raw TSC disagrees with host interval')
     require(.99 <= mono/host_ns <= 1.01 and .99 <= cycles/(mono/1e9*FREQUENCY) <= 1.01, 'Guest monotonic scale disagrees with host/TSC')
     return dict(tsc_cycles=cycles, guest_monotonic_ns=mono, host_interval_ns=host_ns, expected_tsc_hz=FREQUENCY,
+                host_marker_edge='first byte of fixed START/END prefixes',
+                start_receive_monotonic_ns=start_received, end_receive_monotonic_ns=end_received,
+                start_line_delivery_ns=arrival(first.end())-start_received,
+                end_report_delivery_ns=arrival(last.end())-end_received,
                 scale_correction_applied=False)
 
 FIRMWARE_POLICY = dict(linux='qemu-datadir/bios-256k.bin', corten='/root/ovmf/release/OVMF.fd')
@@ -155,7 +163,7 @@ QUALIFICATIONS = [
     'Linux uses the unchanged recovered6.13.8 performance bzImage; original config/symbols remain unavailable; it is separate from memory diagnostics.',
     'Five original internal JVM launches produce one boot median; five independent boots per cell remain required.',
     'Native JVM16GiB heap/Metis1600MiB/Dedup800MB/Psearchy512MB/indexed source working sets and allocator commands remain unchanged.',
-    'Actual2.25GHz TSC, guest monotonic time, native command status and host serial-arrival clock gates are checked before/after ROI with no timing correction.',
+    'Actual2.25GHz TSC, guest monotonic time, native command status and host first-marker-byte arrival clock gates are checked before/after ROI; numeric report delivery is outside the host interval, with no timing correction.',
     'Original Linux PCID flag and all per-system native launch arguments are retained; no new Linux tuning is selected.',
     'Full inherited cgroup-v2 quotas/memory/cpusets and actual read-only PID1namespace/start-time/physicalboot facts are checked before/after guests.',
     'One immutable positive-parent authorization is recorded for each guest, allowing clean between-guest cooperative checkpoints.',

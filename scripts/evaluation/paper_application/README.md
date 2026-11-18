@@ -27,6 +27,10 @@ After those observations, the guest emits a nonce-bound READY and waits for
 the host's exact GO before its unchanged one-second probe. The host records
 the actual send time and byte count, and raw replay checks READY/GO/START
 ordering. The receiver avoids serializing the full configuration after GO.
+The host interval uses the first received byte of each fixed START/END marker
+prefix. Numeric END report delivery can lag the marker and is recorded separately;
+it is outside the clock interval. The full raw stream and receive journal remain
+required. Fragmented-report tests reject incorrect TSC and monotonic scales.
 TSC, guest monotonic and host-arrival bounds remain unchanged; no time is scaled.
 The fresh functional design checks all 24 configurations at 384 workers first,
 then at one worker. Primary trial order is unchanged.

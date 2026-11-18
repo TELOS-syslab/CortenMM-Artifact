@@ -52,6 +52,38 @@ class DesignTests(unittest.TestCase):
         for cpus in [dict(cpu_count=2,affinity=[0]),dict(cpu_count=1,affinity=[0,1]),dict(cpu_count=2,affinity=[1,0])]:
             with self.assertRaises(ValueError):replay(cpus)
 
+    def clock_delivery_fixture(self, cycles=2250000000, mono=1000000000):
+        prelude = (b'APP_INPUTS_test_pre {}\nAPP_CPUS_test_pre '
+                   b'{"cpu_count":2,"affinity":[0,1]}\nAPP_CLOCK_READY_test_pre\n')
+        start = b'APP_CLOCK_START_test_pre\n'
+        end = f'APP_CLOCK_END_test_pre cycles={cycles} monotonic_ns={mono}\n'.encode()
+        # A fragmented numeric report finishes15ms after the END prefix starts.
+        pieces = [(prelude, 1), (start[:1], 10), (start[1:], 1010),
+                  (end[:1], 1000000010), (end[1:], 1015000010)]
+        raw = b''; journal = []
+        for data, at in pieces:
+            journal.append(dict(offset=len(raw), bytes=len(data), monotonic_ns=at))
+            raw += data
+        return raw, journal
+
+    def test_numeric_report_delivery_is_outside_the_host_clock_interval(self):
+        raw, journal = self.clock_delivery_fixture()
+        clock = p.clock_review(raw, journal, 'test', 'pre', dict(guest_inputs=dict(files={})), 2)
+        self.assertEqual(clock['host_interval_ns'], 1000000000)
+        self.assertEqual(clock['start_line_delivery_ns'], 1000)
+        self.assertEqual(clock['end_report_delivery_ns'], 15000000)
+        self.assertEqual(clock['host_marker_edge'], 'first byte of fixed START/END prefixes')
+        self.assertFalse(clock['scale_correction_applied'])
+        former_interval = journal[-1]['monotonic_ns'] - journal[2]['monotonic_ns']
+        self.assertLess(2250000000/(former_interval*2.25), .99)
+
+    def test_report_fragmentation_never_accepts_wrong_tsc_or_monotonic_scale(self):
+        for cycles, mono in [(2295000000, 1000000000), (2250000000, 1020000000),
+                             (2295000000, 1020000000)]:
+            raw, journal = self.clock_delivery_fixture(cycles, mono)
+            with self.subTest(cycles=cycles, mono=mono), self.assertRaises(ValueError):
+                p.clock_review(raw, journal, 'test', 'pre', dict(guest_inputs=dict(files={})), 2)
+
     def test_clock_command_keeps_tty_input_for_the_acknowledgement(self):
         protocol=dict(guest_inputs=dict(files={"/tmp/input's name":123}))
         job=dict(actual_workers=2)
