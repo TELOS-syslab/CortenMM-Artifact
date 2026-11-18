@@ -117,6 +117,76 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(tree.discover(), {})
         self.assertEqual(set(tree.known), {(200, 10)})
 
+    def test_baseline_exclusion_ends_with_the_actual_process(self):
+        child = subprocess.Popen(['sleep', '10'])
+        baseline = None
+        try:
+            row = collector.identity(child.pid)
+            baseline = collector.UnownedBaseline({child.pid: row}, os.getpid())
+            self.assertTrue(baseline.excludes(child.pid))
+            self.assertEqual(baseline.identities, [row])
+            child.terminate()
+            child.wait()
+            self.assertFalse(baseline.excludes(child.pid))
+            self.assertNotIn(child.pid, baseline.entries)
+        finally:
+            if child.poll() is None:
+                child.terminate()
+                child.wait()
+            if baseline is not None:
+                baseline.close()
+
+    def test_reused_pid_is_not_added_to_baseline(self):
+        child = subprocess.Popen(['sleep', '10'])
+        try:
+            row = collector.identity(child.pid)
+            with patch.object(collector, 'identity', return_value=dict(row, start_ticks=row['start_ticks'] + 1)):
+                baseline = collector.UnownedBaseline({child.pid: row}, os.getpid())
+            try:
+                self.assertFalse(baseline.excludes(child.pid))
+                self.assertEqual(baseline.identities, [])
+            finally:
+                baseline.close()
+        finally:
+            child.terminate()
+            child.wait()
+
+    def test_new_process_is_discovered_beside_live_baseline_process(self):
+        old = subprocess.Popen(['sleep', '10'])
+        new = None
+        baseline = None
+        try:
+            baseline = collector.UnownedBaseline({old.pid: collector.identity(old.pid)}, os.getpid())
+            new = subprocess.Popen(['sleep', '10'])
+            with self.without_children_api():
+                snapshot = {'unowned_baseline': baseline}
+                children = collector.children(os.getpid(), snapshot)
+            self.assertNotIn(old.pid, children)
+            self.assertIn(new.pid, children)
+            self.assertEqual(collector.key(snapshot['identities'][new.pid]), collector.key(collector.identity(new.pid)))
+        finally:
+            for child in (new, old):
+                if child is not None:
+                    child.terminate()
+                    child.wait()
+            if baseline is not None:
+                baseline.close()
+
+    def test_unavailable_pidfd_keeps_full_discovery(self):
+        child = subprocess.Popen(['sleep', '10'])
+        baseline = None
+        try:
+            with patch.object(collector.os, 'pidfd_open', side_effect=PermissionError('unavailable')):
+                baseline = collector.UnownedBaseline({child.pid: collector.identity(child.pid)}, os.getpid())
+            self.assertFalse(baseline.excludes(child.pid))
+            with self.without_children_api():
+                self.assertIn(child.pid, collector.children(os.getpid(), {'unowned_baseline': baseline}))
+        finally:
+            child.terminate()
+            child.wait()
+            if baseline is not None:
+                baseline.close()
+
 
 if __name__ == '__main__':
     unittest.main()

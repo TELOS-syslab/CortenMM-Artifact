@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import platform
 import resource
+import select
 import selectors
 import shutil
 import signal
@@ -21,6 +22,61 @@ def identity(pid):
 
 def key(row):
     return (row['pid'], row['start_ticks'])
+
+class UnownedBaseline:
+    """Hold identities that existed while the collector had no children.
+
+    Such processes cannot become descendants of a subsequently launched root.
+    A live pidfd keeps the exclusion tied to that process, rather than its
+    reusable numeric PID. New processes always undergo normal discovery.
+    """
+
+    def __init__(self, rows, collector_pid):
+        self.entries = {}
+        self.identities = []
+        try:
+            for pid, row in rows.items():
+                if pid == collector_pid:
+                    continue
+                fd = None
+                try:
+                    fd = os.pidfd_open(pid)
+                    after = identity(pid)
+                    if key(after) != key(row):
+                        continue
+                    poller = select.poll()
+                    poller.register(fd, select.POLLIN)
+                    if poller.poll(0):
+                        continue
+                    self.entries[pid] = (fd, poller)
+                    self.identities.append(row)
+                    fd = None
+                except (FileNotFoundError, ProcessLookupError, PermissionError):
+                    # Unavailable pidfds leave that PID on the full discovery
+                    # path. They never authorize a numeric-PID exclusion.
+                    pass
+                finally:
+                    if fd is not None:
+                        os.close(fd)
+        except BaseException:
+            self.close()
+            raise
+
+    def excludes(self, pid):
+        entry = self.entries.get(pid)
+        if entry is None:
+            return False
+        fd, poller = entry
+        if not poller.poll(0):
+            return True
+        os.close(fd)
+        del self.entries[pid]
+        return False
+
+    def close(self):
+        for fd, _ in self.entries.values():
+            os.close(fd)
+        self.entries.clear()
 
 def children(pid, fallback=None):
     """Read native children, with PPID discovery when that proc API is absent.
@@ -56,8 +112,12 @@ def children(pid, fallback=None):
         for path in Path('/proc').iterdir():
             if not path.name.isdecimal():
                 continue
+            candidate_pid = int(path.name)
+            excluded = fallback.get('unowned_baseline')
+            if excluded is not None and excluded.excludes(candidate_pid):
+                continue
             try:
-                row = identity(int(path.name))
+                row = identity(candidate_pid)
             except (FileNotFoundError, ProcessLookupError):
                 continue
             by_parent.setdefault(row['ppid'], set()).add(row['pid'])
@@ -106,9 +166,15 @@ class OwnedTree:
 
     def __init__(self, events):
         self.self = identity(os.getpid())
-        if children(os.getpid()):
+        initial = {}
+        if children(os.getpid(), initial):
             raise ValueError('Full descendant collector must start without children')
-        self.original_subreaper = subreaper(True)
+        self.baseline = UnownedBaseline(initial.get('identities', {}), self.self['pid'])
+        try:
+            self.original_subreaper = subreaper(True)
+        except BaseException:
+            self.baseline.close()
+            raise
         self.events = events
         self.known = {}
         self.root = None
@@ -138,7 +204,7 @@ class OwnedTree:
         todo = [self.self['pid']]
         visited = set()
         rows = {}
-        fallback = {}
+        fallback = {'unowned_baseline': getattr(self, 'baseline', None)}
         while todo:
             parent = todo.pop()
             if parent in visited:
@@ -226,7 +292,10 @@ class OwnedTree:
         raise RuntimeError('Owned descendant cleanup did not reach ECHILD')
 
     def restore(self):
-        subreaper(self.original_subreaper)
+        try:
+            subreaper(self.original_subreaper)
+        finally:
+            self.baseline.close()
 
 def total(records, field):
     return sum((row[field] for row in records)) if records and all((field in row for row in records)) else None
@@ -261,6 +330,7 @@ def collect(args, command):
             tree.start(command, out, err)
             record['collector_identity'] = tree.self
             record['root_identity'] = tree.root
+            record['unowned_before_workload'] = tree.baseline.identities
             while True:
                 stamp = time.monotonic_ns()
                 rows = {} if args.no_sampling else tree.discover()
