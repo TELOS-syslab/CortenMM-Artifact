@@ -1,0 +1,8 @@
+[submodule "cortenmm-adv"]
+	path = cortenmm-adv
+	url = https://github.com/junyang-zh/asterinas.git
+	branch = corten-7-ae
+[submodule "cortenmm-rw"]
+	path = cortenmm-rw
+	url = https://github.com/junyang-zh/asterinas.git
+	branch = corten-7-ae-rw
