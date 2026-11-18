@@ -109,10 +109,13 @@ def children(pid, fallback=None):
     if 'by_parent' not in fallback:
         by_parent = {}
         identities = {}
-        for path in Path('/proc').iterdir():
-            if not path.name.isdecimal():
+        # Most entries are live unrelated baseline processes. Keep their
+        # directory names as strings; constructing Path objects for every
+        # excluded PID adds work to every sampling tick.
+        for name in os.listdir('/proc'):
+            if not name.isdecimal():
                 continue
-            candidate_pid = int(path.name)
+            candidate_pid = int(name)
             excluded = fallback.get('unowned_baseline')
             if excluded is not None and excluded.excludes(candidate_pid):
                 continue
