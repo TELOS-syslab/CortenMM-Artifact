@@ -36,7 +36,8 @@ def command(job):
 def jobs(functional=False):
     rows = []
     for repeat in ([None] if functional else range(1, 6)):
-        counts = (1, 384) if functional else COUNTS[(repeat-1) % 12:]+COUNTS[:(repeat-1) % 12]
+        # Qualify capacity first; these boots are excluded from measurements.
+        counts = (384, 1) if functional else COUNTS[(repeat-1) % 12:]+COUNTS[:(repeat-1) % 12]
         for ci, n in enumerate(counts):
             configs = configurations()
             offset = 0 if functional else ((repeat-1)*3+ci) % len(configs)
@@ -97,7 +98,7 @@ def native_metrics(text, job):
         conversion='Unit/fixed-work reciprocal only; median of5original JVM launches within boot; no clock/worker scaling')
 
 
-CLOCK_CODE = r'''import ctypes,json,mmap,os,time
+CLOCK_CODE = r'''import ctypes,json,mmap,os,sys,time
 expected=__APP_EXPECTED_FILES__
 actual={path:os.stat(path).st_size for path in sorted(expected)}
 print("\nAPP_INPUTS_NONCE_PHASE "+json.dumps(actual,sort_keys=True),flush=True)
@@ -108,6 +109,8 @@ assert cpus==dict(cpu_count=WORKERS,affinity=list(range(WORKERS)))
 code=mmap.mmap(-1,4096,flags=mmap.MAP_PRIVATE|mmap.MAP_ANONYMOUS,prot=mmap.PROT_READ|mmap.PROT_WRITE|mmap.PROT_EXEC)
 code.write(bytes.fromhex("0faee80f3148c1e2204809d0c3"))
 read=ctypes.CFUNCTYPE(ctypes.c_uint64)(ctypes.addressof(ctypes.c_char.from_buffer(code)))
+print("APP_CLOCK_READY_NONCE_PHASE",flush=True)
+assert sys.stdin.readline()=="APP_CLOCK_GO_NONCE_PHASE\n"
 print("APP_CLOCK_START_NONCE_PHASE",flush=True)
 mono=time.monotonic_ns();a=read()
 time.sleep(1)
@@ -129,9 +132,10 @@ def clock_review(raw, journal, nonce, phase, protocol, workers):
     cpus = one(rb'(?m)^APP_CPUS_'+suffix+rb' ([^\r\n]+)\r*\n')
     observed = json.loads(cpus[1])
     require(type(observed.get('cpu_count')) is int and observed == dict(cpu_count=workers, affinity=list(range(workers))), 'Actual guest CPU count/affinity differs')
+    ready = one(rb'(?m)^APP_CLOCK_READY_'+suffix+rb'\r*\n')
     first = one(rb'(?m)^APP_CLOCK_START_'+suffix+rb'\r*\n')
     last = one(rb'(?m)^APP_CLOCK_END_'+suffix+rb' cycles=(\d+) monotonic_ns=(\d+)\r*\n')
-    require(inputs.end() <= cpus.start() < cpus.end() <= first.start() < first.end() <= last.start(), 'Input/CPU/clock order differs')
+    require(inputs.end() <= cpus.start() < cpus.end() <= ready.start() < ready.end() <= first.start() < first.end() <= last.start(), 'Input/CPU/ready/clock order differs')
     def arrival(offset):
         return next(row['monotonic_ns'] for row in journal if row['offset'] < offset <= row['offset']+row['bytes'])
     host_ns = arrival(last.end())-arrival(first.end())

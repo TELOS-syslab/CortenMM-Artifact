@@ -23,6 +23,13 @@ launch commands and pre/post clock checks are required for every observation.
 Guest input sizes, CPU count and the full affinity mask are written to serial
 before their assertions. Raw review independently requires the expected count
 and every configured CPU; a failed check retains its actual observation.
+After those observations, the guest emits a nonce-bound READY and waits for
+the host's exact GO before its unchanged one-second probe. The host records
+the actual send time and byte count, and raw replay checks READY/GO/START
+ordering. The receiver avoids serializing the full configuration after GO.
+TSC, guest monotonic and host-arrival bounds remain unchanged; no time is scaled.
+The fresh functional design checks all 24 configurations at 384 workers first,
+then at one worker. Primary trial order is unchanged.
 
 Input qualification compares retained source, executable modes, symlinks,
 payloads, SDKs and native build products directly. The current retained-build

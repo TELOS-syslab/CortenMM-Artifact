@@ -1,12 +1,17 @@
 """Native format regression checks; these fixtures are not performance data."""
 from collections import Counter
 from contextlib import redirect_stdout
+import copy
 import io
 import json
+import os
+import shlex
+import time
 import unittest
 from unittest.mock import patch
 import application_protocol as p
 import application_summary as summary
+import application_runtime as runtime
 
 def native(job):
     n=job['actual_workers'];family=job['family']
@@ -38,7 +43,7 @@ class DesignTests(unittest.TestCase):
         protocol=dict(guest_inputs=dict(files={}))
         def replay(cpus):
             first=('APP_INPUTS_test_pre {}\nAPP_CPUS_test_pre '+json.dumps(cpus)+
-                   '\nAPP_CLOCK_START_test_pre\n').encode()
+                   '\nAPP_CLOCK_READY_test_pre\nAPP_CLOCK_START_test_pre\n').encode()
             last=b'APP_CLOCK_END_test_pre cycles=2250000000 monotonic_ns=1000000000\n'
             journal=[dict(offset=0,bytes=len(first),monotonic_ns=10),
                      dict(offset=len(first),bytes=len(last),monotonic_ns=1000000010)]
@@ -46,6 +51,35 @@ class DesignTests(unittest.TestCase):
         self.assertEqual(replay(dict(cpu_count=2,affinity=[0,1]))['expected_tsc_hz'],2250000000)
         for cpus in [dict(cpu_count=2,affinity=[0]),dict(cpu_count=1,affinity=[0,1]),dict(cpu_count=2,affinity=[1,0])]:
             with self.assertRaises(ValueError):replay(cpus)
+
+    def test_clock_command_keeps_tty_input_for_the_acknowledgement(self):
+        protocol=dict(guest_inputs=dict(files={"/tmp/input's name":123}))
+        job=dict(actual_workers=2)
+        command=runtime.clock_command(protocol,job,'test','pre')
+        program,status=command.rsplit('; printf ',1)
+        self.assertEqual(shlex.split(program),['python3','-c',p.clock_code(protocol,job,'test','pre')])
+        self.assertIn('APP_CLOCK_RC_test_pre',status)
+        self.assertTrue(command.endswith('\n'))
+
+    def test_clock_go_is_sent_once_after_ready_and_raw_replay_checks_order(self):
+        reader,writer=os.pipe()
+        raw=b'';journal=[];result={}
+        try:
+            self.assertFalse(runtime.arm_clock(writer,raw,journal,result,'test','pre'))
+            for phase in ('pre','post'):
+                line=('APP_CLOCK_READY_test_'+phase+'\n').encode()
+                journal.append(dict(offset=len(raw),bytes=len(line),monotonic_ns=time.monotonic_ns()));raw+=line
+                self.assertTrue(runtime.arm_clock(writer,raw,journal,result,'test',phase))
+                self.assertEqual(os.read(reader,1024),('APP_CLOCK_GO_test_'+phase+'\n').encode())
+                self.assertFalse(runtime.arm_clock(writer,raw,journal,result,'test',phase))
+                line=('APP_CLOCK_START_test_'+phase+'\n').encode()
+                journal.append(dict(offset=len(raw),bytes=len(line),monotonic_ns=time.monotonic_ns()));raw+=line
+            runtime.validate_clock_handshakes(raw,journal,'test',result['clock_handshakes'])
+            for field,value in [('go_sent_monotonic_ns',0),('go_token','wrong\n'),('go_written_bytes',1),('ready_serial_end',0)]:
+                broken=copy.deepcopy(result['clock_handshakes']);broken['pre'][field]=value
+                with self.assertRaises(ValueError):runtime.validate_clock_handshakes(raw,journal,'test',broken)
+        finally:
+            os.close(reader);os.close(writer)
 
     def test_dedup_result_without_final_newline_keeps_native_value(self):
         for allocator in ('pt', 'tc'):
@@ -77,6 +111,7 @@ class DesignTests(unittest.TestCase):
         groups=Counter((x['family'],x['system'],x['allocator'],x['actual_workers']) for x in rows)
         self.assertEqual(len(groups),288);self.assertEqual(set(groups.values()),{5})
         self.assertEqual({x['actual_workers'] for x in p.jobs(True)},{1,384})
+        self.assertEqual([x['actual_workers']for x in p.jobs(True)],[384]*24+[1]*24)
         self.assertTrue(all(x['allocator']=='pt' for x in rows if x['family']in ('dedup','psearchy') and x['system'] in ('corten-rw','corten-adv-vpa','corten-base')))
         self.assertEqual({x['memory_gib'] for x in rows if x['actual_workers']==384},{768})
 
@@ -98,7 +133,8 @@ class DesignTests(unittest.TestCase):
     def test_native_reject_missing_duplicate_wrong_count_failure(self):
         for job in p.jobs(True)[:24]:
             raw=native(job)
-            for bad in [raw+raw,raw.replace('***TEST_END***','INCOMPLETE',1),raw+'Kernel panic\n',raw.replace(' 1 threads',' 2 threads').replace('1, 1000','2, 1000').replace('1, 3600','2, 3600').replace('1: 0.1u','2: 0.1u')]:
+            n=job['actual_workers']
+            for bad in [raw+raw,raw.replace('***TEST_END***','INCOMPLETE',1),raw+'Kernel panic\n',raw.replace(f' {n} threads',f' {n+1} threads').replace(f'{n}, 1000',f'{n+1}, 1000').replace(f'{n}, 3600',f'{n+1}, 3600').replace(f'{n}: 0.1u',f'{n+1}: 0.1u')]:
                 if bad==raw:continue
                 with self.subTest(family=job['family']),self.assertRaises(ValueError):p.native_metrics(bad,job)
             self.assertEqual(p.native_metrics(raw.replace('\n','\r\r\n'),job),p.native_metrics(raw,job))

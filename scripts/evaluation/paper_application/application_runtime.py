@@ -12,6 +12,7 @@ from pathlib import Path
 import pty
 import re
 import selectors
+import shlex
 import signal
 import socket
 import subprocess
@@ -163,7 +164,45 @@ def qemu_argv(protocol, job, socket_path):
 
 def clock_command(protocol,job,nonce,phase):
     code=rules.clock_code(protocol,job,nonce,phase)
-    return "python3 - <<'APP_CLOCK_PY'\n"+code+"APP_CLOCK_PY\nprintf '\\nAPP_CLOCK_RC_"+nonce+"_"+phase+":%s\\n' \"$?\"\n"
+    # Keep stdin on the tty so the host can acknowledge the fully received
+    # metadata before this child starts its independent clock interval.
+    # Keep the status command in this same shell list, so it is parsed before
+    # Python reads the tty rather than becoming the child's queued input.
+    return "python3 -c "+shlex.quote(code)+"; printf '\\nAPP_CLOCK_RC_"+nonce+"_"+phase+":%s\\n' \"$?\"\n"
+
+
+def arm_clock(master, raw, journal, result, nonce, phase):
+    handshakes=result.setdefault('clock_handshakes',{})
+    if phase in handshakes:
+        return False
+    found=list(re.finditer(rb'(?m)^APP_CLOCK_READY_'+nonce.encode()+b'_'+phase.encode()+rb'\r*\n',raw))
+    if not found:
+        return False
+    require(len(found)==1,'Repeated clock READY marker')
+    ready=found[0]
+    received=next(row['monotonic_ns']for row in journal if row['offset']<ready.end()<=row['offset']+row['bytes'])
+    token='APP_CLOCK_GO_'+nonce+'_'+phase+'\n'
+    sent=time.monotonic_ns()
+    count=os.write(master,token.encode())
+    require(count==len(token.encode()),'Partial clock GO write')
+    handshakes[phase]=dict(ready_serial_end=ready.end(),ready_received_monotonic_ns=received,
+        go_sent_monotonic_ns=sent,go_token=token,go_written_bytes=count)
+    return True
+
+
+def validate_clock_handshakes(raw,journal,nonce,handshakes):
+    require(set(handshakes)=={'pre','post'},'Missing clock handshake')
+    for phase,row in handshakes.items():
+        suffix=nonce.encode()+b'_'+phase.encode()
+        ready=list(re.finditer(rb'(?m)^APP_CLOCK_READY_'+suffix+rb'\r*\n',raw))
+        start=list(re.finditer(rb'(?m)^APP_CLOCK_START_'+suffix+rb'\r*\n',raw))
+        require(len(ready)==len(start)==1,'Missing/duplicate READY/START marker')
+        def arrived(end):
+            return next(event['monotonic_ns']for event in journal if event['offset']<end<=event['offset']+event['bytes'])
+        token='APP_CLOCK_GO_'+nonce+'_'+phase+'\n'
+        require(row['ready_serial_end']==ready[0].end()and row['ready_received_monotonic_ns']==arrived(ready[0].end()),'Clock READY receipt differs')
+        require(row['go_token']==token and row['go_written_bytes']==len(token.encode()),'Clock GO bytes differ')
+        require(ready[0].end()<=start[0].start()and arrived(ready[0].end())<=row['go_sent_monotonic_ns']<=arrived(start[0].end()),'Clock GO was not sent after metadata reception and before START')
 
 
 def validate_result(result, protocol, job, purpose, protocol_bound):
@@ -184,6 +223,7 @@ def validate_result(result, protocol, job, purpose, protocol_bound):
     raw = Path(result['bindings']['serial']['path']).read_bytes()
     journal = read(result['bindings']['journal']['path'])
     require(result['clock'] == {phase:rules.clock_review(raw,journal,result['nonce'],phase,protocol,job['actual_workers']) for phase in ['pre','post']}, 'Raw clock receipt differs')
+    validate_clock_handshakes(raw,journal,result['nonce'],result['clock_handshakes'])
     require(all(rc_marker(raw,'APP_CLOCK_RC_'+result['nonce']+'_'+phase)==result['clock_exit_codes'][phase]==0 for phase in ['pre','post']), 'Clock command failed')
     start,end=result['workload_byte_range']
     require(type(start)is int and type(end)is int and 0<=start<end<=len(raw),'Invalid ROI range')
@@ -279,6 +319,11 @@ def run(args):
                         require(not rules.FAILURE.search(data.decode(errors='replace')), 'Native failure marker')
                         if phase == 'boot' and prompt.search(data[-65536:]):
                             os.write(master,clock_command(protocol,job,nonce,'pre').encode());phase='clock-pre';deadline=time.monotonic()+protocol['timeouts']['clock']
+                        elif phase in ('clock-pre','clock-post') and arm_clock(master,data,journal,result,nonce,phase.split('-')[1]):
+                            # Observe START promptly after GO. Serializing the
+                            # full multi-vCPU configuration here would delay
+                            # the receive timestamp. Persist at normal finalization.
+                            pass
                         elif phase=='clock-pre' and re.search(rb'(?m)^APP_CLOCK_RC_'+nonce.encode()+rb'_pre:\d+\r*\n',data):
                             result['clock_exit_codes']={'pre':rc_marker(data,'APP_CLOCK_RC_'+nonce+'_pre')}
                             require(result['clock_exit_codes']['pre']==0,'Preclock failed')
