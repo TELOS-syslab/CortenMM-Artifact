@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "legacy_manifest": "sha256:093673dd262a290730f8e191d3c92c33f9f6a8c8bdb136e80ee77be2fb3d1c58",
+  "archives": [
+    {
+      "file": "workloads.tar.gz",
+      "size": 8073881296,
+      "hardlinks": "unchanged original export"
+    },
+    {
+      "file": "linux-corpus.tar.gz",
+      "size": 89056449,
+      "hardlinks": "unchanged original export"
+    },
+    {
+      "file": "linux-baseline.tar.gz",
+      "size": 11936687,
+      "hardlinks": "unchanged original export"
+    },
+    {
+      "file": "runtime.tar.gz",
+      "size": 4348977633,
+      "hardlinks": "stored independently, preserving symlinks"
+    }
+  ],
+  "runtime_note": "Runtime re-exported from the accepted final image using GNU tar --hard-dereference, preserving relative/dangling symlinks without hardlink extraction ambiguity. Native archives retain their original hashes. Offline import verification is recorded separately.",
+  "export_directory": "environment/output/payload-v2",
+  "previous_export_lock": "experiment_outputs/migration/final-environment-acceptance/payload-export-v1.lock.json"
+}

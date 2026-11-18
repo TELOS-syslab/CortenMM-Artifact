@@ -1,0 +1,9 @@
+# Offline recovery payload. Build after verifying the four archive hashes:
+#   (cd EXPORT_DIR && sha256sum -c SHA256SUMS)
+#   podman build --layers --pull=never --network=none -f /path/to/environment/Dockerfile.payload \
+#     -t localhost/cortenmm-legacy-payload:locked EXPORT_DIR
+FROM scratch
+ADD workloads.tar.gz /
+ADD linux-corpus.tar.gz /
+ADD linux-baseline.tar.gz /
+ADD runtime.tar.gz /
