@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://old-releases.ubuntu.com/ubuntu/pool/universe/g/gcc-4.8/gcc-4.8_4.8.5-4ubuntu9_amd64.deb",
+    "filename": "gcc-4.8_4.8.5-4ubuntu9_amd64.deb",
+    "sha256": "2073a7ba95ea9601d4bd23a3c8862c012bfe9bb2c15a2f3c8a963b457fb24f19",
+    "bytes": 4509748
+  },
+  {
+    "url": "https://old-releases.ubuntu.com/ubuntu/pool/universe/g/gcc-4.8/g++-4.8_4.8.5-4ubuntu9_amd64.deb",
+    "filename": "g++-4.8_4.8.5-4ubuntu9_amd64.deb",
+    "sha256": "9d9519f3f9a5e031f624ed09c98e8148f32742f1da744aa5073507fb6004603b",
+    "bytes": 17406124
+  },
+  {
+    "url": "https://old-releases.ubuntu.com/ubuntu/pool/universe/g/gcc-4.8/cpp-4.8_4.8.5-4ubuntu9_amd64.deb",
+    "filename": "cpp-4.8_4.8.5-4ubuntu9_amd64.deb",
+    "sha256": "82e4cca940d4686fcddde083a52b5a5b7b8cb251a70478f9899eba8d3d59ff64",
+    "bytes": 4370296
+  },
+  {
+    "url": "https://old-releases.ubuntu.com/ubuntu/pool/universe/g/gcc-4.8/libgcc-4.8-dev_4.8.5-4ubuntu9_amd64.deb",
+    "filename": "libgcc-4.8-dev_4.8.5-4ubuntu9_amd64.deb",
+    "sha256": "377b4c8bf8a7bc6e7218e658d5b74dc80069c53bdc37b2a8a5fa3f9c00c15a16",
+    "bytes": 1688352
+  },
+  {
+    "url": "https://old-releases.ubuntu.com/ubuntu/pool/universe/g/gcc-4.8/libstdc++-4.8-dev_4.8.5-4ubuntu9_amd64.deb",
+    "filename": "libstdc++-4.8-dev_4.8.5-4ubuntu9_amd64.deb",
+    "sha256": "ef7d919b03f57c07d6f8632998b9f4f28e13fb12bf6102ac90d3b12464921645",
+    "bytes": 1042576
+  }
+]
