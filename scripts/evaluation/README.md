@@ -90,3 +90,10 @@ control. `--affinity distinct` pins workers to different allowed guest CPUs and
 records their assignment. The probe requests MADV_NOHUGEPAGE for its data mapping
 and records support. This synthetic 64 MiB scenario remains distinct from the
 paper prose's 1.6 GB Metis workload.
+
+Breakdowns have a separate collector and validation schema under
+`../breakdown/`. Profiling must be disabled for primary performance runs.
+`results_disk.py` optionally creates an ext2 result disk and extracts it after
+QEMU has stopped without requiring a host mount. Serial archive transport is
+also available in the breakdown collector. Do not mount or extract a result
+disk while a guest is writing to it.

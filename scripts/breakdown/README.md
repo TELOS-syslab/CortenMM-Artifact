@@ -192,3 +192,135 @@ intervals; it does not imply negligible overhead or benchmark-internal markers.
 The earlier 230 ms MM smoke produced 136,151 raw events and 17.8 MB serial
 output, requiring 148.6 seconds to export. Online mode removes event-count growth;
 a results disk separately removes serial throughput limits.
+
+## Reproducible guest batches
+
+`run_guest.py` creates a fresh results disk populated with the current collectors
+and a supplied guest script, runs the common bounded VM driver, extracts the
+stopped disk, and validates all Corten epochs into `parsed/`. Run it inside the
+same PID namespace as QEMU; serialize timed guests with other evaluation work.
+It accepts an immutable Corten `--iso`, or Linux `--kernel` and `--archive`.
+Kernel images and the requested QMP vCPU pinning map are recorded by the common
+driver; it does not read back affinity. The launcher explicitly sends `poweroff -f`
+for both Linux and Corten, matching the benchmark wrapper. `run_vm.py`'s passed
+status alone means the workload marker succeeded; the matrix additionally checks
+termination as described below.
+`--payload-file` injects an additional standalone regression binary before boot.
+`--benchmark-disk` selects a preserved benchmark/input disk for either system;
+its contents still receive workload-level binary/input hashes in native batches.
+For generic diagnostics such as memory accounting, `--skip-summary` retains the
+same payload/results-disk transport and VM validation while omitting Corten
+breakdown parsing. The default continues to validate exported breakdown epochs.
+
+`guest_native.py --system linux|adv|rw` collects one inactive/active pair for JVM,
+Metis, ptmalloc dedup and ptmalloc psearchy. It prepares input copies/database
+directories before each relevant window and hashes the corpus, index and input.
+The default is one workload thread on the VM's configured CPU capacity. JVM is
+one entire launch, not its internal thread-creation timer. Native timings in
+stdout remain available. The outer enabled elapsed time includes collector
+setup/export/decoding and must not be called instrumentation overhead. A single
+pair and sparse samples do not establish uncertainty or paper reproduction.
+Use `--threads 8` for the eight-thread diagnostic and explicitly select
+`--workloads dedup-tc psearchy-tc` for the tcmalloc variants. Both allocator
+variants use their actual separately linked binaries, whose hashes are saved.
+The default workload list remains the four original families. A batch plan is
+written before launch, and serial start markers identify the active workload if
+the guest fails. Preparation and input hashing precede every profiling window.
+
+Generate combined reports from completed native batch directories:
+
+```sh
+python3 scripts/breakdown/report_native.py RUN_DIRECTORY [RUN_DIRECTORY ...] \
+  --output REPORT_DIRECTORY
+```
+
+This emits `native-pairs.json`, copies of summaries with trial and VM identities,
+and phase CSV/SVG. It parses the original program output using the evaluation
+parser and preserves failed/missing collections. The JSON records the different
+window definitions; it does not infer profiler overhead from the outer duration
+or claim exact Linux nanoseconds. The four native JVM/Metis/dedup/psearchy
+families and two allocator variants are still only part of the full evaluation.
+
+`replay_online.py` independently validates the online implementation against a
+valid raw capture: it compiles the production Rust transition functions with
+host locks and a recorded clock, then compares all phase totals, operations,
+errors, CPU capacity and off-CPU time against `account.py`. The retained actual
+136,151-event 8-CPU trace agrees exactly.
+
+## Independently booted matrix
+
+`matrix.py` plans and resumes full paper-thread batches. Its default purpose is
+**breakdown only**, leaving main timing execution to the evaluation coordinator.
+Explicit `--purposes main` selects feature-disabled ISOs and no collector;
+`--purposes overhead` rotates disabled/inactive/active controls (Linux has only
+no-perf/perf). Each system/state/thread/repetition is a fresh VM boot. Five boots
+per point are the default. The paper thread set is read from `paper-targets.csv`.
+
+Provide a JSON configuration with `environment_label`, `provenance` (source,
+image, build features and build manifest references), `benchmark_disk`, and
+`systems`. Every disk, archive, ISO and kernel is an object with explicit `path`
+and `sha256`. `systems.linux` requires `kernel` and `archive`; `systems.adv` and
+`systems.rw` require `enabled_iso` for breakdown, `disabled_iso` for main, and
+both for overhead. Configurable values include `memory_gib` (64), `vm_timeout`
+(14400 seconds), `workload_timeout` (1800), `qmp_port` (15351), `frequency_hz`
+(199), `jvm_min_samples` (1000), and `jvm_max_launches` (200).
+
+Use paths visible in the execution namespace. Plan there as well: collector
+source paths/hashes are frozen and checked on execution. New schema-v2 plans also
+bind `scripts/evaluation/{run_vm,results_disk,summarize}.py` and
+`scripts/step_by_step_scripts/start_linux.sh` in `collector_sources`. The new
+executor refuses older plans; preserve their results and create a fresh plan
+for new work. Historical reports remain readable and explicitly retain the
+older validation semantics. Never mix the preserved
+v5 archive/input disk with the rebuilt final environment under the same label.
+For final-environment runs record archive SHA256
+`aa08d0e7e4d09d5cd4a83852ae31bccdfdb9d6e673a860e7d7087444e272c8e8`
+and select `environment/output/bench_data-rebuilt.img` explicitly.
+
+```sh
+# First prepare only the high-scale smoke stage. These commands do not boot.
+python3 scripts/breakdown/matrix.py plan --config matrix-config.json \
+  --output smoke-matrix --threads 64 384 --repetitions 1
+python3 scripts/breakdown/matrix.py run smoke-matrix > smoke-dryrun.jsonl
+# Only after the coordinator grants the exclusive VM slot, in QEMU's namespace:
+python3 scripts/breakdown/matrix.py run smoke-matrix --execute --max-runs 1
+# Resume after inspecting the first result; failures require an explicit retry.
+python3 scripts/breakdown/matrix.py run smoke-matrix --execute
+python3 scripts/breakdown/report_matrix.py smoke-matrix --output smoke-report.json
+# After smoke gates pass, plan the default full 12-thread/five-repeat breakdown.
+python3 scripts/breakdown/matrix.py plan --config matrix-config.json --output full-matrix
+```
+
+Execution checks immutable input/collector hashes, serializes matrix processes,
+creates fresh numbered attempts, and stops on the first failed VM or invalid
+native/profile record. Schema-v2 execution requires guest exit 0, launcher exit 0
+for Linux or 33 for Corten's ISA debug-exit, and no `forced_shutdown` flag
+(`run_vm.py` sets it on shutdown timeout and omits it on clean termination).
+This checks the recorded VM termination, not host descendant release: the common
+driver always calls its process-group cleanup routine. Independent host lifecycle
+audits remain required. Reports link the actual invocation, command, status,
+batch/trial records and VM result alongside the matrix plan; this path produces
+no `vm/config.json`. Reports describe saved status and do not revalidate runs.
+`--retry-failed` preserves the failed attempt and creates
+a new one; passed jobs are skipped. Interrupted attempts are also preserved.
+The process lock does not replace scheduling with other benchmark/build owners.
+Corten active results require the declared CPU scope, valid per-CPU capacity and
+rendezvous accounting, and zero unknown CPU time. Independent clock calibration
+is still a separate gate; parser validity does not establish calibrated timing.
+
+Linux JVM breakdowns use at least 20 distinct whole-process captures per boot,
+continuing until 1000 total samples or 200 launches. Every raw launch and native
+metric is retained. `adaptive_jvm.insufficient_at_cap` explicitly marks unmet
+sample targets; reaching the target does not establish independent samples or
+stable estimates. Main/overhead JVM trials use one launch. `report_matrix.py`
+retains each launch's phase estimate and sample count, reports within-boot phase
+variance, pools period weights within each boot, and computes bootstrap median
+intervals across at least five independent boots. It keeps Linux exact phase ns
+null. The report also uses native fixed-work timings for overhead ratios, never
+outer collector setup/export/decoding times. Smoke results do not establish
+paper parity, small overhead, or cross-CPU clock calibration.
+
+Selected execution still requires separately reviewed RAM/CPU settings, matched
+enabled/disabled products, input/tool/firmware identities, per-configuration clock
+gates and exclusive host lifecycle ownership. This adapter does not supply those
+gates or change measurement phases, scheduling, estimators or tuning defaults.
