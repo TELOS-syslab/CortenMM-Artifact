@@ -75,6 +75,25 @@ podman unshare bash -eu -c '
 '
 ```
 
+## Psearchy source rebuild
+
+The recovered compiler and runtime can rebuild both patched Psearchy variants
+without replacing the measured binaries. The script verifies the missing
+Berkeley DB headers against a fixed archive hash and requires GCC 11.4.0.
+
+```sh
+podman run --rm --network=host -e HTTPS_PROXY -e HTTP_PROXY \
+  -v "$PWD":/artifact ghcr.io/telos-syslab/cortenmm-artifact-env:v4.1 \
+  bash /artifact/environment/rebuild-psearchy.sh /artifact/environment/output/psearchy-rebuild
+```
+
+`check-psearchy.py` runs original and rebuilt variants over the same bounded
+corpus; `psearchy-dump.c` and `compare-psearchy.py` compare logical database
+records as well as postings. The recovered GCC 4.8.5 toolchain builds RadixVM. See
+`../scripts/evaluation/baselines/recover_gcc48.py`. Metis/PARSEC source rebuilds
+still require recovering their package-specific build settings. The accepted
+environment preserves and verifies the original measured binaries.
+
 The development package set is locked in `ubuntu-packages.lock`: all 147 exact
 versions came from the successful initial resolution of snapshot
 `20261012T000000Z`. Ordinary signed Ubuntu archive metadata serves those same
