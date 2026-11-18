@@ -1,0 +1,13 @@
+{
+  "platform": "linux/amd64",
+  "development": {
+    "tag": "docker.io/asterinas/kernel-dev:0.19.0-20261012",
+    "manifest": "sha256:b2cc0b29cbd7355fc4587f3d2a2a44cac6f7e69839f023cf0f49ce2a4f1f65ed"
+  },
+  "legacy": {
+    "tag": "ghcr.io/telos-syslab/cortenmm-artifact-env:v4.1",
+    "manifest": "sha256:093673dd262a290730f8e191d3c92c33f9f6a8c8bdb136e80ee77be2fb3d1c58"
+  },
+  "ubuntu_package_snapshot": "20261012T000000Z",
+  "rust_toolchain": "nightly-2026-07-21"
+}

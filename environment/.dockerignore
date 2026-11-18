@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!inventory.py
+!validate.sh
+!legacy-manifest.json
+!base-manifest.json
+!linux-source.lock.json
+!cache-linux/
+!cache-linux/linux-6.13.8.tar.xz
+!payload.lock.json
+!ubuntu-packages.lock

@@ -1,0 +1,12 @@
+# Generated full per-file inventories may be large; retain them locally for audit.
+inventory-*.json
+*.log
+
+cache/
+__pycache__/
+output/
+cache-base/
+cache-linux/
+
+# Machine-local build receipt; reproducibility inputs are separate locks.
+/build-result.json
