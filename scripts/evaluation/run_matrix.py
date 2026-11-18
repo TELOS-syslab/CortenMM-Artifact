@@ -66,14 +66,30 @@ def lock(path):
         yield stream.fileno()
 
 
-def identity(path):
+def identity(path, cache=None):
+    """Bind input bytes, independently of OSDK's internal hard-link lifetime.
+
+    Bundle regeneration may remove/recreate a link without changing the input.
+    Rehash once per resolved path on every plan/resume invocation; never use
+    timestamps as a persistent content cache.
+    """
+    path = path.resolve()
+    cache = {} if cache is None else cache
+    key = str(path)
+    if key in cache:
+        return dict(cache[key])
     try:
-        path = path.resolve()
-        stat = path.stat()
-        return dict(path=str(path), size=stat.st_size, mtime_ns=stat.st_mtime_ns,
-                    ctime_ns=stat.st_ctime_ns)
+        before = path.stat()
     except OSError as exc:
         return dict(path=str(path.absolute()), unavailable_errno=exc.errno)
+    value = dict(path=key, size=before.st_size, sha256=file_hash(path))
+    after = path.stat()
+    signature = lambda stat: (stat.st_dev, stat.st_ino, stat.st_size,
+                              stat.st_mtime_ns, stat.st_ctime_ns)
+    if signature(before) != signature(after):
+        raise MatrixError("Input changed while hashing: " + key)
+    cache[key] = value
+    return dict(value)
 
 
 def source_files(root, systems):
@@ -122,7 +138,7 @@ def provenance(root, systems):
     source = {str(p.relative_to(root)): {"sha256": file_hash(p), "mode": p.stat().st_mode,
                                        "link": os.readlink(p) if p.is_symlink() else None}
               for p in paths}
-    # Fingerprint large inputs without rereading multi-GB disks on each resume.
+    # Freeze actual bytes. OSDK may recreate hard links during normal runs.
     # run_vm additionally records actual booted artifact SHA-256 values.
     inputs = {"ARTIFACT_INITRAMFS": root / "cortenmm-adv/test/initramfs/build/artifact-initramfs.cpio.gz",
               "BENCH_DATA_IMAGE": root / "cortenmm-adv/test/build/bench_data.img",
@@ -132,12 +148,21 @@ def provenance(root, systems):
     ignored_env = {"CORTEN_RESULTS_DIR", "CORTEN_THREAD_COUNTS", "CORTEN_SYSTEM_LABEL"}
     environment = {k: v for k, v in sorted(os.environ.items())
                    if k not in ignored_env and (k.startswith(("CORTEN_", "BENCH_", "LINUX_", "CARGO_", "RUST", "NIX_"))
-                       or k in {"ARTIFACT_INITRAMFS", "QEMU", "QMP_PORT", "PATH", "LD_LIBRARY_PATH",
+                       or k in {"ARTIFACT_INITRAMFS", "ARTIFACT_EXT2_IMAGE", "ARTIFACT_EXFAT_IMAGE", "QEMU", "QMP_PORT", "PATH", "LD_LIBRARY_PATH",
                                 "MAKEFLAGS", "MAKEOVERRIDES", "CC", "CXX", "AR", "BASH_ENV"})}
     if os.environ.get("BENCH_RUN_DIR") or os.environ.get("BENCH_RESULTS_IMAGE"):
         raise MatrixError("BENCH_RUN_DIR and BENCH_RESULTS_IMAGE are incompatible with isolated matrix attempts")
     commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
-    input_records = {key: identity(Path(os.environ.get(key, str(path)))) for key, path in inputs.items()}
+    input_cache = {}
+    input_records = {key: identity(Path(os.environ.get(key, str(path))), input_cache) for key, path in inputs.items()}
+    for system in systems:
+        if system.startswith("corten-"):
+            variant = system.removeprefix("corten-")
+            for variable, filename in (("ARTIFACT_EXT2_IMAGE", "ext2.img"),
+                                       ("ARTIFACT_EXFAT_IMAGE", "exfat.img"),
+                                       ("BENCH_DATA_IMAGE", "bench_data.img")):
+                path = Path(os.environ.get(variable, str(root / f"cortenmm-{variant}/test/build" / filename)))
+                input_records[f"{system}:{variable}"] = identity(path, input_cache)
     build_result = root / "environment/build-result.json"
     if build_result.exists():
         pinned = json.loads(build_result.read_text())
@@ -152,7 +177,7 @@ def provenance(root, systems):
             "allowed_cpus": sorted(os.sched_getaffinity(0)),
             "python": sys.version,
             "source_scope": "Git-listed nonignored source/build files in selected kernel trees, wrappers, VM/matrix runners and environment; excludes generated outputs and documentation",
-            "input_identity_policy": "resolved path, size, mtime/ctime; per-VM boot artifact SHA-256 in result.json"}
+            "input_identity_policy": "resolved path, size and SHA-256 freshly rehashed at plan/resume, once per unique input path; per-VM boot artifact SHA-256 in result.json; hard-link ctime is not content identity"}
 
 
 def make_entries(args, root):

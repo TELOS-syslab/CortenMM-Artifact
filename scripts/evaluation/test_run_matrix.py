@@ -71,6 +71,30 @@ SCRIPT
     def save_record(self, value):
         (self.output / "matrix.json").write_text(json.dumps(value))
 
+    def test_input_identity_survives_link_changes_but_rejects_changed_bytes(self):
+        archive = self.root / 'archive.bin'
+        archive.write_bytes(b'original')
+        original = matrix.identity(archive)
+        linked = self.root / 'bundle-link.bin'
+        os.link(archive, linked)
+        linked.unlink()
+        os.utime(archive, ns=(archive.stat().st_atime_ns, archive.stat().st_mtime_ns + 1000))
+        self.assertEqual(matrix.identity(archive), original)
+        saved_time = archive.stat().st_mtime_ns
+        archive.write_bytes(b'modified')  # Same length, deliberately restore mtime.
+        os.utime(archive, ns=(archive.stat().st_atime_ns, saved_time))
+        self.assertNotEqual(matrix.identity(archive), original)
+
+    def test_input_cache_is_only_within_one_provenance_invocation(self):
+        archive = self.root / 'shared-input.bin'
+        archive.write_bytes(b'payload')
+        cache = {}
+        with patch.object(matrix, 'file_hash', wraps=matrix.file_hash) as hashed:
+            self.assertEqual(matrix.identity(archive, cache), matrix.identity(archive, cache))
+            self.assertEqual(hashed.call_count, 1)
+            matrix.identity(archive, {})
+            self.assertEqual(hashed.call_count, 2)
+
     def test_dry_plan_executes_once_and_inherits_options(self):
         self.assertEqual(self.run_matrix("--dry-run"), 0, self.error)
         self.assertFalse(list(self.output.glob("trial-*")))
