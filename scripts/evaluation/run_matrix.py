@@ -95,7 +95,7 @@ def identity(path, cache=None):
 def source_files(root, systems):
     # Deliberately omit generated targets, data disks, profiling output and docs.
     roots = ["scripts/step_by_step_scripts", "scripts/evaluation/run_matrix.py",
-             "scripts/evaluation/run_vm.py", "scripts/container_run_all_experiments.sh",
+             "scripts/evaluation/run_vm.py", "scripts/evaluation/prebuilt_corten.py", "scripts/container_run_all_experiments.sh",
              "scripts/host_run_all_experiments.sh", "environment"]
     kernel_dirs = [f"cortenmm-{system[7:]}" for system in systems if system.startswith("corten-")]
 
@@ -153,7 +153,21 @@ def provenance(root, systems):
     if os.environ.get("BENCH_RUN_DIR") or os.environ.get("BENCH_RESULTS_IMAGE"):
         raise MatrixError("BENCH_RUN_DIR and BENCH_RESULTS_IMAGE are incompatible with isolated matrix attempts")
     commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    prebuilt = None
     input_cache = {}
+    if os.environ.get("CORTEN_PREBUILT_MANIFEST"):
+        prebuilt_path = Path(os.environ["CORTEN_PREBUILT_MANIFEST"]).resolve()
+        prebuilt_manifest = json.loads(prebuilt_path.read_text())
+        if prebuilt_manifest.get("kind") != "retained_ordinary_corten_builds":
+            raise MatrixError("Unsupported prebuilt manifest")
+        prebuilt = dict(path=str(prebuilt_path), sha256=file_hash(prebuilt_path), manifest=prebuilt_manifest)
+        prebuilt["bound_input_metadata"] = {
+            item["path"]: identity(Path(item["path"]), input_cache)
+            for system in systems if system.startswith("corten-")
+            for item in [prebuilt_manifest["variants"][system]["receipt"],
+                         *prebuilt_manifest["variants"][system]["artifacts"],
+                         *prebuilt_manifest["variants"][system]["build_evidence"],
+                         *prebuilt_manifest["runtime_inputs"].values()]}
     input_records = {key: identity(Path(os.environ.get(key, str(path))), input_cache) for key, path in inputs.items()}
     for system in systems:
         if system.startswith("corten-"):
@@ -171,7 +185,7 @@ def provenance(root, systems):
                     str((root / pinned[field]).resolve()) == input_records[key]["path"]):
                 input_records[key]["expected_sha256"] = pinned[field + "_sha256"]
                 input_records[key]["sha256_source"] = "environment/build-result.json (not rehashed by matrix)"
-    return {"root": str(root), "commit": commit, "source": source, "environment": environment,
+    return {"root": str(root), "commit": commit, "prebuilt_corten": prebuilt, "source": source, "environment": environment,
             "inputs": input_records,
             "host": {k: getattr(os.uname(), k) for k in ("sysname", "release", "version", "machine")},
             "allowed_cpus": sorted(os.sched_getaffinity(0)),
@@ -434,6 +448,11 @@ def main(argv=None, root=ROOT):
                 if key in {"systems", "families"} and len(set(value)) != len(value):
                     raise MatrixError(f"Duplicate {key} are not independent repeats")
                 setattr(args, key, value)
+            if os.environ.get("CORTEN_PREBUILT_MANIFEST") and any(s.startswith("corten-") for s in args.systems):
+                if not args.no_ablations:
+                    raise MatrixError("Prebuilt ordinary kernels require --no-ablations; feature overrides need separate bound products")
+                if os.environ.get("CORTEN_RUN_ARGS") or os.environ.get("BENCH_RESULTS_IMAGE"):
+                    raise MatrixError("Prebuilt ordinary kernels cannot apply make feature or result-disk overrides")
             if args.repeats < 1:
                 raise MatrixError("--repeats must be positive")
             plan = dict(schema_version=2, config={k: getattr(args, k) for k in DEFAULTS},

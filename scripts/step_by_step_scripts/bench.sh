@@ -32,15 +32,41 @@ case "$BENCH_TARGET" in
         ARTIFACT_ARGS+=(--artifact "${LINUX_KERNEL:-/root/linux-6.13.8/bzImage}")
         ;;
     corten-rw|corten-adv)
-        WORK_DIR="$REPO_DIR/cortenmm-${BENCH_TARGET#corten-}"
-        LAUNCH=(make run_benchmark "SMP=$NR_CPUS" "MEM=${MEM_SIZE}G" RELEASE_LTO=1)
-        # Parse optional make arguments as argv, never execute them as shell code.
-        mapfile -d '' -t EXTRA_ARGS < <(python3 -c 'import os,shlex,sys; sys.stdout.buffer.write(b"".join(x.encode()+b"\0" for x in shlex.split(os.environ.get("CORTEN_RUN_ARGS", ""))))')
-        LAUNCH+=("${EXTRA_ARGS[@]}")
+        if [[ -n ${CORTEN_PREBUILT_MANIFEST:-} ]]; then
+            if [[ -n ${CORTEN_RUN_ARGS:-} || -n ${BENCH_RESULTS_IMAGE:-} ]]; then
+                echo "Prebuilt ordinary kernels cannot apply make feature overrides or result-disk overrides" >&2
+                exit 2
+            fi
+            PREBUILT_TOOL="$REPO_DIR/scripts/evaluation/prebuilt_corten.py"
+            python3 "$PREBUILT_TOOL" describe --manifest "$CORTEN_PREBUILT_MANIFEST" \
+                --system "$BENCH_TARGET" --output "$RUN_DIR/prebuilt-source.json"
+            WORK_DIR=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["variant"]["source_root"])' "$RUN_DIR/prebuilt-source.json")
+            LAUNCH=(python3 "$PREBUILT_TOOL" launch --manifest "$CORTEN_PREBUILT_MANIFEST"
+                    --system "$BENCH_TARGET" --cpus "$NR_CPUS" --memory-gib "$MEM_SIZE"
+                    --qmp-port "$QMP_PORT" --output "$RUN_DIR/prebuilt-launch.json")
+            mapfile -d '' -t PREBUILT_ARTIFACTS < <(python3 - "$RUN_DIR/prebuilt-source.json" <<'PY_PATHS'
+import json,sys
+record=json.load(open(sys.argv[1]))
+for item in [record['manifest'], *record['variant']['artifacts'], record['variant']['receipt'],
+             *record['variant']['build_evidence'], *record['runtime_inputs'].values()]:
+    sys.stdout.buffer.write(item['path'].encode()+b'\0')
+PY_PATHS
+            )
+            ARTIFACT_ARGS+=(--artifact "$RUN_DIR/prebuilt-source.json")
+            for PREBUILT_PATH in "${PREBUILT_ARTIFACTS[@]}"; do
+                ARTIFACT_ARGS+=(--artifact "$PREBUILT_PATH")
+            done
+        else
+            WORK_DIR="$REPO_DIR/cortenmm-${BENCH_TARGET#corten-}"
+            LAUNCH=(make run_benchmark "SMP=$NR_CPUS" "MEM=${MEM_SIZE}G" RELEASE_LTO=1)
+            # Parse optional make arguments as argv, never execute them as shell code.
+            mapfile -d '' -t EXTRA_ARGS < <(python3 -c 'import os,shlex,sys; sys.stdout.buffer.write(b"".join(x.encode()+b"\0" for x in shlex.split(os.environ.get("CORTEN_RUN_ARGS", ""))))')
+            LAUNCH+=("${EXTRA_ARGS[@]}")
+            ARTIFACT_ARGS+=(--artifact "$WORK_DIR/target/osdk/asterinas-osdk-bin.elf"
+                           --artifact "$WORK_DIR/target/osdk/asterinas-osdk-bin.iso"
+                           --artifact "$WORK_DIR/target/osdk/asterinas-run-base/Cargo.lock")
+        fi
         SHUTDOWN='poweroff -f'
-        ARTIFACT_ARGS+=(--artifact "$WORK_DIR/target/osdk/asterinas-osdk-bin.elf"
-                       --artifact "$WORK_DIR/target/osdk/asterinas-osdk-bin.iso"
-                       --artifact "$WORK_DIR/target/osdk/asterinas-run-base/Cargo.lock")
         ;;
     *) echo "Unknown benchmark target: $BENCH_TARGET" >&2; exit 2 ;;
 esac
@@ -48,7 +74,7 @@ python3 - "$RUN_DIR/config.json" "$BENCH_TARGET" "$NR_CPUS" "$MEM_SIZE" <<'PY'
 import json, os, sys
 with open(sys.argv[1], 'x') as output:
     json.dump({'system':os.environ.get('CORTEN_SYSTEM_LABEL',sys.argv[2]), 'kernel_target':sys.argv[2], 'cpus':int(sys.argv[3]), 'memory_gib':int(sys.argv[4]),
-               'environment':{k:os.environ[k] for k in ['CORTEN_RUN_ARGS','ARTIFACT_INITRAMFS','BENCH_DATA_IMAGE','BENCH_RESULTS_IMAGE','LINUX_KERNEL','LINUX_CMDLINE','QEMU','QMP_PORT','CORTEN_IMAGE'] if k in os.environ}}, output, indent=2)
+               'environment':{k:os.environ[k] for k in ['CORTEN_RUN_ARGS','ARTIFACT_INITRAMFS','ARTIFACT_EXT2_IMAGE','ARTIFACT_EXFAT_IMAGE','BENCH_DATA_IMAGE','BENCH_RESULTS_IMAGE','LINUX_KERNEL','LINUX_CMDLINE','QEMU','QMP_PORT','CORTEN_IMAGE','CORTEN_PREBUILT_MANIFEST'] if k in os.environ}}, output, indent=2)
     output.write('\n')
 PY
 STATUS=0

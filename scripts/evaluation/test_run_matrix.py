@@ -206,6 +206,22 @@ SCRIPT
         self.assertEqual(self.run_matrix("--resume", "--retry-failed", base=False), 0)
         self.assertEqual(json.dumps(self.record()["entries"][1], sort_keys=True), successful)
 
+    def test_prebuilt_manifest_is_bound_and_ablations_require_separate_products(self):
+        selected = self.root / 'prebuilt.json'
+        product = self.root / 'kernel.iso'
+        product.write_bytes(b'bound product')
+        item = dict(path=str(product), sha256='fixture')
+        selected.write_text(json.dumps(dict(kind='retained_ordinary_corten_builds',
+            variants={'corten-adv': dict(receipt=item, artifacts=[item], build_evidence=[])}, runtime_inputs={})))
+        with patch.dict(os.environ, {'CORTEN_PREBUILT_MANIFEST': str(selected)}):
+            self.assertEqual(self.run_matrix('--systems', 'corten-adv', '--dry-run'), 2)
+            self.assertIn('require --no-ablations', self.error)
+            self.assertEqual(self.run_matrix('--systems', 'corten-adv', '--no-ablations', '--dry-run'), 0, self.error)
+            plan = json.loads((self.output / 'plan.json').read_text())
+            self.assertEqual(plan['provenance']['prebuilt_corten']['sha256'], matrix.file_hash(selected))
+            product.write_bytes(b'changed product bytes')
+            self.assertEqual(self.run_matrix('--resume', '--dry-run', base=False), 2)
+
     def test_config_script_source_and_input_changes_refused(self):
         self.assertEqual(self.run_matrix("--dry-run"), 0)
         self.assertEqual(self.run_matrix("--resume", "--threads", "1", base=False), 2)
