@@ -74,3 +74,13 @@ CPUs from callers that grow their buffers after `EINVAL`. Short or misaligned
 buffers are now rejected before any write. The native regression checks the
 error, untouched buffers, complete masks and successful-copy boundaries. A
 small local KVM guest exercises both that regression and Python's affinity API.
+
+The [proc-stat snapshot implementation](../../../cortenmm-adv/kernel/core/src/fs/fs_impls/procfs/stat.rs)
+keeps CPU records stable across chunked reads while decimal counters grow.
+Regenerating the entire file at each byte offset can lose CPU records and make
+libc report fewer CPUs than the full affinity mask. Each open now retains its
+snapshot until a read starts again at offset zero. The public C regression reads
+small chunks under concurrent CPU load, checks every CPU ID and all ten numeric
+fields, and reaps every worker. It passes on native Linux and the fixed small KVM
+guest; the original kernel fails the CPU-record check. The benchmark still
+requires exact guest CPU counts and full affinity before and after each workload.
