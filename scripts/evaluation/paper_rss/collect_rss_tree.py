@@ -34,6 +34,8 @@ class UnownedBaseline:
     def __init__(self, rows, collector_pid):
         self.entries = {}
         self.identities = []
+        self.pending = select.poll()
+        self.by_fd = {}
         try:
             for pid, row in rows.items():
                 if pid == collector_pid:
@@ -48,7 +50,9 @@ class UnownedBaseline:
                     poller.register(fd, select.POLLIN)
                     if poller.poll(0):
                         continue
+                    self.pending.register(fd, select.POLLIN)
                     self.entries[pid] = (fd, poller)
+                    self.by_fd[fd] = pid
                     self.identities.append(row)
                     fd = None
                 except (FileNotFoundError, ProcessLookupError, PermissionError):
@@ -69,14 +73,30 @@ class UnownedBaseline:
         fd, poller = entry
         if not poller.poll(0):
             return True
-        os.close(fd)
-        del self.entries[pid]
+        self.remove(pid)
         return False
 
+    def remove(self, pid):
+        fd, _ = self.entries.pop(pid)
+        self.pending.unregister(fd)
+        del self.by_fd[fd]
+        os.close(fd)
+
+    def retired(self):
+        result = set()
+        for fd, _ in self.pending.poll(0):
+            pid = self.by_fd[fd]
+            self.remove(pid)
+            result.add(pid)
+        return result
+
+    def live_snapshot(self):
+        self.retired()
+        return set(self.entries)
+
     def close(self):
-        for fd, _ in self.entries.values():
-            os.close(fd)
-        self.entries.clear()
+        for pid in list(self.entries):
+            self.remove(pid)
 
 def children(pid, fallback=None):
     """Read native children, with PPID discovery when that proc API is absent.
@@ -109,6 +129,18 @@ def children(pid, fallback=None):
     if 'by_parent' not in fallback:
         by_parent = {}
         identities = {}
+        baseline = fallback.get('unowned_baseline')
+        exclusions = baseline.live_snapshot() if baseline is not None else set()
+        skipped = set()
+
+        def observe(candidate_pid):
+            try:
+                row = identity(candidate_pid)
+            except (FileNotFoundError, ProcessLookupError):
+                return
+            by_parent.setdefault(row['ppid'], set()).add(row['pid'])
+            identities[row['pid']] = row
+
         # Most entries are live unrelated baseline processes. Keep their
         # directory names as strings; constructing Path objects for every
         # excluded PID adds work to every sampling tick.
@@ -116,15 +148,16 @@ def children(pid, fallback=None):
             if not name.isdecimal():
                 continue
             candidate_pid = int(name)
-            excluded = fallback.get('unowned_baseline')
-            if excluded is not None and excluded.excludes(candidate_pid):
+            if candidate_pid in exclusions:
+                skipped.add(candidate_pid)
                 continue
-            try:
-                row = identity(candidate_pid)
-            except (FileNotFoundError, ProcessLookupError):
-                continue
-            by_parent.setdefault(row['ppid'], set()).add(row['pid'])
-            identities[row['pid']] = row
+            observe(candidate_pid)
+        if baseline is not None:
+            # Recheck all held identities after traversal. If an excluded
+            # process exited while its numeric PID was being skipped, reread
+            # that PID now so a replacement is not hidden by the old snapshot.
+            for candidate_pid in baseline.retired() & skipped:
+                observe(candidate_pid)
         fallback['by_parent'] = by_parent
         fallback['identities'] = identities
     return fallback['by_parent'].get(pid, set())

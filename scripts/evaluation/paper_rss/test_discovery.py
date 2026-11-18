@@ -187,6 +187,38 @@ class DiscoveryTests(unittest.TestCase):
             if baseline is not None:
                 baseline.close()
 
+    def test_exited_baseline_pid_is_reread_after_directory_scan(self):
+        class Baseline:
+            def live_snapshot(self):
+                return {200}
+
+            def retired(self):
+                return {200}
+
+        replacement = dict(pid=200, start_ticks=20, ppid=100)
+        snapshot = {'unowned_baseline': Baseline()}
+        with patch.object(Path, 'iterdir', return_value=[Path('/proc/100/task/100')]), \
+                self.without_children_api(), \
+                patch.object(collector.os, 'listdir', return_value=['200']), \
+                patch.object(collector, 'identity', return_value=replacement) as read:
+            self.assertEqual(collector.children(100, snapshot), {200})
+        read.assert_called_once_with(200)
+        self.assertEqual(snapshot['identities'][200], replacement)
+
+    def test_live_baseline_snapshot_does_not_read_excluded_stat(self):
+        class Baseline:
+            def live_snapshot(self):
+                return {200}
+
+            def retired(self):
+                return set()
+
+        with patch.object(Path, 'iterdir', return_value=[Path('/proc/100/task/100')]), \
+                self.without_children_api(), \
+                patch.object(collector.os, 'listdir', return_value=['200']), \
+                patch.object(collector, 'identity', side_effect=AssertionError('live unrelated stat read')):
+            self.assertEqual(collector.children(100, {'unowned_baseline': Baseline()}), set())
+
 
 if __name__ == '__main__':
     unittest.main()

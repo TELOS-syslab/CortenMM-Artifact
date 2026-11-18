@@ -25,10 +25,12 @@ by regression tests.
 The missing-API fallback also records a baseline before launching the workload,
 when the collector has verified that it has no children. Those existing unrelated
 processes cannot become descendants of the subsequently launched root. For each
-usable baseline entry, the collector opens a pidfd, rechecks its start time, and
-requires the pidfd to remain live before skipping another stat read. Process exit
-removes the exclusion; a reused numeric PID or any new process goes through normal
-discovery. If a pidfd is unavailable, full discovery remains in use. Baseline
+usable baseline entry, the collector opens a pidfd and rechecks its start time.
+It polls the held pidfds together before and after each directory traversal.
+If an excluded process exits during traversal, its numeric PID is reread before
+the snapshot is used, so a replacement cannot hide behind the earlier exclusion.
+Process exit removes the exclusion; a reused numeric PID or any new process goes
+through normal discovery. If a pidfd is unavailable, full discovery remains in use. Baseline
 identities are retained in the native summary and all held descriptors are closed
 when collection ends. This avoids repeatedly reading unrelated kernel processes
 without changing sampling cadence or descendant scope.
