@@ -15,11 +15,14 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[2]
+PARSEC_PAPER_APPS = ["canneal", "dedup", "streamcluster", "blackscholes", "bodytrack",
+                     "facesim", "fluidanimate", "freqmine", "vips", "swaptions"]
+PARSEC_ALL_APPS = PARSEC_PAPER_APPS + ["ferret", "x264"]
 DEFAULTS = dict(systems=["linux", "corten-rw", "corten-adv"],
                 families=["micro", "jvm", "metis", "dedup", "psearchy", "parsec", "lmbench"],
                 threads="1 2 4 8 16 32 64 128 192 256 320 384", parsec_threads="1 8",
-                repeats=5, no_ablations=False)
-SCOPE = "x86 micro, JVM, Metis, dedup, psearchy, PARSEC, LMbench, macro adv-DVA/base ablations unless disabled; memory/RSS, RadixVM/NrOS, and RISC-V need separate collectors"
+                parsec_apps=PARSEC_PAPER_APPS, repeats=5, no_ablations=False)
+SCOPE = "x86 micro, JVM, Metis, dedup, psearchy, PARSEC, LMbench, macro adv-DVA/base ablations unless disabled; memory/RSS, RadixVM/NrOS, and RISC-V need separate collectors; PARSEC defaults to ten plotted applications, ferret/x264 require --parsec-apps"
 
 
 class MatrixError(Exception):
@@ -227,8 +230,10 @@ def make_entries(args, root):
     for index, entry in enumerate(plan, 1):
         entry.pop("status")
         entry["id"] = f"trial-{index:04d}-{entry['family']}-{entry['system']}"
+        if entry["family"] == "parsec":
+            entry["parsec_apps"] = list(args.parsec_apps)
         entry["expected_guests"] = (3 if entry["family"] == "lmbench" else
-                                    len(entry["threads"].split()) * {"micro": 10, "parsec": 12}.get(entry["family"], 1))
+                                    len(entry["threads"].split()) * {"micro": 10, "parsec": len(args.parsec_apps)}.get(entry["family"], 1))
     return plan
 
 
@@ -361,6 +366,8 @@ def execute(args, root, output, record, plan, lock_fds):
         directory.mkdir(parents=True, exist_ok=False)
         env = dict(os.environ, CORTEN_RESULTS_DIR=str(directory), CORTEN_THREAD_COUNTS=entry["threads"],
                    CORTEN_SYSTEM_LABEL=entry["system"])
+        if entry["family"] == "parsec":
+            env["CORTEN_PARSEC_BENCHES"] = " ".join(entry["parsec_apps"])
         if "make_args" in entry:
             env["CORTEN_RUN_ARGS"] = entry["make_args"]
         print(f"[{index}/{len(record['entries'])}, attempt {attempt['number']}] {' '.join(entry['argv'])}", flush=True)
@@ -413,6 +420,8 @@ def main(argv=None, root=ROOT):
     parser.add_argument("--families", nargs="+", choices=DEFAULTS["families"])
     parser.add_argument("--threads")
     parser.add_argument("--parsec-threads")
+    parser.add_argument("--parsec-apps", nargs="+", choices=PARSEC_ALL_APPS,
+                        help="Explicit PARSEC app selection; default is the ten apps plotted in the paper")
     parser.add_argument("--repeats", type=int)
     parser.add_argument("--no-ablations", action="store_true", default=None)
     parser.add_argument("--dry-run", "--plan-only", action="store_true", help="Write/inspect the plan without executing workloads")
@@ -437,7 +446,7 @@ def main(argv=None, root=ROOT):
             for key, default in DEFAULTS.items():
                 value = getattr(args, key)
                 if value is None:
-                    value = saved["config"][key] if saved else default
+                    value = saved["config"].get(key, default) if saved else default
                 if key in {"threads", "parsec_threads"}:
                     if not value.split() or any(not n.isdecimal() or int(n) < 1 for n in value.split()):
                         raise MatrixError("Thread lists must contain positive integers")
@@ -445,7 +454,7 @@ def main(argv=None, root=ROOT):
                     if len(set(values)) != len(values):
                         raise MatrixError("Duplicate thread counts are not independent repeats")
                     value = " ".join(values)
-                if key in {"systems", "families"} and len(set(value)) != len(value):
+                if key in {"systems", "families", "parsec_apps"} and len(set(value)) != len(value):
                     raise MatrixError(f"Duplicate {key} are not independent repeats")
                 setattr(args, key, value)
             if os.environ.get("CORTEN_PREBUILT_MANIFEST") and any(s.startswith("corten-") for s in args.systems):

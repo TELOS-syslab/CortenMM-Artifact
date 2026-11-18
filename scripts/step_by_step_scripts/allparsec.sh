@@ -27,7 +27,24 @@ else
     EXTRA_MNT_CMDS="echo 0"
 fi
 
-PARSEC_BENCHES=(canneal dedup streamcluster blackscholes bodytrack facesim ferret fluidanimate freqmine vips x264 swaptions)
+# The paper excludes ferret and x264. Keep those available only by explicit selection.
+read -r -a PARSEC_BENCHES <<< "${CORTEN_PARSEC_BENCHES:-canneal dedup streamcluster blackscholes bodytrack facesim fluidanimate freqmine vips swaptions}"
+SEEN_APPS=" "
+for BENCH in "${PARSEC_BENCHES[@]}"; do
+    case "$BENCH" in
+        canneal|dedup|streamcluster|blackscholes|bodytrack|facesim|ferret|fluidanimate|freqmine|vips|x264|swaptions) ;;
+        *) echo "Unknown PARSEC application: $BENCH" >&2; exit 2 ;;
+    esac
+    if [[ "$SEEN_APPS" == *" $BENCH "* ]]; then
+        echo "Duplicate PARSEC application: $BENCH" >&2
+        exit 2
+    fi
+    SEEN_APPS+="$BENCH "
+done
+if [[ ${#PARSEC_BENCHES[@]} == 0 ]]; then
+    echo "At least one PARSEC application is required" >&2
+    exit 2
+fi
 
 BENCH_OUTPUT_FILE="macroparsec_${SYS_NAME}_$(date +%Y%m%d%H%M%S).log"
 

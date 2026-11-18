@@ -20,6 +20,18 @@ CORTEN_RESULTS_DIR="$PWD/experiment_outputs/evaluation" \
 
 ```
 
+Use `--help` on the Python scripts for exact options. The matrix includes
+microbenchmarks, JVM, Metis, dedup, psearchy, PARSEC, LMbench and the macro
+single-allocator/distributed-allocator ablations. PARSEC defaults to the ten applications plotted in the paper; ferret and x264
+remain available through explicit `--parsec-apps` selection. For all twelve, use
+`--parsec-apps canneal dedup streamcluster blackscholes bodytrack facesim fluidanimate freqmine vips swaptions ferret x264`.
+The chosen applications are frozen in the plan and determine expected guest
+counts. Standalone `allparsec.sh` accepts the same space-separated selection in
+`CORTEN_PARSEC_BENCHES`. This change requires a fresh plan; old frozen campaigns
+are preserved and cannot resume against changed source. Memory/RSS have separate
+diagnostic runners. RadixVM, NrOS, RISC-V and diagnostic breakdowns use separate
+protocols; the primary x86 matrix alone does not reproduce those studies.
+
 `CORTEN_RUNTIME` selects Podman (default) or Docker. `CORTEN_IMAGE` defaults to
 `localhost/cortenmm-artifact:corten-7`. Path overrides such as `LINUX_KERNEL`,
 `ARTIFACT_INITRAMFS` and `BENCH_DATA_IMAGE` must exist inside the container;
