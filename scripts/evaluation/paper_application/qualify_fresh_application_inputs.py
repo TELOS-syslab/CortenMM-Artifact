@@ -12,9 +12,12 @@ from qualify_application_inputs import active, compare_iso, compare_source, save
 
 
 def expected_build_commands(system):
-    feature = 'single_vmar_alloc' if system == 'corten-base' else ''
+    counter = system in ('corten-adv-counter', 'corten-rw-counter')
+    ordinary = system.removesuffix('-counter') if counter else system
+    rules.require(ordinary in rules.SYSTEMS and ordinary != 'linux', 'Unknown native build state')
+    feature = 'breakdown_counters' if counter else 'single_vmar_alloc' if ordinary == 'corten-base' else ''
     benchmark = ('artifact_busy_poll,lazy_tlb_flush_on_unmap'
-                 if system in ('corten-adv', 'corten-rw') else 'artifact_busy_poll')
+                 if ordinary in ('corten-adv', 'corten-rw') else 'artifact_busy_poll')
     return [
         ['make', '-C', '/work/source', '/work/source/target/osdk-tool/bin/cargo-osdk'],
         ['make', '-C', '/work/source', 'kernel_benchmark', 'RELEASE_LTO=1',
@@ -54,12 +57,16 @@ def validate_native_build(native, outer, configuration, system, expected_source)
                  'MAKEOVERRIDES', 'GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'BASH_ENV')
     rules.require(all(environment[name] is None for name in overrides), 'Undeclared build override')
     features = native['features']
+    counter = system in ('corten-adv-counter', 'corten-rw-counter')
+    ordinary = system.removesuffix('-counter') if counter else system
     rules.require(set(features) == {'ostd', 'aster-core', 'asterinas'}, 'Missing native resolved features')
     for component, actual in features.items():
         expected = {'default', 'cvm_guest'} if component == 'ostd' else {'cvm_guest', 'artifact_busy_poll'}
-        if system in ('corten-adv', 'corten-rw'):
+        if ordinary in ('corten-adv', 'corten-rw'):
             expected.add('lazy_tlb_flush_on_unmap')
-        if system == 'corten-base' and component != 'ostd':
+        if counter:
+            expected.add('breakdown_counters')
+        if ordinary == 'corten-base' and component != 'ostd':
             expected.add('single_vmar_alloc')
         rules.require(set(actual) == expected, 'Nonordinary or wrong ablation features')
     return native
