@@ -1,5 +1,6 @@
 """Small native process tests; these are not paper measurements."""
 import argparse
+import io
 import json
 import os
 from pathlib import Path
@@ -79,6 +80,42 @@ class DiscoveryTests(unittest.TestCase):
             self.assertGreater(report['sampled_peak_sum_rss_bytes'], 16*1024*1024)
             self.assertEqual(len(report['reaped_processes']), 2)
             self.assertTrue(all(row['exit_code'] == 0 for row in report['reaped_processes']))
+
+    def test_status_retains_discovery_identity_and_rejects_pid_reuse(self):
+        child = subprocess.Popen(['sleep', '10'])
+        try:
+            row = collector.identity(child.pid)
+            status = collector.selected_status(row)
+            self.assertEqual(collector.key(status), collector.key(row))
+            self.assertEqual(status['raw_stat_before'], row['raw_stat'])
+            self.assertIn('VmRSS', status['raw_status_fields'])
+            reused = dict(row, start_ticks=row['start_ticks'] + 1)
+            with patch.object(collector, 'identity', return_value=reused):
+                self.assertIsNone(collector.selected_status(row))
+        finally:
+            child.terminate()
+            child.wait()
+
+    def test_snapshot_never_admits_a_new_unrelated_identity(self):
+        tree = collector.OwnedTree.__new__(collector.OwnedTree)
+        tree.self = dict(pid=100)
+        tree.root = dict(pid=200)
+        tree.known = {(200, 10): dict(pid=200, start_ticks=10, ppid=100)}
+        tree.events = io.StringIO()
+
+        def snapshot(parent, fallback):
+            if parent != 100:
+                return set()
+            # The old PID is now a new identity. A stale PPID edge cannot
+            # override the actual new process's unrelated parentage.
+            fallback['identities'] = {200: dict(pid=200, start_ticks=20, ppid=100)}
+            return {200}
+
+        unrelated = dict(pid=200, start_ticks=20, ppid=999)
+        with patch.object(collector, 'children', side_effect=snapshot), \
+                patch.object(collector, 'identity', return_value=unrelated):
+            self.assertEqual(tree.discover(), {})
+        self.assertEqual(set(tree.known), {(200, 10)})
 
 
 if __name__ == '__main__':

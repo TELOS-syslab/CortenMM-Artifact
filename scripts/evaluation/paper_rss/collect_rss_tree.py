@@ -52,6 +52,7 @@ def children(pid, fallback=None):
         fallback = {}
     if 'by_parent' not in fallback:
         by_parent = {}
+        identities = {}
         for path in Path('/proc').iterdir():
             if not path.name.isdecimal():
                 continue
@@ -60,7 +61,9 @@ def children(pid, fallback=None):
             except (FileNotFoundError, ProcessLookupError):
                 continue
             by_parent.setdefault(row['ppid'], set()).add(row['pid'])
+            identities[row['pid']] = row
         fallback['by_parent'] = by_parent
+        fallback['identities'] = identities
     return fallback['by_parent'].get(pid, set())
 
 def subreaper(value=None):
@@ -73,17 +76,17 @@ def subreaper(value=None):
     return previous.value
 
 def selected_status(row):
+    # Discovery already captured this pass's pre-status identity. Keep that
+    # observation and check the identity again after reading status; another
+    # read before status adds procfs work without another safety boundary.
     try:
-        before = identity(row['pid'])
-        if key(before) != key(row):
-            return None
         raw = (Path('/proc') / str(row['pid']) / 'status').read_text()
         after = identity(row['pid'])
     except (FileNotFoundError, ProcessLookupError):
         return None
     if key(after) != key(row):
         return None
-    result = {**after, 'raw_stat_before': before['raw_stat'], 'raw_status_fields': {}}
+    result = {**after, 'raw_stat_before': row['raw_stat'], 'raw_status_fields': {}}
     for line in raw.splitlines():
         name, _, value = line.partition(':')
         if name in FIELDS:
@@ -143,7 +146,12 @@ class OwnedTree:
             visited.add(parent)
             for pid in children(parent, fallback):
                 try:
-                    row = identity(pid)
+                    snapshot = fallback.get('identities', {}).get(pid)
+                    # A known identity from this pass is already owned. New
+                    # identities still need a fresh parentage check before
+                    # registration. Status sampling and signaling retain their
+                    # post-read and pidfd identity checks respectively.
+                    row = snapshot if snapshot and key(snapshot) in self.known else identity(pid)
                 except (FileNotFoundError, ProcessLookupError):
                     continue
                 if row['ppid'] not in [parent, self.self['pid']]:

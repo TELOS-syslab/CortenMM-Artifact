@@ -13,6 +13,15 @@ Once that scan exists, subsequent processes use it directly, avoiding another
 walk of every thread's unavailable children file. The regression checks both
 process coverage and the absence of those redundant probes.
 
+The fallback also retains each actual identity read during that traversal.
+Known owned identities can reuse this observation; new identities still undergo
+a fresh parentage check before registration. Status sampling retains that
+pre-status identity and rechecks the PID/start time after reading status.
+Cleanup keeps its pidfd identity checks. This removes duplicate procfs reads
+without changing the sampling interval, process scope, RSS fields or quality
+thresholds. Reused PIDs and unrelated new identities are explicitly rejected
+by regression tests.
+
 Run the small native process tests from the artifact root:
 
 ```sh
