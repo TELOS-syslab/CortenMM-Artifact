@@ -17,12 +17,20 @@ python3 environment/fetch-image.py --source base
 python3 environment/import-image.py legacy
 python3 environment/import-image.py base
 environment/build.sh
+podman run --rm --network=host --device=/dev/kvm --group-add keep-groups \
+  -v "$PWD":/artifact localhost/cortenmm-artifact:corten-7 \
+  bash /artifact/environment/build-initramfs.sh /artifact/cortenmm-adv
 ```
 
 Downloads resume from independently checkpointed ranges. Every complete blob is
 SHA256 checked before import. Keep `cache/`, `cache-base/`, and `cache-linux/` to
 avoid downloading them again. Image imports briefly hold Podman's storage lock;
 other Podman operations can wait during a large layer unpack.
+
+The guest archive is `cortenmm-adv/test/initramfs/build/artifact-initramfs.cpio.gz`.
+Both kernels use it; the original benchmark disk at
+`cortenmm-adv/test/build/bench_data.img` is retained. `ARTIFACT_INITRAMFS` and
+`BENCH_DATA_IMAGE` override those paths in the evaluation wrappers.
 
 ## Independent payload export
 
@@ -74,6 +82,40 @@ versions during the snapshot-service outage; unavailable versions cause a hard
 failure. The image retains a package version inventory and SHA256s of downloaded
 .deb files. Set Docker build argument `UBUNTU_MIRROR` to the snapshot URL when
 using its retained historical package set.
+
+The guest archive installs the original dynamic loader and workload libraries.
+For a direct container-side run of a recovered ELF binary, use
+`environment/legacy-exec.sh /root/mm-scalability-benchmark/... [arguments]` to
+select that original runtime explicitly. Invoking it normally in Ubuntu 24.04
+would otherwise select the newer container runtime; those runs should not be
+mixed with guest measurements.
+
+If the preserved benchmark disk is unavailable, build a new one without loop
+mounts or elevated container privileges. The helper requires a new output path
+and refuses to overwrite an existing disk:
+
+```sh
+podman run --rm -v "$PWD":/artifact localhost/cortenmm-artifact:corten-7 \
+  bash /artifact/environment/build-data-image.sh /artifact/environment/output/bench_data.img
+```
+
+Set `BENCH_DATA_IMAGE` to that output. Inputs follow the original artifact's
+native PARSEC selection and Linux corpus recipe; swaptions and streamcluster
+generate their own inputs. Filesystem metadata can vary between builds, so the
+helper records the resulting disk hash rather than promising identical image
+bytes. The original cached disk remains the default during this migration.
+
+After creating the archive, its retained staging can be checked in the same
+container with:
+
+```sh
+bash /artifact/environment/validate-initramfs.sh /artifact/cortenmm-adv/test/initramfs/build
+python3 /artifact/environment/validate-package-lock.py /opt/corten-environment/ubuntu-packages.lock
+```
+
+These check archive integrity, basic guest runtime imports, static diagnostic
+binaries and installed package versions. A guest boot and actual perf sampling
+are separate acceptance checks; see the recorded migration evidence.
 
 ## Locked project dependencies before offline builds
 
