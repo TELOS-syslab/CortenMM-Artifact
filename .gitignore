@@ -3,3 +3,9 @@ experiment_outputs/
 
 # Python cache files
 __pycache__/
+
+# Local research publication tools and session state.
+/.local-publication/
+
+# Per-round plans, measurements, logs and handoffs.
+/.campaigns/

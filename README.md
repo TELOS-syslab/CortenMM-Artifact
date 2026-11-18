@@ -23,6 +23,10 @@ switching artifact revisions. To adopt a kernel change, commit it on the
 corresponding Asterinas branch, check out that commit in the submodule, and
 stage the submodule path in the artifact.
 
+Keep each evaluation round's plans, results and handoffs in a subdirectory of
+the ignored `.campaigns/` directory. The port and evaluation reports in this
+workspace live in `.campaigns/port-and-environment/reports/`.
+
 ## Artifact Evaluation Guide
 
 Thanks for your willingness to evaluate our code and reproduce the claims in the paper. See [the evaluation guide](./EVALUATION_GUIDE.md) for the instructions.
