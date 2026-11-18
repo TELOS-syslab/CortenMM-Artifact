@@ -101,21 +101,21 @@ def native_metrics(text, job):
 CLOCK_CODE = r'''import ctypes,json,mmap,os,sys,time
 expected=__APP_EXPECTED_FILES__
 actual={path:os.stat(path).st_size for path in sorted(expected)}
-print("\nAPP_INPUTS_NONCE_PHASE "+json.dumps(actual,sort_keys=True),flush=True)
+print("\n"+"APP_"+"INPUTS_NONCE_PHASE "+json.dumps(actual,sort_keys=True),flush=True)
 cpus=dict(cpu_count=os.cpu_count(),affinity=sorted(os.sched_getaffinity(0)))
-print("APP_CPUS_NONCE_PHASE "+json.dumps(cpus,sort_keys=True),flush=True)
+print("APP_"+"CPUS_NONCE_PHASE "+json.dumps(cpus,sort_keys=True),flush=True)
 assert actual==expected
 assert cpus==dict(cpu_count=WORKERS,affinity=list(range(WORKERS)))
 code=mmap.mmap(-1,4096,flags=mmap.MAP_PRIVATE|mmap.MAP_ANONYMOUS,prot=mmap.PROT_READ|mmap.PROT_WRITE|mmap.PROT_EXEC)
 code.write(bytes.fromhex("0faee80f3148c1e2204809d0c3"))
 read=ctypes.CFUNCTYPE(ctypes.c_uint64)(ctypes.addressof(ctypes.c_char.from_buffer(code)))
-print("APP_CLOCK_READY_NONCE_PHASE",flush=True)
-assert sys.stdin.readline()=="APP_CLOCK_GO_NONCE_PHASE\n"
-print("APP_CLOCK_START_NONCE_PHASE",flush=True)
+print("APP_"+"CLOCK_READY_NONCE_PHASE",flush=True)
+assert sys.stdin.readline()=="APP_"+"CLOCK_GO_NONCE_PHASE\n"
+print("APP_"+"CLOCK_START_NONCE_PHASE",flush=True)
 mono=time.monotonic_ns();a=read()
 time.sleep(1)
 b=read();elapsed=time.monotonic_ns()-mono
-print("APP_CLOCK_END_NONCE_PHASE cycles="+str(b-a)+" monotonic_ns="+str(elapsed),flush=True)
+print("APP_"+"CLOCK_END_NONCE_PHASE cycles="+str(b-a)+" monotonic_ns="+str(elapsed),flush=True)
 code.close()
 '''
 

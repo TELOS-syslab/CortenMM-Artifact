@@ -26,6 +26,27 @@ def native(job):
 
 
 class DesignTests(unittest.TestCase):
+    def test_clock_source_cannot_echo_an_entire_output_marker(self):
+        nonce = 'a' * 32
+        for phase in ('pre', 'post'):
+            code = p.clock_code(dict(guest_inputs=dict(files={})), dict(actual_workers=2), nonce, phase)
+            compile(code, '<clock-producer>', 'exec')
+            for name in ('INPUTS', 'CPUS', 'CLOCK_READY', 'CLOCK_GO', 'CLOCK_START', 'CLOCK_END'):
+                # Terminal wrapping adds newlines but cannot turn these split
+                # source literals into a contiguous native output marker.
+                self.assertNotIn('APP_' + name + '_' + nonce + '_' + phase, code)
+
+    def test_wrapped_command_echo_remains_a_rejected_duplicate(self):
+        raw, journal = self.clock_delivery_fixture()
+        echo = b'APP_INPUTS_test_pre "+json.dumps(actual,sort_keys=True),flush=True)\n'
+        raw = echo + raw
+        shifted = [dict(row, offset=row['offset'] + len(echo)) for row in journal]
+        journal = [dict(offset=0, bytes=len(echo), monotonic_ns=0)] + shifted
+        # The producer is corrected; the strict raw decoder must continue
+        # rejecting the old ambiguous stream instead of filtering a marker.
+        with self.assertRaises(ValueError):
+            p.clock_review(raw, journal, 'test', 'pre', dict(guest_inputs=dict(files={})), 2)
+
     def test_guest_cpu_observation_survives_failed_affinity_check(self):
         code=p.clock_code(dict(guest_inputs=dict(files={})),dict(actual_workers=384),'test','pre')
         prefix=code.split('code=mmap.mmap',1)[0]

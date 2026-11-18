@@ -27,6 +27,10 @@ After those observations, the guest emits a nonce-bound READY and waits for
 the host's exact GO before its unchanged one-second probe. The host records
 the actual send time and byte count, and raw replay checks READY/GO/START
 ordering. The receiver avoids serializing the full configuration after GO.
+The guest constructs marker names from split string literals. The echoed Python
+source therefore contains no complete output marker that terminal wrapping could
+mistake for a second report. Actual output bytes are unchanged, and the raw
+decoder still rejects missing or duplicate reports rather than filtering them.
 The host interval uses the first received byte of each fixed START/END marker
 prefix. Numeric END report delivery can lag the marker and is recorded separately;
 it is outside the clock interval. The full raw stream and receive journal remain
