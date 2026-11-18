@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import shutil
 import subprocess
@@ -15,6 +16,17 @@ def identity(path):
         for block in iter(lambda: stream.read(1024 * 1024), b''):
             digest.update(block)
     return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': digest.hexdigest()}
+
+
+def execution_order(repeat, offset, smaps):
+    """Continue the same rotation when each repeat starts a fresh guest."""
+    if repeat < 0 or offset < 0:
+        raise ValueError('Order indices must be nonnegative')
+    iteration = repeat + offset
+    allocators = ['pt', 'tc'] if iteration % 2 == 0 else ['tc', 'pt']
+    modes = ['none', 'status'] + (['smaps'] if smaps else [])
+    shift = iteration % len(modes)
+    return allocators, modes[shift:] + modes[:shift]
 
 
 def prepare(workload, root):
@@ -51,12 +63,43 @@ def prepare(workload, root):
     (root / 'inputs.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
 
+def verify_prepared_inputs(workload,root):
+    before=json.loads((root/'inputs.json').read_text())
+    for entry in before['files']:
+        if identity(Path(entry['path']))!=entry:
+            raise ValueError('Prepared input changed during RSS runs: '+entry['path'])
+    verified=0
+    if workload=='psearchy':
+        manifest=before['corpus_manifest']
+        if identity(Path(manifest['path']))!=manifest:
+            raise ValueError('Original corpus manifest changed')
+        expected=[]
+        for line in Path(manifest['path']).read_text().splitlines():
+            entry=json.loads(line);path=Path(entry['path']);expected.append(str(path))
+            if 'symlink' in entry:
+                if not path.is_symlink() or os.readlink(path)!=entry['symlink']:
+                    raise ValueError('Prepared corpus symlink changed')
+            elif identity(path)!=entry:
+                raise ValueError('Prepared corpus file changed')
+            verified+=1
+        actual=[str(path)for path in Path('/root/linux-2.6.35').rglob('*')if path.is_file()or path.is_symlink()]
+        if set(expected)!=set(actual):raise ValueError('Prepared corpus membership changed')
+    (root/'inputs-verified.json').write_text(json.dumps(dict(status='passed',
+        original_inputs_sha256=identity(root/'inputs.json')['sha256'],
+        corpus_entries_verified=verified,workload=workload),indent=2)+'\n')
+
+
 def main():
     root = Path('/results')
     config = json.loads((root / 'config.json').read_text())
     results = root / 'measurements'
     results.mkdir()
     records = []
+    if config.get('full_descendants',False):
+        (root/'guest-identity.json').write_text(json.dumps(dict(
+            kind='linux_full_descendant_rss_guest',boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
+            system=platform.uname()._asdict(),guest_cpus=os.cpu_count(),
+            allowed_cpus=sorted(os.sched_getaffinity(0)),meminfo=Path('/proc/meminfo').read_text()),indent=2)+'\n')
     def record(output, rc):
         records.append(dict(output=str(output.relative_to(root)), exit_status=rc))
         (results / 'trials.json').write_text(json.dumps(records, indent=2) + '\n')
@@ -80,9 +123,8 @@ def main():
                         raise RuntimeError('Memory trial failed: ' + str(output))
                 continue
             # Rotate allocator and sampling order between repeats to expose order effects.
-            allocators = ['pt', 'tc'] if repeat % 2 == 0 else ['tc', 'pt']
-            modes = ['none', 'status'] + (['smaps'] if config['smaps'] else [])
-            modes = modes[repeat % len(modes):] + modes[:repeat % len(modes)]
+            order_offset = config.get('order_offset', 0)
+            allocators, modes = execution_order(repeat, order_offset, config['smaps'])
             for allocator in allocators:
                 binary = Path('/benchmark/bin') / workload / (('dedup' if workload == 'dedup' else 'pedsort') + ('-tc' if allocator == 'tc' else ''))
                 for mode in modes:
@@ -107,6 +149,8 @@ def main():
                             '--boot-run-id', config.get('boot_run_id', 'legacy-unrecorded'),
                             '--proc-profile', 'linux' if config['system'] == 'linux' else 'corten',
                             '--interval-ms', str(config['interval_ms']), '--timeout', str(config['timeout'])]
+                    if config.get('full_descendants', False):
+                        argv.append('--full-descendants')
                     if mode == 'none':
                         argv.append('--no-sampling')
                     elif mode == 'smaps':
@@ -118,10 +162,13 @@ def main():
                             stdin.close()
                     (output / 'workload.json').write_text(json.dumps(dict(binary=identity(binary),
                         repeat=repeat + 1, allocator=allocator, sampling=mode, threads=threads,
+                        order_iteration=repeat + order_offset,
                         guest_cpus=os.cpu_count(), order=allocators, modes=modes), indent=2) + '\n')
                     record(output, rc)
                     if rc:
                         raise RuntimeError('RSS trial failed: ' + str(output))
+    if config.get('full_descendants',False) and workload!='memory':
+        verify_prepared_inputs(workload,results)
     (results / 'trials.json').write_text(json.dumps(records, indent=2) + '\n')
 
 

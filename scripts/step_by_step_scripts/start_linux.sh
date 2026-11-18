@@ -25,12 +25,19 @@ LINUX_CMDLINE=${LINUX_CMDLINE:-'console=ttyS0 rdinit=/usr/bin/busybox quiet miti
 test -f "$LINUX_KERNEL"
 test -x "$QEMU"
 RESULTS_ARGS=()
+RSS_FIRMWARE_ARGS=()
+if [[ -n ${RSS_LINUX_BIOS:-} || -n ${RSS_QEMU_DATA_DIR:-} ]]; then
+    test -f "${RSS_LINUX_BIOS:-}"
+    test -d "${RSS_QEMU_DATA_DIR:-}"
+    RSS_FIRMWARE_ARGS=(-L "$RSS_QEMU_DATA_DIR" -bios "$RSS_LINUX_BIOS")
+fi
 if [[ -n ${BENCH_RESULTS_IMAGE:-} ]]; then
     test -f "$BENCH_RESULTS_IMAGE"
     RESULTS_ARGS=(-drive "if=none,format=raw,id=results,file=$BENCH_RESULTS_IMAGE" -device virtio-blk-pci,bus=pcie.0,addr=0x7,drive=results,serial=vbench_results,num-queues=1)
 fi
 
 exec "$QEMU" \
+    "${RSS_FIRMWARE_ARGS[@]}" \
     --no-reboot \
     -smp $CORE_COUNT \
     -m ${MEM_SIZE}G \
