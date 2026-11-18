@@ -87,6 +87,7 @@ def main():
                     help='Known proc/rusage support; Corten maxrss is an unimplemented zero')
     ap.add_argument('--interval-ms', type=float, default=20)
     ap.add_argument('--smaps-rollup', action='store_true', help='Also page-walk RSS/PSS; more accurate and more intrusive')
+    ap.add_argument('--full-descendants', action='store_true', help='Opt-in Linux subreaper lifetime and owned-process cleanup')
     ap.add_argument('--no-sampling', action='store_true', help='Matched process timing control without proc scans')
     ap.add_argument('--threads', type=int, help='Explicit workload thread count, distinct from guest CPU count')
     ap.add_argument('--timeout', type=float, default=3600)
@@ -95,6 +96,9 @@ def main():
     command = args.command[1:] if args.command[:1] == ['--'] else args.command
     if not command or args.interval_ms <= 0 or args.timeout <= 0:
         ap.error('Command, positive interval and timeout required')
+    if args.full_descendants:
+        from collect_rss_tree import collect
+        return collect(args, command)
     args.output.mkdir(parents=True, exist_ok=False)
     begin = time.monotonic_ns()
     sampler_start = resource.getrusage(resource.RUSAGE_SELF)
