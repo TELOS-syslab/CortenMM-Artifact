@@ -18,6 +18,16 @@ CORTEN_RESULTS_DIR="$PWD/experiment_outputs/smoke-matrix" \
 CORTEN_RESULTS_DIR="$PWD/experiment_outputs/evaluation" \
   bash scripts/host_run_all_experiments.sh
 
+python3 scripts/evaluation/summarize_matrix.py \
+  experiment_outputs/evaluation/matrix.json \
+  --output experiment_outputs/evaluation/summaries --purpose evaluation
+python3 scripts/evaluation/plot_summary.py \
+  experiment_outputs/evaluation/summaries/micro_x86-*.json \
+  --output experiment_outputs/evaluation/plots
+
+# Alternatively summarize and plot all measured families in the new image.
+CORTEN_REPORT_PURPOSE=evaluation bash scripts/host_plot_all_experiments.sh \
+  experiment_outputs/evaluation/matrix.json experiment_outputs/evaluation-report
 ```
 
 Use `--help` on the Python scripts for exact options. The matrix includes

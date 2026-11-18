@@ -1,14 +1,22 @@
-set -ex
-
-SCRIPT_DIR=$(dirname "$0")
-REPO_DIR=$(realpath ${SCRIPT_DIR}/..)
-OUTPUT_DIR=${REPO_DIR}/experiment_outputs
-PLOT_SCRIPTS_DIR=${SCRIPT_DIR}/plot_scripts
-
-python3 ${PLOT_SCRIPTS_DIR}/plot_intro_two_micro.py
-python3 ${PLOT_SCRIPTS_DIR}/plot_macro_notc.py
-python3 ${PLOT_SCRIPTS_DIR}/plot_macro_single.py
-python3 ${PLOT_SCRIPTS_DIR}/plot_macro_tc.py
-python3 ${PLOT_SCRIPTS_DIR}/plot_micro_scale.py
-python3 ${PLOT_SCRIPTS_DIR}/plot_micro_single.py
-python3 ${PLOT_SCRIPTS_DIR}/plot_parsec_multi.py
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ $# != 2 ]]; then
+    echo "Usage: $0 MATRIX_JSON OUTPUT_DIRECTORY" >&2
+    exit 2
+fi
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+STATUS=0
+python3 "$SCRIPT_DIR/evaluation/summarize_matrix.py" "$1" --output "$2/summaries" \
+    --purpose "${CORTEN_REPORT_PURPOSE:-diagnostic}" || STATUS=$?
+if [[ -f "$2/summaries/index.json" ]]; then
+    mapfile -d '' -t REPORTS < <(python3 - "$2/summaries/index.json" <<'PY'
+import json,sys
+for report in json.load(open(sys.argv[1]))['summaries']:
+    sys.stdout.buffer.write(report['report'].encode()+b'\0')
+PY
+)
+    if (( ${#REPORTS[@]} )); then
+        python3 "$SCRIPT_DIR/evaluation/plot_summary.py" --output "$2/plots" "${REPORTS[@]}"
+    fi
+fi
+exit "$STATUS"
