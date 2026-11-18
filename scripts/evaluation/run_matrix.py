@@ -21,7 +21,8 @@ PARSEC_ALL_APPS = PARSEC_PAPER_APPS + ["ferret", "x264"]
 DEFAULTS = dict(systems=["linux", "corten-rw", "corten-adv"],
                 families=["micro", "jvm", "metis", "dedup", "psearchy", "parsec", "lmbench"],
                 threads="1 2 4 8 16 32 64 128 192 256 320 384", parsec_threads="1 8",
-                parsec_apps=PARSEC_PAPER_APPS, repeats=5, no_ablations=False)
+                parsec_apps=PARSEC_PAPER_APPS, repeats=5, no_ablations=False,
+                only_ablation=None)
 SCOPE = "x86 micro, JVM, Metis, dedup, psearchy, PARSEC, LMbench, macro adv-DVA/base ablations unless disabled; memory/RSS, RadixVM/NrOS, and RISC-V need separate collectors; PARSEC defaults to ten plotted applications, ferret/x264 require --parsec-apps"
 
 
@@ -207,6 +208,19 @@ def make_entries(args, root):
         shift = repeat % len(args.systems)
         systems = args.systems[shift:] + args.systems[:shift]
         for family in args.families:
+            if args.only_ablation:
+                label, flags = {
+                    "dva": ("corten-adv-dva", "BENCH_FEATURES=artifact_busy_poll FEATURES="),
+                    "base": ("corten-base", "BENCH_FEATURES=artifact_busy_poll FEATURES=single_vmar_alloc"),
+                }[args.only_ablation]
+                argv = ["bash", str(scripts / (names[family] + ".sh")), "corten-adv"]
+                allocator = "pt" if family in ["dedup", "psearchy"] else None
+                if allocator:
+                    argv.append(allocator)
+                plan.append({"repeat": repeat + 1, "family": family, "system": label,
+                             "allocator": allocator, "argv": argv, "threads": args.threads,
+                             "make_args": flags, "status": "planned"})
+                continue
             for system in systems:
                 allocators = ["pt", "tc"] if family in ["dedup", "psearchy"] and system != "corten-rw" else ["pt"] if family in ["dedup", "psearchy"] else [None]
                 for allocator in allocators:
@@ -424,6 +438,8 @@ def main(argv=None, root=ROOT):
                         help="Explicit PARSEC app selection; default is the ten apps plotted in the paper")
     parser.add_argument("--repeats", type=int)
     parser.add_argument("--no-ablations", action="store_true", default=None)
+    parser.add_argument("--only-ablation", choices=("dva", "base"),
+                        help="Run one fixed ADV ablation in a separate source/build tree; requires --systems corten-adv and application families")
     parser.add_argument("--dry-run", "--plan-only", action="store_true", help="Write/inspect the plan without executing workloads")
     parser.add_argument("--resume", action="store_true", help="Use an existing plan; omitted options are inherited")
     parser.add_argument("--retry-failed", action="store_true", help="With --resume, retry failed/interrupted script entries in fresh attempts")
@@ -457,6 +473,11 @@ def main(argv=None, root=ROOT):
                 if key in {"systems", "families", "parsec_apps"} and len(set(value)) != len(value):
                     raise MatrixError(f"Duplicate {key} are not independent repeats")
                 setattr(args, key, value)
+            if args.only_ablation:
+                if args.systems != ["corten-adv"] or not set(args.families) <= {"jvm", "metis", "dedup", "psearchy"}:
+                    raise MatrixError("--only-ablation requires --systems corten-adv and only jvm/metis/dedup/psearchy")
+                if args.no_ablations or os.environ.get("CORTEN_RUN_ARGS") or os.environ.get("CORTEN_PREBUILT_MANIFEST"):
+                    raise MatrixError("Fixed ablation cannot combine --no-ablations, external make flags or prebuilt ordinary products")
             if os.environ.get("CORTEN_PREBUILT_MANIFEST") and any(s.startswith("corten-") for s in args.systems):
                 if not args.no_ablations:
                     raise MatrixError("Prebuilt ordinary kernels require --no-ablations; feature overrides need separate bound products")

@@ -158,6 +158,36 @@ SCRIPT
             self.assertIn("must be positive", self.error)
             self.assertFalse((self.output / "plan.json").exists())
 
+    def test_fixed_ablation_preserves_labels_flags_scope_and_resume(self):
+        self.base = ["--output", str(self.output), "--systems", "corten-adv", "--families", "jvm", "metis",
+                     "--threads", "1 2", "--repeats", "2", "--only-ablation", "base"]
+        self.assertEqual(self.run_matrix("--dry-run"), 0, self.error)
+        original = (self.output / "plan.json").read_bytes()
+        plan = json.loads(original)
+        self.assertEqual(len(plan['entries']), 4)
+        self.assertTrue(all(row['system'] == 'corten-base' and row['make_args'] ==
+                            'BENCH_FEATURES=artifact_busy_poll FEATURES=single_vmar_alloc'
+                            and row['argv'][-1] == 'corten-adv' for row in plan['entries']))
+        self.assertEqual(self.run_matrix("--resume", "--max-entries", "1", base=False), 3, self.error)
+        self.assertEqual(self.run_matrix("--resume", base=False), 0, self.error)
+        self.assertEqual((self.output / "plan.json").read_bytes(), original)
+        self.assertEqual(self.run_matrix("--resume", "--only-ablation", "dva", base=False), 2)
+
+    def test_fixed_ablation_rejects_ambiguous_systems_families_and_overrides(self):
+        for extra in (["--systems", "linux"], ["--families", "micro"], ["--no-ablations"]):
+            self.assertEqual(self.run_matrix("--systems", "corten-adv", "--only-ablation", "dva", *extra), 2)
+            self.assertFalse((self.output / "plan.json").exists())
+        with patch.dict(os.environ, {'CORTEN_RUN_ARGS': 'FEATURES=other'}):
+            self.assertEqual(self.run_matrix("--systems", "corten-adv", "--only-ablation", "dva"), 2)
+            self.assertFalse((self.output / "plan.json").exists())
+
+    def test_fixed_dva_pins_empty_features_against_ambient_base_feature(self):
+        with patch.dict(os.environ, {'FEATURES': 'single_vmar_alloc'}):
+            self.assertEqual(self.run_matrix("--systems", "corten-adv", "--only-ablation", "dva", "--dry-run"), 0, self.error)
+        plan = json.loads((self.output / 'plan.json').read_text())
+        self.assertEqual([row['system'] for row in plan['entries']], ['corten-adv-dva'])
+        self.assertEqual(plan['entries'][0]['make_args'], 'BENCH_FEATURES=artifact_busy_poll FEATURES=')
+
     def test_checkpoint_does_not_mask_failures(self):
         self.base += ["--families", "jvm", "metis"]
         self.mode.write_text("error")

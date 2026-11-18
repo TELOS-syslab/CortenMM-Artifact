@@ -32,6 +32,16 @@ are preserved and cannot resume against changed source. Memory/RSS have separate
 diagnostic runners. RadixVM, NrOS, RISC-V and diagnostic breakdowns use separate
 protocols; the primary x86 matrix alone does not reproduce those studies.
 
+For a separately prepared ADV source/build tree, `--systems corten-adv
+--families jvm metis dedup psearchy --only-ablation dva` runs only the existing
+`corten-adv-dva` configuration; `--only-ablation base` selects `corten-base`.
+Each tree keeps the same feature selection throughout its repetitions. The
+plan binds the choice and make arguments, and uses ptmalloc for the two allocator
+applications, matching the ordinary ablation matrix. This option rejects other
+systems/families, external make flags and ordinary prebuilt products. Prepare
+and validate each tree and its exact compiled feature fingerprints before
+measurement. Existing frozen harnesses and their plans remain unchanged.
+
 `CORTEN_RUNTIME` selects Podman (default) or Docker. `CORTEN_IMAGE` defaults to
 `localhost/cortenmm-artifact:corten-7`. Path overrides such as `LINUX_KERNEL`,
 `ARTIFACT_INITRAMFS` and `BENCH_DATA_IMAGE` must exist inside the container;
