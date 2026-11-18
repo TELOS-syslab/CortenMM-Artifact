@@ -1,0 +1,1354 @@
+{
+  "schema_version": 1,
+  "scope": "All performance figures currently included by paper-asterinas-fv/01intro.tex and 07eval.tex. Formal verification and LOC tables excluded.",
+  "core_systems": [
+    "linux",
+    "corten-adv",
+    "corten-rw"
+  ],
+  "threads": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    192,
+    256,
+    320,
+    384
+  ],
+  "minimum_independent_trials": 5,
+  "policy": "Missing/unsupported results remain missing. No historical clock corrections, synthetic breakdowns, CPU substitutions or baseline fallback. NrOS requested 4/128 must not silently stand for historical realized 3/127. Radix instability selection needs a disclosed adapter.",
+  "figures": [
+    {
+      "filename": "intro-two-micro.pdf",
+      "layout": "lines",
+      "panels": [
+        {
+          "family": "micro_x86",
+          "workload": "MMAP_PF UNFIXED",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MMAP_PF UNFIXED"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MUNMAP_VIRT LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MUNMAP_VIRT LOW_CONTENTION"
+        }
+      ],
+      "blocking_requirements": []
+    },
+    {
+      "filename": "micro-single-tput.pdf",
+      "layout": "bars",
+      "panels": [
+        {
+          "family": "micro_x86",
+          "workload": "MMAP UNFIXED",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MMAP UNFIXED"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MMAP_PF UNFIXED",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM",
+            "NrOS"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MMAP_PF UNFIXED",
+          "workloads_by_system": {
+            "NrOS": "map"
+          }
+        },
+        {
+          "family": "micro_x86",
+          "workload": "PF LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "PF LOW_CONTENTION"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MUNMAP_VIRT LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MUNMAP_VIRT LOW_CONTENTION"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MUNMAP LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM",
+            "NrOS"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MUNMAP LOW_CONTENTION",
+          "workloads_by_system": {
+            "NrOS": "unmap"
+          }
+        }
+      ],
+      "blocking_requirements": []
+    },
+    {
+      "filename": "micro-scale-tput-low-contention.pdf",
+      "layout": "lines",
+      "panels": [
+        {
+          "family": "micro_x86",
+          "workload": "MMAP UNFIXED",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MMAP UNFIXED"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MMAP_PF UNFIXED",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM",
+            "NrOS"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MMAP_PF UNFIXED",
+          "workloads_by_system": {
+            "NrOS": "map"
+          },
+          "threads_by_system": {
+            "NrOS": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              127
+            ]
+          }
+        },
+        {
+          "family": "micro_x86",
+          "workload": "PF LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "PF LOW_CONTENTION"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MUNMAP_VIRT LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MUNMAP_VIRT LOW_CONTENTION"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MUNMAP LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM",
+            "NrOS"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MUNMAP LOW_CONTENTION",
+          "workloads_by_system": {
+            "NrOS": "unmap"
+          },
+          "threads_by_system": {
+            "NrOS": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "blocking_requirements": []
+    },
+    {
+      "filename": "micro-scale-tput-high-contention.pdf",
+      "layout": "lines",
+      "panels": [
+        {
+          "family": "micro_x86",
+          "workload": "MMAP FIXED HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MMAP FIXED HIGH_CONTENTION"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MMAP_PF FIXED HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM",
+            "NrOS"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MMAP_PF FIXED HIGH_CONTENTION",
+          "workloads_by_system": {
+            "NrOS": "map"
+          },
+          "threads_by_system": {
+            "NrOS": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              127
+            ]
+          }
+        },
+        {
+          "family": "micro_x86",
+          "workload": "PF HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "PF HIGH_CONTENTION"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MUNMAP_VIRT HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MUNMAP_VIRT HIGH_CONTENTION"
+        },
+        {
+          "family": "micro_x86",
+          "workload": "MUNMAP HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "MUNMAP HIGH_CONTENTION"
+        }
+      ],
+      "blocking_requirements": []
+    },
+    {
+      "filename": "macro-single-tput.pdf",
+      "layout": "normalized_bars",
+      "panels": [
+        {
+          "family": "metis",
+          "workload": "metis",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "RadixVM"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "metis"
+        },
+        {
+          "family": "psearchy",
+          "workload": "psearchy",
+          "systems": [
+            "linux-pt",
+            "corten-adv-pt",
+            "corten-rw-pt"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "psearchy"
+        },
+        {
+          "family": "jvm",
+          "workload": "jvm",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "latency",
+          "unit": "ms",
+          "label": "jvm"
+        },
+        {
+          "family": "parsec",
+          "workload": "blackscholes",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "blackscholes"
+        },
+        {
+          "family": "parsec",
+          "workload": "bodytrack",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "bodytrack"
+        },
+        {
+          "family": "parsec",
+          "workload": "canneal",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "canneal"
+        },
+        {
+          "family": "parsec",
+          "workload": "dedup",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "dedup"
+        },
+        {
+          "family": "parsec",
+          "workload": "facesim",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "facesim"
+        },
+        {
+          "family": "parsec",
+          "workload": "fluidanimate",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "fluidanimate"
+        },
+        {
+          "family": "parsec",
+          "workload": "freqmine",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "freqmine"
+        },
+        {
+          "family": "parsec",
+          "workload": "streamcluster",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "streamcluster"
+        },
+        {
+          "family": "parsec",
+          "workload": "swaptions",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "swaptions"
+        },
+        {
+          "family": "parsec",
+          "workload": "vips",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "vips"
+        }
+      ],
+      "blocking_requirements": [],
+      "native_report_requirement": "Complete ordinary application, one-vCPU PARSEC and RadixVM Metis cohorts of 1440, 150 and 40 primary boots respectively, with their functional gates."
+    },
+    {
+      "filename": "macro-multi-tput.pdf",
+      "layout": "normalized_bars",
+      "panels": [
+        {
+          "family": "parsec",
+          "workload": "blackscholes",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            8
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "blackscholes"
+        },
+        {
+          "family": "parsec",
+          "workload": "bodytrack",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            8
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "bodytrack"
+        },
+        {
+          "family": "parsec",
+          "workload": "canneal",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            8
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "canneal"
+        },
+        {
+          "family": "parsec",
+          "workload": "facesim",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            8
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "facesim"
+        },
+        {
+          "family": "parsec",
+          "workload": "fluidanimate",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            8
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "fluidanimate"
+        },
+        {
+          "family": "parsec",
+          "workload": "freqmine",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            8
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "freqmine"
+        },
+        {
+          "family": "parsec",
+          "workload": "streamcluster",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            8
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "streamcluster"
+        },
+        {
+          "family": "parsec",
+          "workload": "swaptions",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            8
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "swaptions"
+        },
+        {
+          "family": "parsec",
+          "workload": "vips",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            8
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "vips"
+        }
+      ],
+      "blocking_requirements": []
+    },
+    {
+      "filename": "lmbench-proc.pdf",
+      "layout": "bars",
+      "panels": [
+        {
+          "family": "lmbench",
+          "workload": "fork",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "latency",
+          "unit": "us",
+          "label": "fork"
+        },
+        {
+          "family": "lmbench",
+          "workload": "fork+exec",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "latency",
+          "unit": "us",
+          "label": "fork+exec"
+        },
+        {
+          "family": "lmbench",
+          "workload": "shell",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "latency",
+          "unit": "us",
+          "label": "shell"
+        }
+      ],
+      "blocking_requirements": []
+    },
+    {
+      "filename": "micro-riscv-single-tput.pdf",
+      "layout": "bars",
+      "panels": [
+        {
+          "family": "micro_riscv",
+          "workload": "MMAP UNFIXED",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "mmap\nunfixed"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MMAP_PF UNFIXED",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "mmap-PF\nunfixed"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "PF LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "PF\nlow"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MUNMAP_VIRT LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "unmap-virt\nlow"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MUNMAP LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            1
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "unmap\nlow"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MMAP UNFIXED",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "mmap\nunfixed"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MMAP_PF UNFIXED",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "mmap-PF\nunfixed"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "PF LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "PF\nlow"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MUNMAP_VIRT LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "unmap-virt\nlow"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MUNMAP LOW_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "unmap\nlow"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MMAP FIXED HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "mmap\nfixed"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MMAP_PF FIXED HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "mmap-PF\nfixed"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "PF HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "PF\nhigh"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MUNMAP_VIRT HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "unmap-virt\nhigh"
+        },
+        {
+          "family": "micro_riscv",
+          "workload": "MUNMAP HIGH_CONTENTION",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw"
+          ],
+          "threads": [
+            32
+          ],
+          "metric": "throughput",
+          "unit": "ops/us",
+          "label": "unmap\nhigh"
+        }
+      ],
+      "blocking_requirements": [],
+      "evidence_route": "Dedicated Avalon RV64 TCG view; complete30boot/300case parent plus all admitted epochs/gates/raw clock/lease evidence required. Local functional data are excluded."
+    },
+    {
+      "filename": "macro-tput-notc.pdf",
+      "layout": "breakdowns",
+      "panels": [
+        {
+          "family": "jvm",
+          "workload": "jvm",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "adv-base",
+            "adv-vpa"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "latency",
+          "unit": "ms",
+          "label": "jvm"
+        },
+        {
+          "family": "metis",
+          "workload": "metis",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "adv-base",
+            "adv-vpa",
+            "RadixVM"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "metis",
+          "threads_by_system": {
+            "RadixVM": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              128
+            ]
+          }
+        }
+      ],
+      "blocking_requirements": [],
+      "native_report_requirement": "Complete ordinary application cohort of 1440 primary boots and RadixVM Metis cohort of 40 primary boots. Whole-command phase shares require all 12 worker counts, 96 functional boots, 480 controls with all 216 lower 95% bounds at least 0.95, then 180 profile boots."
+    },
+    {
+      "filename": "macro-tput-tc.pdf",
+      "layout": "breakdowns",
+      "panels": [
+        {
+          "family": "dedup",
+          "workload": "dedup",
+          "systems": [
+            "linux-pt",
+            "corten-adv-pt",
+            "corten-rw-pt",
+            "linux-tc",
+            "corten-adv-tc",
+            "adv-base",
+            "adv-vpa"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "dedup"
+        },
+        {
+          "family": "psearchy",
+          "workload": "psearchy",
+          "systems": [
+            "linux-pt",
+            "corten-adv-pt",
+            "corten-rw-pt",
+            "linux-tc",
+            "corten-adv-tc",
+            "adv-base",
+            "adv-vpa"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "jobs/min",
+          "label": "psearchy"
+        }
+      ],
+      "blocking_requirements": [],
+      "native_report_requirement": "Complete ordinary application cohort of 1440 primary boots. Whole-command phase shares require all 12 worker counts, 96 functional boots, 480 controls with all 216 lower 95% bounds at least 0.95, then 180 profile boots."
+    },
+    {
+      "filename": "tcmalloc-rss.pdf",
+      "layout": "rss",
+      "panels": [
+        {
+          "family": "rss",
+          "systems": [
+            "linux"
+          ],
+          "workload": "dedup-pt",
+          "threads": [
+            64
+          ],
+          "metric": "peak_rss",
+          "unit": "bytes",
+          "label": "dedup pt"
+        },
+        {
+          "family": "rss",
+          "systems": [
+            "linux"
+          ],
+          "workload": "dedup-tc",
+          "threads": [
+            64
+          ],
+          "metric": "peak_rss",
+          "unit": "bytes",
+          "label": "dedup tc"
+        },
+        {
+          "family": "rss",
+          "systems": [
+            "linux"
+          ],
+          "workload": "psearchy-pt",
+          "threads": [
+            64
+          ],
+          "metric": "peak_rss",
+          "unit": "bytes",
+          "label": "psearchy pt"
+        },
+        {
+          "family": "rss",
+          "systems": [
+            "linux"
+          ],
+          "workload": "psearchy-tc",
+          "threads": [
+            64
+          ],
+          "metric": "peak_rss",
+          "unit": "bytes",
+          "label": "psearchy tc"
+        }
+      ],
+      "blocking_requirements": [],
+      "notes": [
+        "Two excluded functional boots and ten fresh evaluation boots cover full descendant lifetimes with 20 ms sampling. All four workload/allocator lower 95% bounds for paired sampled-to-control throughput must reach 0.95.",
+        "All five raw traces per workload/allocator shown with missing counters preserved; no synthetic tails or historical data."
+      ]
+    },
+    {
+      "filename": "mem-usage.pdf",
+      "layout": "memory",
+      "panels": [],
+      "blocking_requirements": [],
+      "native_report_requirement": "Actual 1600 MiB Metis word input, 12 functional boots and 75 primary boots. Linux, ordinary-layout Corten ADV and RadixVM each run five independent boots at 1, 32, 64, 96 and 128 workers. Measure rooted user page tables and selected requested structural metadata after full MAP relative to input bytes."
+    }
+  ]
+}
