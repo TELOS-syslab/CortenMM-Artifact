@@ -75,6 +75,33 @@ failure. The image retains a package version inventory and SHA256s of downloaded
 .deb files. Set Docker build argument `UBUNTU_MIRROR` to the snapshot URL when
 using its retained historical package set.
 
+## Locked project dependencies before offline builds
+
+The development image provides compilers and development tools; a selected
+project revision can require additional Cargo package versions. Prepare its
+root and `osdk/Cargo.lock` dependencies before starting offline acceptance. Use
+a fresh private extraction of the selected source and a new evidence directory:
+
+```sh
+podman exec corten-env-final python3 /artifact/environment/prepare-project-deps.py \
+  --source /artifact/PATH-TO-PRIVATE-SELECTED-SOURCE \
+  --output /artifact/PATH-TO-NEW-DEPENDENCY-EVIDENCE \
+  --proxy http://localhost:32451
+```
+
+The helper pins installed `nightly-2026-07-21`, disables toolchain installation,
+records lockfile hashes, fetches with `--locked`, and checks both `fetch` and
+`metadata` with `--locked --offline`. It also prepares the pinned toolchain's
+build-std dependencies using a private copy of its rust-library workspace.
+Command logs and a result receipt stay in the evidence directory. It does not
+compile the SDK or kernel. Continue to acceptance only after the receipt passes
+and source/lock identities remain unchanged. Builds then use
+`CARGO_NET_OFFLINE=true` and `RUSTUP_AUTO_INSTALL=0`; a missing dependency remains
+a failed build, not permission to update a lock or install a toolchain.
+
+This preparation populates the running container's `/root/.cargo`; it does not
+change or replace the pinned image. Recreating the container requires preparing
+the cache again, or restoring a separately verified cache.
 
 Keep measurements and useful configuration without generating provenance hashes
 or checksum ledgers. Payload/runtime byte comparisons and upstream image/download
