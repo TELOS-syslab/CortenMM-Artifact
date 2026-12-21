@@ -1136,7 +1136,7 @@
       "evidence_route": "Dedicated Avalon RV64 TCG view; complete30boot/300case parent plus all admitted epochs/gates/raw clock/lease evidence required. Local functional data are excluded."
     },
     {
-      "filename": "macro-tput-notc.pdf",
+      "filename": "macro-jvm.pdf",
       "layout": "breakdowns",
       "panels": [
         {
@@ -1166,7 +1166,15 @@
           "metric": "latency",
           "unit": "ms",
           "label": "jvm"
-        },
+        }
+      ],
+      "blocking_requirements": [],
+      "native_report_requirement": "Complete ordinary application cohort of 1440 primary boots. Whole-command phase shares require all 12 worker counts, 96 functional boots, 480 controls with all 216 lower 95% bounds at least 0.95, then 180 profile boots."
+    },
+    {
+      "filename": "macro-metis.pdf",
+      "layout": "breakdowns",
+      "panels": [
         {
           "family": "metis",
           "workload": "metis",
@@ -1213,7 +1221,7 @@
       "native_report_requirement": "Complete ordinary application cohort of 1440 primary boots and RadixVM Metis cohort of 40 primary boots. Whole-command phase shares require all 12 worker counts, 96 functional boots, 480 controls with all 216 lower 95% bounds at least 0.95, then 180 profile boots."
     },
     {
-      "filename": "macro-tput-tc.pdf",
+      "filename": "macro-dedup.pdf",
       "layout": "breakdowns",
       "panels": [
         {
@@ -1245,7 +1253,15 @@
           "metric": "throughput",
           "unit": "jobs/min",
           "label": "dedup"
-        },
+        }
+      ],
+      "blocking_requirements": [],
+      "native_report_requirement": "Complete ordinary application cohort of 1440 primary boots. Whole-command phase shares require all 12 worker counts, 96 functional boots, 480 controls with all 216 lower 95% bounds at least 0.95, then 180 profile boots."
+    },
+    {
+      "filename": "macro-psearchy.pdf",
+      "layout": "breakdowns",
+      "panels": [
         {
           "family": "psearchy",
           "workload": "psearchy",
