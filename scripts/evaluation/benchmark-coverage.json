@@ -1297,6 +1297,78 @@
       "native_report_requirement": "Complete ordinary application cohort of 1440 primary boots. Whole-command phase shares require all 12 worker counts, 96 functional boots, 480 controls with all 216 lower 95% bounds at least 0.95, then 180 profile boots."
     },
     {
+      "filename": "macro-apache.pdf",
+      "layout": "breakdowns",
+      "panels": [
+        {
+          "family": "apache",
+          "workload": "apache",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "adv-base",
+            "adv-vpa"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "requests/s",
+          "label": "apache"
+        }
+      ],
+      "blocking_requirements": [],
+      "native_report_requirement": "Match guest vCPUs to workers at each width. Use five uninstrumented boots on Linux, ADV, RW, base and +vpa and five separate profile boots on Linux and ADV. Use the matched Unix-stream image throughout. See scripts/evaluation/file_macro."
+    },
+    {
+      "filename": "macro-leveldb.pdf",
+      "layout": "breakdowns",
+      "panels": [
+        {
+          "family": "leveldb",
+          "workload": "leveldb",
+          "systems": [
+            "linux",
+            "corten-adv",
+            "corten-rw",
+            "adv-base",
+            "adv-vpa"
+          ],
+          "threads": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            192,
+            256,
+            320,
+            384
+          ],
+          "metric": "throughput",
+          "unit": "lookups/s",
+          "label": "leveldb"
+        }
+      ],
+      "blocking_requirements": [],
+      "native_report_requirement": "Match guest vCPUs to workers at each width. Use five uninstrumented boots on Linux, ADV, RW, base and +vpa and five separate profile boots on Linux and ADV. Use the matched Unix-stream image throughout. See scripts/evaluation/file_macro."
+    },
+    {
       "filename": "tcmalloc-rss.pdf",
       "layout": "rss",
       "panels": [

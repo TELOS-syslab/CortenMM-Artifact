@@ -5,6 +5,12 @@ Run from the repository root after `environment/build.sh` and the shared
 CPU topology/settings, and the selected container image before starting a
 headless container. It does not change host settings.
 
+The [Apache and LevelDB macrobenchmarks](file_macro/README.md) use a separate
+matched-core sweep from 1 to 384 workers. Compare Linux 6.13.8, CortenMM
+ADV, RW, base and +vpa, with separate Linux and ADV CPU profiles.
+Use Unix-domain streams on all systems. Earlier fixed-VM tests of
+mapping latency and TCP transport are documented separately.
+
 The [application drivers](paper_application/README.md) and the
 [allocator RSS protocol](README-rss-paper.md) document their workload and clock
 requirements. For controllers launched through `podman exec`, see the
