@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 import selectors
+import shutil
 import socket
 import subprocess
 import sys
@@ -43,13 +44,50 @@ def configure(proc, path, output, count):
             q('cont')
 
 
+def dedup_command(linux, count, allocator, app_device):
+    setup = []
+    if linux:
+        data = '/benchmark/bin/vm_scale_bench_data'
+        setup = ['(mountpoint -q /dev || mount -t devtmpfs devtmpfs /dev)',
+                 f'(mountpoint -q {data} || mount -t ext2 /dev/vda {data})']
+    clock = ("""python3 -Bu -c 'exec(open("/app/guest.py").read().split("system, count, mode, widths = sys.argv")[0]); """
+             f'assert os.cpu_count() == {count}; '
+             """assert os.stat("/benchmark/bin/vm_scale_bench_data/800MB.txt").st_size==805000000; clock()'""")
+    workload = f'/test/corten_benchdedup.sh {allocator} {count}'
+    return ' && '.join([*setup, 'mkdir /app', f'mount -t ext2 /dev/{app_device} /app',
+                        clock, workload, clock]) + '; echo FILE_RC=$?\n'
+
+
+def rss_command(app, repeat):
+    data = '/benchmark/bin/vm_scale_bench_data'
+    clock = ("""python3 -Bu -c 'exec(open("/app/guest.py").read().split("system, count, mode, widths = sys.argv")[0]); """
+             """assert os.cpu_count() == 64; clock()'""")
+    # The initramfs can auto-mount the third disk (RSS output) at the input path.
+    steps = ['(mountpoint -q /dev || mount -t devtmpfs devtmpfs /dev)',
+             f'(! mountpoint -q {data} || umount {data})', f'mount -t ext2 /dev/vda {data}',
+             'mkdir /app /rss', 'mount -t ext2 /dev/vdb /app', 'mount -t ext2 /dev/vdc /rss',
+             clock, f'python3 -Bu /rss/track_rss.py {app} {repeat}', clock, 'umount /rss']
+    return ' && '.join(steps) + '; echo FILE_RC=$?\n'
+
+
 def run(system, count, output, args):
     check(system in ('linux', 'adv', 'rw', 'base', 'vpa') and count > 0, 'system or vCPU count')
+    dedup = args[0] == 'dedup'
+    rss = args[0] == 'rss'
+    if rss:
+        check(system == 'linux' and count == 64 and len(args) == 3, 'RSS requires Linux and 64 vCPUs')
+        _, app, repeat = args
+        check(app in ('dedup', 'psearchy') and re.fullmatch('[0-5]', repeat), 'RSS application or round')
+        args = ['rss', str(count)]
+    if dedup:
+        check(args[1:] in (['pt'], ['tc']), 'Dedup allocator')
+        allocator = args[1]
+        args = ['dedup', str(count)]
     scaling = args[0].startswith('scale-')
     if scaling:
         args = [args[0].removeprefix('scale-'), *args[1:]]
         check(args[0] in ('control', 'profile') and args[1:] == [str(count)], 'matched width')
-    check(len(args) == 2 and args[0] in ('http', 'db', 'gate', 'measure', 'diagnostic', 'control', 'profile'), 'mode')
+    check(len(args) == 2 and args[0] in ('http', 'db', 'gate', 'measure', 'diagnostic', 'control', 'profile', 'dedup', 'rss'), 'mode')
     check(re.fullmatch(r'[1-9][0-9]*(,[1-9][0-9]*)*', args[1]), 'worker list')
     widths = list(map(int, args[1].split(',')))
     check(max(widths) <= count and len(set(widths)) == len(widths), 'workers')
@@ -75,7 +113,9 @@ def run(system, count, output, args):
                     '-cdrom','adv-profile.iso' if args[0] == 'profile' else system+'.iso']
             disks += ['common/ext2.img','common/exfat.img']
         dbdev = 'vdb' if linux else 'vdd'
-        for i, img in enumerate(disks + ['app.img','blank.img' if args[0]=='http' else 'db.img']):
+        extras = (['common/benchmark-disk.img', 'app.img'] if dedup or rss else
+                  ['app.img', 'blank.img' if args[0] == 'http' else 'db.img'])
+        for i, img in enumerate(disks + extras):
             cmd += ['-drive',f'if=none,format=raw,id=d{i},file={img},snapshot=on',
                     '-device',f'virtio-blk-pci,drive=d{i},disable-legacy=on,disable-modern=off,num-queues=1']
         prepare = ['mkdir -p /data']
@@ -96,6 +136,20 @@ def run(system, count, output, args):
         guest = f'PATH={path} python3 -Bu guest.py {system} {count} ' + ('scale-' if scaling else '') + ' '.join(args)
         command = ' && '.join([*prepare, mount_app, f'mount -t ext2 /dev/{dbdev} /data',
                                'cd /app', guest, *finish]) + '; echo FILE_RC=$?\n'
+        if dedup:
+            command = dedup_command(linux, count, allocator, dbdev)
+        if rss:
+            source = Path(__file__).resolve().parents[1] / 'paper_rss'
+            payload = Path(tmp) / 'rss'
+            payload.mkdir()
+            for name in ('track_rss.py', 'collect_rss_tree.py'):
+                shutil.copy(source / name, payload)
+            disk = output / 'rss.img'
+            subprocess.run(['/usr/sbin/mke2fs', '-q', '-F', '-t', 'ext2', '-d', payload, disk, '32M'],
+                           check=True)
+            cmd += ['-drive', f'if=none,format=raw,id=rss,file={disk}',
+                    '-device', 'virtio-blk-pci,drive=rss,disable-legacy=on,disable-modern=off,num-queues=1']
+            command = rss_command(app, repeat)
         (output/'config.json').write_text(json.dumps([cmd, command]))
         with (output/'serial.log').open('wb') as log, (output/'stderr').open('wb') as err, selectors.DefaultSelector() as sel:
             proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err)
@@ -140,6 +194,10 @@ def run(system, count, output, args):
                         proc.stdin.flush()
                         check(proc.wait(timeout=30) == (0 if linux else 33), 'shutdown')
                         (output/'exit').write_text(str(proc.returncode))
+                        if rss:
+                            subprocess.run(['/usr/sbin/debugfs', '-R', 'rdump /results .', 'rss.img'],
+                                           cwd=output, check=True)
+                            check((output / 'results').is_dir(), 'RSS results missing from guest disk')
                         return
                 raise TimeoutError('guest deadline')
             finally:

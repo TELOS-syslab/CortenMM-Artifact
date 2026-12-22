@@ -224,3 +224,48 @@ directory and run the same plot command as above. With CPU weights
 present the preview shows throughput, Linux CPU shares and ADV CPU
 shares. A throughput-only export still supports the original latency
 diagnostics.
+
+## Dedup and the single-page unmap controls
+
+Reuse the same four CortenMM builds, Linux kernel, QEMU, pinning and VM
+sizes as the application scaling runs. Keep the regular benchmark disk at
+`common/benchmark-disk.img`. Dedup uses the 805,000,000-byte input on
+that disk, the unmodified initramfs script and the clocks on `app.img`.
+Each boot runs only one allocator and worker count.
+
+```sh
+python3 -B "$driver/dedup.py" runs --plan
+python3 -B "$driver/boot.py" base 256 runs/r1-256-base-pt dedup pt
+```
+
+The first command prints the arguments for all boots in execution order.
+The second illustrates the first boot. Check the active exclusive lease
+and host activity before each boot. Keep failed or overlapping guests
+outside `runs` and retry the same configuration. The first sweep covers
+the three ADV builds and Linux with ptmalloc, plus the other configurations
+at 64 workers. The second covers all remaining RW and tcmalloc cells.
+Each configuration has five fresh boots at each of the twelve widths.
+
+```sh
+python3 -B "$driver/dedup.py" runs > dedup-rates.csv
+```
+
+The exporter checks VM settings, both time intervals, the allocator,
+the native result and the compression statistics. Divide jobs per hour
+by 60 and plot the median jobs per minute.
+
+For the single-page comparison use the +vpa and ADV builds above.
+Build a third image with the ADV features and change only the call
+to `cursor.unmap()` in `remove_private_leaf_page` in
+`kernel/core/src/vm/vmar/vmar_impls/unmap.rs` in a private copy.
+Use `cursor.unmap_for_synchronous_flush()` there. This keeps the
+single-page metadata update and uses the existing flush completion
+before the cursor is released.
+
+Run six one-vCPU, 64 GiB boots of each image. In place of the Dedup
+command between the two clock checks, run `/test/scale/munmap 0 1`
+and `/test/scale/munmap_virt 0 1`. Reverse the order in even rounds.
+Alternate the +vpa and ADV builds by round. Run the six synchronous
+controls separately. Verify the one-worker header and 32 positive
+latencies for each case, then report the mean of the last 16 in ns.
+Use all six inverse latencies to compute each median rate.

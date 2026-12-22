@@ -1,5 +1,45 @@
 # Linux process-tree RSS collector
 
+## Resident memory over time
+
+Use the [Dedup benchmark setup](../file_macro/README.md#dedup-and-the-single-page-unmap-controls)
+with Linux 6.13.8, `app.img` and `common/benchmark-disk.img`. Run in the
+image directory with `driver` set to the absolute path of `scripts/evaluation`.
+Use a fresh results directory. On Avalon, keep the exclusive lease supervised
+and check it with the guard before each boot.
+
+```sh
+set -e
+work=rss
+for r in 0 1 2 3 4 5; do
+  for app in dedup psearchy; do
+    ./guard
+    python3 -B "$driver/file_macro/boot.py" linux 64 "$work/$app-$r" rss "$app" "$r"
+  done
+  if [ "$r" = 0 ]; then
+    python3 -B "$driver/paper_rss/export_rss.py" "$work" --check-pilot
+  fi
+done
+python3 -B "$driver/paper_rss/export_rss.py" "$work" --export "$work/tables"
+```
+
+Each boot uses 64 pinned vCPUs and 128 GiB. The launcher stages
+`track_rss.py` and `collect_rss_tree.py` on a separate disk and extracts
+the guest's `results` directory after shutdown. Each workload runs with
+64 workers under ptmalloc and tcmalloc, once with 20 ms status sampling
+and once without. Even measurement rounds reverse both orders.
+
+Round 0 checks that sampled throughput reaches 95% of the paired control
+for each workload and allocator. For rounds 1–5 the same threshold applies
+to the lower endpoint of the 95% bootstrap interval for the median ratio.
+The exporter checks the boot, clocks, process exits and samples before
+writing `rss-functional.csv`, `rss-processes.csv` and `rss-curves.csv`.
+The curves contain all 20 measured traces at their actual elapsed times.
+RSS sums the observed processes' resident bytes. Missing readings stay
+blank. The pilot and unsampled controls contribute no curve points.
+
+## Process discovery
+
 `collect_rss_tree.py` retains the full-descendant collector's native status RSS,
 20 ms default sampling interval, subreaper lifetime, process identity checks,
 raw samples and cleanup through `ECHILD`. It does not generate checksums.
@@ -47,9 +87,5 @@ child that outlives its parent. The last case requires at least ten nonempty
 samples, live memory above 16 MiB, successful native exits and complete reaping.
 The original collector fails the missing-API cases with zero observed samples.
 
-Stage this module beside the hash-free `collect_rss.py` guest entry point in a
-new RSS protocol preparation. Preserve the original workload, sampler controls,
-quantity definitions and quality thresholds. Local tests establish discovery
-behavior; they do not establish the cause of a historical guest failure or
-qualify a full paper cohort. New functional gates and all primary observations
-remain required before updating the RSS figure.
+The launcher uses this collector directly. The discovery tests do not
+replace the pilot or the five measurement rounds.

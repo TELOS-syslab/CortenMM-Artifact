@@ -11,6 +11,11 @@ ADV, RW, base and +vpa, with separate Linux and ADV CPU profiles.
 Use Unix-domain streams on all systems. Earlier fixed-VM tests of
 mapping latency and TCP transport are documented separately.
 
+For [RadixVM Metis and single-core microbenchmarks](baselines/radixvm-metis.md),
+use the isolated 384-CPU build at every worker count, including one worker.
+The [Linux RSS traces](paper_rss/README.md) track resident memory over time
+for Dedup and Psearchy with 64 workers and paired sampling controls.
+
 The [application drivers](paper_application/README.md) and the
 [allocator RSS protocol](README-rss-paper.md) document their workload and clock
 requirements. For controllers launched through `podman exec`, see the

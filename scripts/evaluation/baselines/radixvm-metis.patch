@@ -1,0 +1,63 @@
+--- a/Makefile
++++ b/Makefile
+@@ -130,0 +131 @@
++	if test -f /usr/include/stdc-predef.h; then mkdir -p $@.tmp/usr/include; cp /usr/include/stdc-predef.h $@.tmp/usr/include/; fi
+--- a/param.h
++++ b/param.h
+@@ -56,3 +56,3 @@
+ #define DEBUG         0
+-#define NCPU          128   // HW_qemu maximum number of CPUs
++#define NCPU          384   // HW_qemu maximum number of CPUs
+ #define NSOCKET       2
+--- a/kernel/cga.cc
++++ b/kernel/cga.cc
+@@ -22,2 +22,6 @@
+   pos |= inb(CRTPORT+1);
++
++  // Ignore an invalid hardware cursor before indexing CGA memory.
++  if (pos >= 24*80)
++    pos = 0;
+
+--- a/lib/threads.cc
++++ b/lib/threads.cc
+@@ -10,3 +10,3 @@
+
+-enum { stack_size = 8192 };
++enum { stack_size = 65536 };
+ static std::atomic<int> nextkey;
+--- a/metis/lib/bench.h
++++ b/metis/lib/bench.h
+@@ -125,3 +125,3 @@
+ #ifdef JOS_USER
+-    return 2400ULL * 1000 * 1000;
++    return 2250ULL * 1000 * 1000;
+ #else
+--- a/metis/app/wrmem.c
++++ b/metis/app/wrmem.c
+@@ -132,7 +132,8 @@
+ {
+-    // uint64_t occurs = 0;
+-    // for (uint32_t i = 0; i < wc_vals->length; i++) {
+-	// keyvals_len_t *curr = &wc_vals->data[i];
+-	// occurs += (uint64_t) curr->len;
+-    // }
++    uint64_t occurs = 0;
++    for (uint32_t i = 0; i < wc_vals->length; i++) {
++	keyvals_len_t *curr = &wc_vals->data[i];
++	occurs += (uint64_t) curr->len;
++    }
++    printf("Total words: %lu\n", occurs);
+     // printf("\nwordreverseindex: results (TOP %d from %zu keys, %" PRIu64
+--- a/bin/time.cc
++++ b/bin/time.cc
+@@ -8,2 +8,10 @@
+ {
++  if (ac == 3 && av[1][0] == '@') {
++    printf("RCLK_S_%s\n", av[2]);
++    u64 begin = rdtsc();
++    nsleep(1000000000ull);
++    u64 delta = rdtsc() - begin;
++    printf("%lu cycles\nRCLK_E_%s\n", delta, av[2]);
++    return 0;
++  }
+   u64 t0 = rdtsc();
